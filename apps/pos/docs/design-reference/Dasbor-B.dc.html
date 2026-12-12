@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dasbor B — Etalase</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wdth,wght,YTLC@0,6..12,75..125,200..1000,440..540&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          .db {
+            --navy: #0b1424;
+            --blue: #4164ad;
+            --blue7: #33508c;
+            --cyan: #40c5ee;
+            --purple: #803392;
+            --paper: #f1f4f9;
+            --ink2: #4a5670;
+            --line: #dce0e8;
+            --tint: #e3e9f5;
+            --lift: 0 1px 2px rgba(11, 20, 36, 0.06), 0 10px 24px rgba(11, 20, 36, 0.07);
+            display: grid;
+            grid-template-columns: 248px minmax(0, 1fr);
+            min-height: 900px;
+            font-family: 'Nunito Sans', system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--navy);
+            font-size: 15px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+          }
+          .db * {
+            box-sizing: border-box;
+          }
+          .db a {
+            color: inherit;
+            text-decoration: none;
+          }
+          .db button {
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+          }
+          .db a:focus-visible,
+          .db button:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+          }
+          .db .num {
+            font-variant-numeric: tabular-nums;
+          }
+
+          .db .side {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 16px 0 16px 16px;
+            padding: 18px 12px;
+            border-radius: 28px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .db .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 2px 10px 8px;
+          }
+          .db .brand img {
+            height: 30px;
+            width: auto;
+            display: block;
+          }
+          .db .brand b {
+            font-size: 18px;
+            font-weight: 850;
+          }
+          .db .grp h3 {
+            margin: 0 12px 2px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #66718a;
+          }
+          .db .grp a {
+            display: flex;
+            align-items: center;
+            min-height: 38px;
+            padding: 0 12px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--ink2);
+          }
+          .db .grp a:hover {
+            background: var(--paper);
+          }
+          .db .grp a.on {
+            background: var(--navy);
+            color: #fff;
+            box-shadow: 0 8px 16px rgba(11, 20, 36, 0.22);
+          }
+
+          .db .main {
+            display: grid;
+            gap: 18px;
+            align-content: start;
+            min-width: 0;
+            padding: 22px 24px 24px 22px;
+          }
+          .db .head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+          }
+          .db h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 850;
+            letter-spacing: -0.025em;
+          }
+          .db .head p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink2);
+          }
+          .db .demo {
+            padding: 5px 12px;
+            border-radius: 99px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-weight: 800;
+            font-size: 12.5px;
+            color: var(--purple);
+          }
+          .db .seg {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-left: auto;
+            padding: 4px;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .db .seg button {
+            min-height: 38px;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 12px;
+            background: none;
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--ink2);
+          }
+          .db .seg button.on {
+            background: var(--navy);
+            color: #fff;
+          }
+          .db .row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 18px;
+          }
+          .db .fig {
+            position: relative;
+            overflow: hidden;
+            padding: 28px 30px;
+            border-radius: 30px;
+            background: var(--navy);
+            color: #fff;
+            box-shadow: 0 22px 40px rgba(11, 20, 36, 0.25);
+          }
+          .db .fig span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #b9c0ce;
+          }
+          .db .fig b {
+            display: block;
+            margin-top: 2px;
+            font-size: clamp(40px, 5.2vw, 70px);
+            font-weight: 900;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+          }
+          .db .fig small {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 12px;
+            border-radius: 99px;
+            background: #1a2740;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #dce0e8;
+          }
+          .db .stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+          .db .stats div {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 14px 18px;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .db .stats span {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink2);
+          }
+          .db .stats b {
+            margin-top: 2px;
+            font-size: 24px;
+            font-weight: 850;
+            letter-spacing: -0.015em;
+          }
+          .db .card {
+            padding: 24px 26px 22px;
+            border-radius: 30px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .db h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 850;
+            letter-spacing: -0.01em;
+          }
+          .db h2 + p {
+            margin: 3px 0 0;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink2);
+          }
+          .db .chart {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 14px;
+            height: 232px;
+            margin-top: 12px;
+          }
+          .db .col {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 6px;
+          }
+          .db .col b {
+            font-size: 13px;
+            font-weight: 800;
+          }
+          .db .col i {
+            width: 100%;
+            border-radius: 14px 14px 6px 6px;
+            background: var(--blue);
+          }
+          .db .col.now i {
+            background: repeating-linear-gradient(135deg, #8fa4d1 0 6px, #a9bae0 6px 12px);
+          }
+          .db .col span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink2);
+          }
+          .db .col.now span {
+            color: var(--navy);
+            font-weight: 850;
+          }
+          .db .todo {
+            margin: 14px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 8px;
+          }
+          .db .todo li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            min-height: 46px;
+            padding: 0 8px 0 16px;
+            border-radius: 16px;
+            background: var(--paper);
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--ink2);
+          }
+          .db .todo li span:last-child {
+            min-width: 34px;
+            padding: 4px 0;
+            border-radius: 99px;
+            background: #fff;
+            text-align: center;
+            font-weight: 850;
+          }
+          .db .todo .hot {
+            min-height: 60px;
+            background: var(--tint);
+            color: var(--navy);
+          }
+          .db .todo .hot a {
+            font-weight: 850;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+          }
+          .db .todo .hot span:last-child {
+            background: var(--blue);
+            color: #fff;
+          }
+          .db .br {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+          }
+          .db .br div {
+            padding: 18px 20px;
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .db .br span {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink2);
+          }
+          .db .br b {
+            display: block;
+            margin: 2px 0 10px;
+            font-size: 22px;
+            font-weight: 850;
+            letter-spacing: -0.015em;
+          }
+          .db .br i {
+            display: block;
+            height: 12px;
+            border-radius: 6px;
+            background: var(--paper);
+            overflow: hidden;
+          }
+          .db .br i u {
+            display: block;
+            height: 100%;
+            border-radius: 6px;
+            background: var(--blue);
+          }
+          .db .br small {
+            display: block;
+            margin-top: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink2);
+          }
+
+          @media (max-width: 1000px) {
+            .db {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .db .side {
+              flex-direction: row;
+              margin: 16px 16px 0;
+            }
+            .db .grp {
+              display: none;
+            }
+            .db .row {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .db .br {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .db .seg {
+              margin-left: 0;
+            }
+          }
+          @media (max-width: 520px) {
+            .db .main {
+              padding: 16px;
+            }
+            .db .chart {
+              gap: 6px;
+            }
+            .db .br {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+      </helmet>
+      <div class="db">
+        <nav class="side" aria-label="Menu pemilik">
+          <div class="brand">
+            <img src="/_blob/1a5a4517793027b23a230b0ebb3d7d16" alt="" /><b>Takar POS</b>
+          </div>
+          <div class="grp">
+            <h3>Penjualan</h3>
+            <a class="on" href="#" aria-current="page">Dasbor</a><a href="#">Laporan</a
+            ><a href="#">Transaksi</a>
+          </div>
+          <div class="grp">
+            <h3>Produk &amp; stok</h3>
+            <a href="#">Master Produk</a><a href="#">Monitor Stok</a>
+          </div>
+          <div class="grp">
+            <h3>Kas</h3>
+            <a href="#">Petty Cash</a><a href="#">Setoran Kas</a><a href="#">Kelola Pengeluaran</a>
+          </div>
+          <div class="grp">
+            <h3>Orang</h3>
+            <a href="#">Catatan Karyawan</a><a href="#">Absensi Karyawan</a
+            ><a href="#">Kelola Staff</a>
+          </div>
+          <div class="grp">
+            <h3>Usaha</h3>
+            <a href="#">Kelola Cabang</a><a href="#">Promo Instagram</a>
+          </div>
+          <div class="grp">
+            <h3>Sistem</h3>
+            <a href="#">Log Aktivitas</a><a href="#">Pengaturan</a>
+          </div>
+        </nav>
+
+        <main class="main">
+          <div class="head">
+            <h1>Dasbor</h1>
+            <p>Min, 29 Nov 2026. Diperbarui 12.42 WIB.</p>
+            <span class="demo">Demo, data simulasi</span>
+            <div class="seg" role="group" aria-label="Cabang">
+              <button class="on" type="button" aria-pressed="true">Semua cabang</button>
+              <button type="button" aria-pressed="false">Dago</button>
+              <button type="button" aria-pressed="false">Buah Batu</button>
+              <button type="button" aria-pressed="false">Antapani</button>
+              <button type="button" aria-pressed="false">Cihampelas</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="fig">
+              <span>Penjualan bersih hari ini, semua cabang</span>
+              <b class="num">Rp 3.979.380</b>
+              <small>Hari masih berjalan. Kemarin ditutup di Rp 8.603.261.</small>
+            </div>
+            <div class="stats">
+              <div><span>Jumlah transaksi</span><b class="num">87</b></div>
+              <div><span>Rata-rata per transaksi</span><b class="num">Rp 45.740</b></div>
+              <div><span>Laba kotor</span><b class="num">Rp 2.533.680</b></div>
+              <div><span>Margin</span><b class="num">63,7%</b></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <section class="card">
+              <h2>Bagaimana penjualan tujuh hari terakhir?</h2>
+              <p>Penjualan bersih semua cabang, dalam juta rupiah.</p>
+              <div
+                class="chart"
+                role="img"
+                aria-label="Grafik batang penjualan bersih 23 sampai 29 November. Tertinggi Sabtu 8,6 juta. Hari ini 4,0 juta dan masih berjalan."
+              >
+                <div class="col">
+                  <b class="num">6,6</b><i style="height: 126px"></i><span>Sen 23</span>
+                </div>
+                <div class="col">
+                  <b class="num">7,5</b><i style="height: 143px"></i><span>Sel 24</span>
+                </div>
+                <div class="col">
+                  <b class="num">6,5</b><i style="height: 124px"></i><span>Rab 25</span>
+                </div>
+                <div class="col">
+                  <b class="num">6,4</b><i style="height: 123px"></i><span>Kam 26</span>
+                </div>
+                <div class="col">
+                  <b class="num">8,0</b><i style="height: 154px"></i><span>Jum 27</span>
+                </div>
+                <div class="col">
+                  <b class="num">8,6</b><i style="height: 165px"></i><span>Sab 28</span>
+                </div>
+                <div class="col now">
+                  <b class="num">4,0</b><i style="height: 76px"></i><span>Hari ini</span>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <h2>Perlu tindakan</h2>
+              <p>Satu hal menunggu Anda.</p>
+              <ul class="todo">
+                <li class="hot"><a href="#">Stok di bawah batas</a><span class="num">8</span></li>
+                <li><span>Setoran menunggu konfirmasi</span><span class="num">0</span></li>
+                <li><span>Selisih stok menunggu konfirmasi</span><span class="num">0</span></li>
+                <li><span>Catatan karyawan belum dibaca</span><span class="num">0</span></li>
+              </ul>
+            </section>
+          </div>
+
+          <section aria-label="Penjualan per cabang hari ini">
+            <div class="br">
+              <div>
+                <span>Cabang Dago</span><b class="num">Rp 1.284.500</b
+                ><i><u style="width: 100%"></u></i><small>32% dari total hari ini</small>
+              </div>
+              <div>
+                <span>Cabang Buah Batu</span><b class="num">Rp 1.012.380</b
+                ><i><u style="width: 79%"></u></i><small>25% dari total hari ini</small>
+              </div>
+              <div>
+                <span>Cabang Antapani</span><b class="num">Rp 874.000</b
+                ><i><u style="width: 68%"></u></i><small>22% dari total hari ini</small>
+              </div>
+              <div>
+                <span>Cabang Cihampelas</span><b class="num">Rp 808.500</b
+                ><i><u style="width: 63%"></u></i><small>20% dari total hari ini</small>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":900}}'>
+      class Component extends DCLogic {
+      renderVals() {
+      return {};
+      }
+      }
+    </script>
+  </body>
+</html>

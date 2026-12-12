@@ -1,0 +1,96 @@
+---
+/**
+ * Opens every inner page: a dark panel with the title and lead.
+ *
+ * Pass an `aside` slot to set a drawing beside the title; without one the text keeps the
+ * full width. The default slot sits under the title, for an index of the page.
+ */
+interface Props {
+  title: string;
+  lead?: string;
+}
+
+const { title, lead } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class="shell pt-6 md:pt-8">
+  <div class="panel on-navy">
+    <div
+      class:list={[
+        'grid gap-10',
+        hasAside && 'lg:grid-cols-12 lg:items-center lg:gap-x-16 xl:gap-x-20',
+      ]}
+    >
+      <div class:list={[hasAside && 'lg:col-span-7']}>
+        <h1 class="title-page max-w-4xl">{title}</h1>
+        {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{lead}</p>}
+      </div>
+
+      {hasAside && (
+        <div class="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+          <slot name="aside" />
+        </div>
+      )}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 2.5rem 1.75rem;
+    border-radius: var(--radius-card);
+    color: var(--color-white);
+    background: linear-gradient(
+      135deg,
+      var(--color-navy),
+      var(--color-navy-800) 55%,
+      var(--web-purple-deep)
+    );
+    box-shadow: var(--shadow-stage);
+  }
+
+  /* A slow glow in the corner, so the panel is not a flat block. */
+  .panel::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -8rem;
+    top: -12rem;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-blue) 60%, transparent),
+      transparent 68%
+    );
+    animation: panel-glow 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes panel-glow {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(-5rem, 4rem, 0) scale(1.2);
+    }
+  }
+
+  @media (width >= 48rem) {
+    .panel {
+      padding: 4.5rem 4rem;
+      border-radius: var(--radius-panel);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel::before {
+      animation: none;
+    }
+  }
+</style>

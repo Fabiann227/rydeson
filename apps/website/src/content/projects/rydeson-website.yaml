@@ -1,0 +1,41 @@
+name: RYDESON Company Website
+category: corporate-websites
+projectType: internal-product
+status: demo-available
+demoUrl: https://rydeson.76-13-22-7.sslip.io
+demoVerifiedOn: 2026-11-25
+demoNotice:
+  id: Ini adalah versi pratinjau. Formulir kontak belum terhubung ke saluran pengiriman.
+  en: This is a preview version. The contact form is not yet connected to a delivery channel.
+featured: true
+order: 10
+updated: 2026-11-25
+summary:
+  id: Website resmi RYDESON, sekaligus rumah bagi katalog aplikasi ini.
+  en: RYDESON's official website, and the home of this application catalog.
+description:
+  id: Website dwibahasa yang menjelaskan layanan RYDESON, menampilkan katalog aplikasi, dan menerima pertanyaan dari calon klien. Katalog dibangun dari data terstruktur, sehingga aplikasi baru cukup ditambahkan sebagai satu berkas tanpa mengubah halaman.
+  en: A bilingual website that explains RYDESON's services, presents the application catalog, and receives inquiries from prospective clients. The catalog is generated from structured data, so a new application is added as a single file without changing any page.
+problems:
+  - id: Calon klien membutuhkan satu tempat untuk memahami apa yang RYDESON kerjakan.
+    en: Prospective clients need one place to understand what RYDESON does.
+  - id: Portofolio yang terus bertambah harus mudah diperbarui tanpa pekerjaan ulang.
+    en: A growing portfolio has to be easy to update without rework.
+  - id: Pertanyaan dari calon klien perlu masuk melalui jalur yang jelas.
+    en: Inquiries from prospective clients need a clear channel.
+features:
+  - id: Konten dwibahasa, Indonesia dan Inggris
+    en: Bilingual content in Indonesian and English
+  - id: Katalog aplikasi dengan penyaringan kategori dan halaman detail
+    en: Application catalog with category filtering and detail pages
+  - id: Skema data tervalidasi untuk setiap entri katalog
+    en: A validated data schema for every catalog entry
+  - id: Formulir pertanyaan dengan validasi di sisi server
+    en: Inquiry form with server-side validation
+  - id: Halaman statis yang ringan dan cepat dimuat
+    en: Lightweight static pages that load quickly
+stack:
+  - Astro
+  - TypeScript
+  - Tailwind CSS
+  - Node.js

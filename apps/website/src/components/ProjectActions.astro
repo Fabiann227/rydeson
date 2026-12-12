@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { projectPath, useTranslations } from '../i18n';
+import type { Locale } from '../i18n';
+
+/**
+ * The catalog's two actions: View Details and Live Demo. The demo link only exists when the
+ * entry has a verified demoUrl; otherwise its status is stated as plain text.
+ */
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale: Locale;
+  /** Hide "View details" on the detail page itself. */
+  showDetails?: boolean;
+}
+
+const { project, locale, showDetails = true } = Astro.props;
+const t = useTranslations(locale);
+const { name, demoUrl } = project.data;
+---
+
+<div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+  {showDetails && (
+    <a href={projectPath(project.id, locale)} class="btn btn-outline">
+      {t.common.viewDetails}
+      <span class="sr-only">: {name}</span>
+    </a>
+  )}
+  {demoUrl ? (
+    <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-primary">
+      {t.common.liveDemo}
+      <span class="sr-only">
+        : {name} ({t.common.opensInNewTab})
+      </span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <span class="text-sm text-ink-subtle">{t.common.demoUnavailable}</span>
+  )}
+</div>

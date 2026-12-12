@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kasir B — Etalase</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wdth,wght,YTLC@0,6..12,75..125,200..1000,440..540&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          .kb {
+            --navy: #0b1424;
+            --blue: #4164ad;
+            --blue7: #33508c;
+            --purple: #803392;
+            --paper: #f1f4f9;
+            --ink2: #4a5670;
+            --line: #dce0e8;
+            --tint: #e3e9f5;
+            --lift: 0 1px 2px rgba(11, 20, 36, 0.06), 0 8px 20px rgba(11, 20, 36, 0.07);
+            display: grid;
+            grid-template-rows: auto 1fr;
+            min-height: 860px;
+            font-family: 'Nunito Sans', system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--navy);
+            font-size: 15px;
+            line-height: 1.35;
+            -webkit-font-smoothing: antialiased;
+          }
+          .kb * {
+            box-sizing: border-box;
+          }
+          .kb a {
+            color: inherit;
+            text-decoration: none;
+          }
+          .kb button {
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+          }
+          .kb a:focus-visible,
+          .kb button:focus-visible,
+          .kb input:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+          }
+          .kb kbd {
+            font: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: var(--paper);
+            color: var(--ink2);
+          }
+
+          .kb .bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 70px;
+            padding: 0 24px;
+          }
+          .kb .bar img {
+            height: 30px;
+            width: auto;
+            display: block;
+          }
+          .kb .bar b {
+            font-size: 18px;
+            font-weight: 850;
+          }
+          .kb .seg {
+            display: flex;
+            gap: 4px;
+            margin-left: 22px;
+            padding: 4px;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .kb .seg a {
+            display: flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 0 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            color: var(--ink2);
+          }
+          .kb .seg a.on {
+            background: var(--navy);
+            color: #fff;
+          }
+          .kb .meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: auto;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink2);
+          }
+          .kb .demo {
+            padding: 5px 12px;
+            border-radius: 99px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--purple);
+          }
+          .kb .acct {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: var(--lift);
+            font-weight: 800;
+            color: var(--navy);
+          }
+
+          .kb .main {
+            display: grid;
+            grid-template-columns: 178px minmax(0, 1fr) 410px;
+            min-height: 0;
+          }
+          .kb .rail {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 4px 0 24px 24px;
+          }
+          .kb .rail button {
+            min-height: 54px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 16px;
+            background: none;
+            text-align: left;
+            font-weight: 800;
+            font-size: 15.5px;
+            color: var(--ink2);
+          }
+          .kb .rail button:hover {
+            background: #fff;
+          }
+          .kb .rail button.on {
+            background: var(--navy);
+            color: #fff;
+            box-shadow: 0 10px 18px rgba(11, 20, 36, 0.25);
+          }
+          .kb .board {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+            padding: 4px 22px 24px 18px;
+          }
+          .kb .find {
+            position: relative;
+          }
+          .kb .find input {
+            width: 100%;
+            height: 56px;
+            padding: 0 64px 0 20px;
+            border: 0;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: var(--lift);
+            color: var(--navy);
+            font: inherit;
+            font-size: 16px;
+          }
+          .kb .find input::placeholder {
+            color: #66718a;
+          }
+          .kb .find kbd {
+            position: absolute;
+            right: 16px;
+            top: 17px;
+          }
+          .kb h2 {
+            margin: 8px 0 0 4px;
+            font-size: 14px;
+            font-weight: 850;
+            color: var(--ink2);
+          }
+          .kb .fav {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+          }
+          .kb .f {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 112px;
+            padding: 14px 46px 14px 16px;
+            border: 0;
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: var(--lift);
+            text-align: left;
+            transition: transform 0.12s ease-out;
+          }
+          .kb .f img {
+            flex: none;
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 8px 16px rgba(11, 20, 36, 0.22);
+          }
+          .kb .f b {
+            display: block;
+            font-size: 17px;
+            font-weight: 850;
+            line-height: 1.2;
+          }
+          .kb .f i,
+          .kb .t i {
+            display: block;
+            margin-top: 3px;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--ink2);
+            font-variant-numeric: tabular-nums;
+          }
+          .kb .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+          }
+          .kb .t {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 8px 13px;
+            border: 0;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: var(--lift);
+            text-align: center;
+            transition: transform 0.12s ease-out;
+          }
+          .kb .t img,
+          .kb .ph {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 7px 14px rgba(11, 20, 36, 0.2);
+          }
+          .kb .ph {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--tint);
+            color: var(--blue7);
+            font-weight: 900;
+            font-size: 21px;
+            box-shadow: none;
+          }
+          .kb .t b {
+            margin-top: 9px;
+            font-size: 14.5px;
+            font-weight: 800;
+            line-height: 1.2;
+          }
+          .kb .t i {
+            font-size: 13.5px;
+          }
+          .kb .f:active,
+          .kb .t:active {
+            transform: scale(0.96);
+          }
+          .kb .in {
+            box-shadow:
+              0 0 0 3px var(--blue),
+              var(--lift);
+          }
+          .kb .cnt {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            min-width: 30px;
+            height: 30px;
+            padding: 0 9px;
+            border-radius: 15px;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 850;
+            font-size: 15px;
+            line-height: 30px;
+            text-align: center;
+          }
+
+          .kb .tray {
+            display: flex;
+            flex-direction: column;
+            margin: 4px 24px 24px 0;
+            padding: 22px 20px 20px;
+            border-radius: 30px;
+            background: #fff;
+            box-shadow:
+              0 1px 2px rgba(11, 20, 36, 0.06),
+              0 22px 46px rgba(11, 20, 36, 0.13);
+          }
+          .kb .tray header {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding-bottom: 6px;
+          }
+          .kb .tray h1 {
+            margin: 0;
+            font-size: 23px;
+            font-weight: 850;
+            letter-spacing: -0.015em;
+          }
+          .kb .tray header span {
+            font-weight: 600;
+            color: var(--ink2);
+          }
+          .kb .tray header button {
+            min-height: 44px;
+            margin-left: auto;
+            padding: 0 4px;
+            border: 0;
+            background: none;
+            font-weight: 700;
+            color: var(--ink2);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+          }
+          .kb .lines {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+          }
+          .kb .ln {
+            display: grid;
+            grid-template-columns: 50px minmax(0, 1fr) auto;
+            gap: 2px 12px;
+            align-items: center;
+            padding: 11px 0;
+            border-top: 1px solid var(--line);
+          }
+          .kb .ln img {
+            grid-row: span 2;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+          }
+          .kb .ln b {
+            font-size: 15.5px;
+            font-weight: 800;
+          }
+          .kb .ln .amt {
+            font-weight: 850;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+          }
+          .kb .ln .unit {
+            font-size: 13px;
+            color: var(--ink2);
+            font-variant-numeric: tabular-nums;
+          }
+          .kb .stp {
+            display: flex;
+            align-items: center;
+            justify-self: end;
+            gap: 4px;
+          }
+          .kb .stp button {
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--paper);
+            font-size: 21px;
+            font-weight: 800;
+            line-height: 1;
+            box-shadow: 0 2px 0 var(--line);
+          }
+          .kb .stp span {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 850;
+            font-variant-numeric: tabular-nums;
+          }
+          .kb .sum {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0 10px;
+            border-top: 1px solid var(--line);
+            color: var(--ink2);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+          }
+          .kb .disc {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            min-height: 48px;
+            padding: 0 16px;
+            border: 2px dashed #b9c0ce;
+            border-radius: 16px;
+            background: none;
+            font-weight: 800;
+          }
+          .kb .total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: auto;
+            padding-top: 14px;
+          }
+          .kb .total span {
+            font-weight: 800;
+            color: var(--ink2);
+          }
+          .kb .total b {
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+          }
+          .kb .pay {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-height: 70px;
+            margin-top: 12px;
+            border: 0;
+            border-radius: 22px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 21px;
+            font-weight: 900;
+            box-shadow:
+              0 4px 0 var(--blue7),
+              0 16px 26px rgba(51, 80, 140, 0.3);
+            transition:
+              transform 0.1s ease-out,
+              box-shadow 0.1s ease-out;
+          }
+          .kb .pay:active {
+            transform: translateY(4px);
+            box-shadow:
+              0 0 0 var(--blue7),
+              0 6px 12px rgba(51, 80, 140, 0.3);
+          }
+          .kb .pay kbd {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+          }
+          .kb .fine {
+            margin: 12px 0 0;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--ink2);
+          }
+
+          @media (max-width: 1100px) {
+            .kb .main {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .kb .rail {
+              flex-direction: row;
+              overflow-x: auto;
+              padding: 4px 24px 12px;
+            }
+            .kb .rail button {
+              flex: none;
+            }
+            .kb .board {
+              padding: 4px 24px 20px;
+            }
+            .kb .tray {
+              margin: 0 24px 24px;
+            }
+            .kb .meta span {
+              display: none;
+            }
+          }
+          @media (max-width: 620px) {
+            .kb .fav {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .kb .grid {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .kb .seg {
+              margin-left: 6px;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .kb .f,
+            .kb .t,
+            .kb .pay {
+              transition: none;
+            }
+          }
+        </style>
+      </helmet>
+      <div class="kb">
+        <header class="bar">
+          <img src="/_blob/1a5a4517793027b23a230b0ebb3d7d16" alt="" />
+          <b>Takar POS</b>
+          <nav class="seg" aria-label="Menu kasir">
+            <a class="on" href="#" aria-current="page">Kasir</a>
+            <a href="#">Riwayat</a>
+          </nav>
+          <div class="meta">
+            <span class="demo">Demo, data simulasi</span>
+            <span>Kopi Sudut Pagi, Cabang Dago</span>
+            <a class="acct" href="#">Akun</a>
+          </div>
+        </header>
+
+        <div class="main">
+          <nav class="rail" aria-label="Kategori">
+            <button class="on" type="button" aria-pressed="true">Semua</button>
+            <button type="button" aria-pressed="false">Kopi</button>
+            <button type="button" aria-pressed="false">Non-Kopi</button>
+            <button type="button" aria-pressed="false">Teh</button>
+            <button type="button" aria-pressed="false">Makanan</button>
+            <button type="button" aria-pressed="false">Roti &amp; Camilan</button>
+            <button type="button" aria-pressed="false">Kemasan</button>
+          </nav>
+
+          <section class="board" aria-label="Produk">
+            <div class="find">
+              <label
+                for="kb-cari"
+                style="
+                  position: absolute;
+                  width: 1px;
+                  height: 1px;
+                  overflow: hidden;
+                  clip-path: inset(50%);
+                "
+                >Cari produk</label
+              >
+              <input id="kb-cari" type="search" placeholder="Cari nama atau SKU" />
+              <kbd>F2</kbd>
+            </div>
+            <h2>Paling sering dipesan</h2>
+            <div class="fav">
+              <button class="f" type="button">
+                <img src="/_blob/8432ce5ad5cef416691732199960a9d1" alt="" /><span
+                  ><b>Es Kopi Susu</b><i>Rp 18.000</i></span
+                >
+              </button>
+              <button class="f in" type="button">
+                <img src="/_blob/0d8be89025ada50d7aecc4e8a80f6026" alt="" /><span
+                  ><b>Americano</b><i>Rp 20.000</i></span
+                ><span class="cnt">1</span>
+              </button>
+              <button class="f in" type="button">
+                <img src="/_blob/4b967c891ff5ddbe8ead376bd9e45246" alt="" /><span
+                  ><b>Es Kopi Gula Aren</b><i>Rp 20.000</i></span
+                ><span class="cnt">1</span>
+              </button>
+            </div>
+            <h2>Semua produk</h2>
+            <div class="grid">
+              <button class="t in" type="button">
+                <img src="/_blob/42a754de5ad2445c6a0c46681be83292" alt="" /><b>Cappuccino</b
+                ><i>Rp 24.000</i><span class="cnt">1</span>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/b07526024fda50117fc164f59d52e1e0" alt="" /><b>Caffe Latte</b
+                ><i>Rp 25.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/a0c250caf042fcffa7645e34f889ba9e" alt="" /><b>Kopi Susu Panas</b
+                ><i>Rp 17.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/e36620515a81558be800c408135659ca" alt="" /><b>Kopi Tubruk</b
+                ><i>Rp 12.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/07b7b5ccfcd1a4c9b7db484b8d70704e" alt="" /><b>Cokelat Panas</b
+                ><i>Rp 22.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/d3567ef68c3ffb5eb9fca989e3949ac2" alt="" /><b>Es Cokelat</b
+                ><i>Rp 23.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/2c863f4f68cdd1a99bf2199a1f134142" alt="" /><b>Matcha Latte</b
+                ><i>Rp 26.000</i>
+              </button>
+              <button class="t" type="button">
+                <span class="ph" aria-hidden="true">SJ</span><b>Susu Jahe</b><i>Rp 15.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/495c728f201c632ff5d9062f2cb159ca" alt="" /><b>Es Teh Manis</b
+                ><i>Rp 8.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/53c48375b9218ddfd30856086bbd1761" alt="" /><b>Es Lemon Tea</b
+                ><i>Rp 14.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/5027cbb72976a47858fad8115fe677ed" alt="" /><b>Croissant Mentega</b
+                ><i>Rp 18.000</i>
+              </button>
+              <button class="t" type="button">
+                <img src="/_blob/3ad904a2ca0e4ad0a858e95d4c3f6ddb" alt="" /><b>Kentang Goreng</b
+                ><i>Rp 18.000</i>
+              </button>
+            </div>
+          </section>
+
+          <aside class="tray" aria-label="Pesanan">
+            <header>
+              <h1>Pesanan</h1>
+              <span>3 barang</span><button type="button">Kosongkan</button>
+            </header>
+            <ul class="lines">
+              <li class="ln">
+                <img src="/_blob/0d8be89025ada50d7aecc4e8a80f6026" alt="" /><b>Americano</b
+                ><span class="amt">Rp 20.000</span><span class="unit">Rp 20.000 per barang</span
+                ><span class="stp"
+                  ><button type="button" aria-label="Kurangi Americano">−</button><span>1</span
+                  ><button type="button" aria-label="Tambah Americano">+</button></span
+                >
+              </li>
+              <li class="ln">
+                <img src="/_blob/4b967c891ff5ddbe8ead376bd9e45246" alt="" /><b>Es Kopi Gula Aren</b
+                ><span class="amt">Rp 20.000</span><span class="unit">Rp 20.000 per barang</span
+                ><span class="stp"
+                  ><button type="button" aria-label="Kurangi Es Kopi Gula Aren">−</button
+                  ><span>1</span
+                  ><button type="button" aria-label="Tambah Es Kopi Gula Aren">+</button></span
+                >
+              </li>
+              <li class="ln">
+                <img src="/_blob/42a754de5ad2445c6a0c46681be83292" alt="" /><b>Cappuccino</b
+                ><span class="amt">Rp 24.000</span><span class="unit">Rp 24.000 per barang</span
+                ><span class="stp"
+                  ><button type="button" aria-label="Kurangi Cappuccino">−</button><span>1</span
+                  ><button type="button" aria-label="Tambah Cappuccino">+</button></span
+                >
+              </li>
+            </ul>
+            <div class="sum"><span>Subtotal</span><span>Rp 64.000</span></div>
+            <button class="disc" type="button">Tambah diskon<kbd>F4</kbd></button>
+            <div class="total"><span>Total</span><b>Rp 64.000</b></div>
+            <button class="pay" type="button">Bayar<kbd>F9</kbd></button>
+            <p class="fine">Data simulasi. Tidak ada pembayaran sungguhan.</p>
+          </aside>
+        </div>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":860}}'>
+      class Component extends DCLogic {
+      renderVals() {
+      return {};
+      }
+      }
+    </script>
+  </body>
+</html>

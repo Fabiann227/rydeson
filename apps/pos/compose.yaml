@@ -1,0 +1,50 @@
+# Takar POS on the RYDESON preview server. One service: the database is a file inside it.
+#
+#   POS_VERSION=<version> docker compose -f apps/pos/compose.yaml up -d
+#
+# The session secret is read from a file that exists on the server only (POS_ENV_FILE,
+# default /opt/rydeson/pos.env). It is never stored in this repository.
+
+name: rydeson-pos
+
+services:
+  pos:
+    image: rydeson-pos:${POS_VERSION:?set POS_VERSION to the image tag}
+    container_name: rydeson-pos
+    restart: unless-stopped
+    init: true
+    user: node
+    ports:
+      - '127.0.0.1:4400:4400'
+    env_file:
+      - ${POS_ENV_FILE:-/opt/rydeson/pos.env}
+    environment:
+      APP_ORIGIN: ${POS_APP_ORIGIN:-https://pos.76-13-22-7.sslip.io}
+      DATABASE_PATH: /data/pos.db
+      TRUSTED_PROXY_HOPS: '1'
+      COMPANY_SITE_URL: ${POS_COMPANY_SITE_URL:-https://rydeson.76-13-22-7.sslip.io}
+      NODE_OPTIONS: --max-old-space-size=384
+    # The image is immutable at run time: only the database volume and /tmp are writable.
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+      - /repo/apps/pos/.next/cache:size=16m,uid=1000,gid=1000
+    volumes:
+      - pos-data:/data
+    mem_limit: 640m
+    memswap_limit: 640m
+    cpus: 1.0
+    pids_limit: 256
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  pos-data:

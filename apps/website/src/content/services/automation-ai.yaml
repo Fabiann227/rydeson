@@ -1,0 +1,46 @@
+order: 3
+title:
+  id: Otomasi & AI
+  en: Automation & AI
+summary:
+  id: Mengalihkan pekerjaan berulang ke sistem, agar tim Anda bisa fokus pada pekerjaan yang butuh pertimbangan.
+  en: Handing repetitive work to systems so your team can focus on work that needs judgment.
+problems:
+  - id: Tim menghabiskan waktu menyalin data dari satu aplikasi ke aplikasi lain.
+    en: The team spends hours copying data from one application to another.
+  - id: Tugas rutin sering terlewat karena bergantung pada ingatan seseorang.
+    en: Routine tasks are missed because they depend on someone remembering.
+  - id: Aplikasi yang dipakai tidak saling terhubung, sehingga informasi terlambat sampai.
+    en: The applications in use are not connected, so information arrives late.
+offerings:
+  - name:
+      id: Otomasi Proses Bisnis
+      en: Business Process Automation
+    description:
+      id: Memetakan proses yang berjalan, lalu mengotomasi langkah yang berulang dan rawan kesalahan.
+      en: Mapping the process as it runs today, then automating the steps that are repetitive and error-prone.
+  - name:
+      id: Otomasi Alur Kerja
+      en: Workflow Automation
+    description:
+      id: Alur persetujuan, notifikasi, dan penugasan yang berjalan sendiri dan tercatat.
+      en: Approval, notification, and assignment flows that run on their own and leave a record.
+  - name:
+      id: Solusi Berbasis AI
+      en: AI-Powered Solutions
+    description:
+      id: Penerapan AI untuk tugas yang tepat, seperti merangkum dokumen, mengelompokkan data, atau menjawab pertanyaan berulang, dengan pemeriksaan manusia di tempat yang perlu.
+      en: Applying AI to the right tasks, such as summarising documents, classifying data, or answering recurring questions, with human review where it matters.
+  - name:
+      id: Integrasi Sistem
+      en: System Integration
+    description:
+      id: Menghubungkan aplikasi yang sudah Anda pakai agar data mengalir tanpa input ulang.
+      en: Connecting the applications you already use so data flows without re-entry.
+outcomes:
+  - id: Waktu kerja tim berpindah dari tugas administratif ke pekerjaan bernilai lebih tinggi.
+    en: Team time moves from administrative tasks to higher-value work.
+  - id: Proses berjalan konsisten, dengan riwayat yang bisa ditelusuri.
+    en: Processes run consistently, with a history that can be traced.
+  - id: Kesalahan input dan keterlambatan informasi berkurang.
+    en: Fewer input errors and fewer delays in information.

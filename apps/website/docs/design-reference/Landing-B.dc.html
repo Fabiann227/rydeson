@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Landing B — Etalase</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wdth,wght,YTLC@0,6..12,75..125,200..1000,440..540&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          .b {
+            --navy: #0b1424;
+            --n8: #1a2740;
+            --blue: #4164ad;
+            --blue7: #33508c;
+            --cyan: #40c5ee;
+            --purple: #803392;
+            --paper: #f3f5f9;
+            --ink2: #4a5670;
+            --line: #dce0e8;
+            --tint: #e3e9f5;
+            --lift: 0 1px 2px rgba(11, 20, 36, 0.06), 0 12px 30px rgba(11, 20, 36, 0.08);
+            font-family: 'Nunito Sans', system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--navy);
+            font-size: 18px;
+            line-height: 1.6;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+          }
+          .b * {
+            box-sizing: border-box;
+          }
+          .b a {
+            color: inherit;
+            text-decoration: none;
+          }
+          .b a:focus-visible,
+          .b button:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+          }
+          .b sc-if,
+          .b sc-for {
+            display: contents;
+          }
+          .b .wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+          }
+
+          .b .top .wrap {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            height: 92px;
+          }
+          .b .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+          }
+          .b .brand img {
+            height: 40px;
+            width: auto;
+            display: block;
+          }
+          .b .brand span {
+            font-weight: 300;
+            font-size: 22px;
+            letter-spacing: 0.22em;
+          }
+          .b .nav {
+            display: flex;
+            gap: 4px;
+            margin-left: auto;
+            font-weight: 700;
+            font-size: 16px;
+          }
+          .b .nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 12px;
+          }
+          .b .nav a:hover {
+            background: #fff;
+          }
+          .b .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 58px;
+            padding: 0 30px;
+            border: 0;
+            border-radius: 16px;
+            background: var(--blue);
+            color: #fff;
+            font: inherit;
+            font-weight: 800;
+            font-size: 17px;
+            cursor: pointer;
+            box-shadow:
+              0 3px 0 var(--blue7),
+              0 16px 26px rgba(51, 80, 140, 0.3);
+            transition:
+              transform 0.12s ease-out,
+              box-shadow 0.12s ease-out;
+          }
+          .b .btn:hover {
+            transform: translateY(-1px);
+          }
+          .b .btn:active {
+            transform: translateY(3px);
+            box-shadow:
+              0 0 0 var(--blue7),
+              0 6px 12px rgba(51, 80, 140, 0.3);
+          }
+          .b .btn.o {
+            background: #fff;
+            color: var(--navy);
+            box-shadow:
+              0 3px 0 var(--line),
+              0 12px 22px rgba(11, 20, 36, 0.07);
+          }
+          .b .btn.c {
+            background: var(--cyan);
+            color: var(--navy);
+            box-shadow:
+              0 3px 0 #2a9cc4,
+              0 16px 26px rgba(3, 7, 14, 0.4);
+          }
+          .b .btn.s {
+            min-height: 46px;
+            padding: 0 20px;
+            border-radius: 13px;
+            font-size: 15.5px;
+          }
+
+          .b .hero {
+            position: relative;
+            padding: 44px 0 130px;
+          }
+          .b .slab {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 70px;
+            width: 43%;
+            background: var(--navy);
+            border-radius: 56px 0 0 56px;
+          }
+          .b .hero .wrap {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 64px;
+            align-items: center;
+          }
+          .b h1 {
+            margin: 0;
+            font-weight: 850;
+            font-size: clamp(44px, 5.7vw, 84px);
+            line-height: 0.98;
+            letter-spacing: -0.032em;
+          }
+          .b .lead {
+            margin: 30px 0 0;
+            max-width: 27em;
+            color: var(--ink2);
+            font-size: 20px;
+            text-wrap: pretty;
+          }
+          .b .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 40px;
+          }
+          .b .fine {
+            margin: 26px 0 0;
+            max-width: 30em;
+            font-size: 15px;
+            color: var(--ink2);
+          }
+
+          .b .stage {
+            position: relative;
+          }
+          .b .tablet {
+            position: relative;
+            background: #101b30;
+            border-radius: 38px;
+            padding: 14px;
+            box-shadow:
+              inset 0 2px 0 #34425f,
+              0 44px 70px rgba(11, 20, 36, 0.38),
+              0 10px 20px rgba(11, 20, 36, 0.25);
+          }
+          .b .screen {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 240px;
+            gap: 14px;
+            min-height: 486px;
+            padding: 16px;
+            border-radius: 25px;
+            background: var(--paper);
+            font-size: 14px;
+            line-height: 1.3;
+          }
+          .b .bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--ink2);
+          }
+          .b .bar b {
+            font-size: 16px;
+            color: var(--navy);
+          }
+          .b .chip {
+            margin-left: auto;
+            padding: 4px 11px;
+            border-radius: 99px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--purple);
+          }
+          .b .tiles {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+          }
+          .b .tile {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 14px 6px 13px;
+            border: 0;
+            border-radius: 20px;
+            background: #fff;
+            font: inherit;
+            color: inherit;
+            text-align: center;
+            cursor: pointer;
+            box-shadow:
+              0 1px 2px rgba(11, 20, 36, 0.06),
+              0 7px 16px rgba(11, 20, 36, 0.07);
+            transition: transform 0.12s ease-out;
+          }
+          .b .tile:hover {
+            transform: translateY(-2px);
+          }
+          .b .tile:active {
+            transform: scale(0.95);
+          }
+          .b .tile img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 7px 14px rgba(11, 20, 36, 0.2);
+          }
+          .b .tile .nm {
+            margin-top: 5px;
+            font-weight: 800;
+            font-size: 14px;
+            line-height: 1.2;
+          }
+          .b .tile .pr {
+            color: var(--ink2);
+            font-variant-numeric: tabular-nums;
+          }
+          .b .tile .cnt {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            min-width: 27px;
+            height: 27px;
+            padding: 0 8px;
+            border-radius: 14px;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 800;
+            line-height: 27px;
+          }
+          .b .tip {
+            margin: 16px 2px 0 96px;
+            color: var(--ink2);
+            font-size: 13.5px;
+          }
+          .b .order {
+            display: flex;
+            flex-direction: column;
+            padding: 18px 16px 16px;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .b .order h3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 0 0 12px;
+            font-size: 16px;
+            font-weight: 850;
+          }
+          .b .order h3 > span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink2);
+          }
+          .b .lines {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 9px;
+          }
+          .b .lines li {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-variant-numeric: tabular-nums;
+          }
+          .b .lines li > span:first-child {
+            font-weight: 700;
+          }
+          .b .lines li > span:last-child {
+            white-space: nowrap;
+          }
+          .b .hint {
+            margin: 0;
+            color: var(--ink2);
+          }
+          .b .tot {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 2px dashed var(--line);
+          }
+          .b .tot > span {
+            display: block;
+            font-size: 13px;
+            color: var(--ink2);
+          }
+          .b .tot b {
+            display: block;
+            font-size: 30px;
+            font-weight: 850;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+          }
+          .b .pay {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 12px;
+            border: 0;
+            border-radius: 14px;
+            background: var(--blue);
+            color: #fff;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--blue7);
+          }
+          .b .pay:active {
+            transform: translateY(3px);
+            box-shadow: none;
+          }
+          .b .clear {
+            min-height: 44px;
+            margin-top: 4px;
+            border: 0;
+            background: none;
+            font: inherit;
+            font-weight: 700;
+            color: var(--ink2);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+          }
+          .b .done {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 6px;
+            text-align: center;
+          }
+          .b .done i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--cyan);
+          }
+          .b .done b {
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 850;
+          }
+          .b .done > span {
+            font-size: 26px;
+            font-weight: 850;
+            font-variant-numeric: tabular-nums;
+          }
+          .b .cup {
+            position: absolute;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 7px solid #fff;
+            box-shadow: 0 20px 30px rgba(11, 20, 36, 0.4);
+          }
+          .b .cup.one {
+            left: -92px;
+            bottom: -66px;
+            width: 158px;
+            height: 158px;
+          }
+          .b .cup.two {
+            right: -48px;
+            top: -76px;
+            width: 116px;
+            height: 116px;
+          }
+
+          .b .sec {
+            padding: 30px 0 124px;
+          }
+          .b h2 {
+            margin: 0;
+            max-width: 17em;
+            font-weight: 850;
+            font-size: clamp(32px, 3.7vw, 54px);
+            line-height: 1.04;
+            letter-spacing: -0.028em;
+            text-wrap: balance;
+          }
+          .b .sub {
+            margin: 20px 0 0;
+            max-width: 34em;
+            color: var(--ink2);
+            font-size: 19px;
+          }
+          .b .bento {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 56px;
+          }
+          .b .card {
+            position: relative;
+            overflow: hidden;
+            grid-column: span 5;
+            min-height: 420px;
+            padding: 38px;
+            border-radius: 30px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .b .card.wide {
+            grid-column: span 7;
+          }
+          .b .card h3 {
+            margin: 0;
+            font-size: 29px;
+            font-weight: 850;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+          }
+          .b .card p {
+            margin: 12px 0 0;
+            max-width: 23em;
+            color: var(--ink2);
+            font-size: 17px;
+          }
+          .b .cap {
+            font-size: 14px !important;
+            margin-top: 16px !important;
+          }
+          .b .peek {
+            position: absolute;
+            right: -56px;
+            bottom: -56px;
+            width: 80%;
+            border-radius: 16px;
+            border: 7px solid var(--navy);
+            box-shadow: 0 24px 40px rgba(11, 20, 36, 0.28);
+            transform: rotate(-3deg);
+          }
+          .b .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            height: 150px;
+            margin-top: 30px;
+          }
+          .b .bars i {
+            flex: 1;
+            border-radius: 10px 10px 4px 4px;
+            background: var(--blue);
+          }
+          .b .bars i.now {
+            background: repeating-linear-gradient(135deg, #8fa4d1 0 6px, #a9bae0 6px 12px);
+          }
+          .b .days {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink2);
+            text-align: center;
+          }
+          .b .days span {
+            flex: 1;
+          }
+          .b .flow {
+            display: grid;
+            gap: 18px;
+            margin-top: 28px;
+          }
+          .b .node {
+            position: relative;
+            padding: 14px 18px;
+            border-radius: 15px;
+            background: var(--paper);
+            font-size: 15.5px;
+            font-weight: 700;
+            line-height: 1.35;
+          }
+          .b .node + .node::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: -18px;
+            width: 3px;
+            height: 18px;
+            background: var(--blue);
+          }
+          .b .node.end {
+            background: var(--navy);
+            color: #fff;
+          }
+          .b .duo {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 36px;
+            align-items: center;
+            height: 100%;
+          }
+          .b .slips {
+            display: grid;
+            gap: 14px;
+          }
+          .b .slip {
+            padding: 18px 20px;
+            border-radius: 6px 16px 16px 16px;
+            background: var(--tint);
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.3;
+            box-shadow: 0 8px 16px rgba(11, 20, 36, 0.1);
+          }
+          .b .slip.w {
+            background: #fff;
+            border: 2px solid var(--navy);
+          }
+
+          .b .panel {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 40px;
+            margin-top: 56px;
+            padding: 48px 48px 52px;
+            border-radius: 30px;
+            background: #fff;
+            box-shadow: var(--lift);
+            list-style: none;
+          }
+          .b .panel b {
+            display: block;
+            font-size: 76px;
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            color: var(--blue);
+          }
+          .b .panel h3 {
+            margin: 18px 0 8px;
+            font-size: 22px;
+            font-weight: 850;
+            line-height: 1.2;
+          }
+          .b .panel p {
+            margin: 0;
+            color: var(--ink2);
+            font-size: 16px;
+          }
+
+          .b .shelf {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: 22px;
+            margin-top: 56px;
+          }
+          .b .app {
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+            padding: 40px;
+            border-radius: 30px;
+            background: var(--navy);
+            color: #fff;
+          }
+          .b .app h3 {
+            margin: 16px 0 0;
+            font-size: 38px;
+            font-weight: 850;
+            letter-spacing: -0.025em;
+            line-height: 1.05;
+          }
+          .b .app p {
+            margin: 12px 0 26px;
+            max-width: 22em;
+            color: #b9c0ce;
+            font-size: 17px;
+          }
+          .b .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 13px;
+            border-radius: 99px;
+            font-size: 14px;
+            font-weight: 800;
+            background: var(--cyan);
+            color: var(--navy);
+          }
+          .b .tag.q {
+            background: var(--tint);
+            color: var(--blue7);
+          }
+          .b .app .peek {
+            width: 66%;
+            right: -60px;
+            bottom: -84px;
+            border-color: #2a3854;
+          }
+          .b .side {
+            display: grid;
+            gap: 22px;
+          }
+          .b .mini {
+            padding: 32px;
+            border-radius: 30px;
+            background: #fff;
+            box-shadow: var(--lift);
+          }
+          .b .mini h3 {
+            margin: 14px 0 6px;
+            font-size: 23px;
+            font-weight: 850;
+            letter-spacing: -0.015em;
+            line-height: 1.15;
+          }
+          .b .mini p {
+            margin: 0;
+            color: var(--ink2);
+            font-size: 16px;
+          }
+          .b .soon {
+            padding: 30px 32px;
+            border-radius: 30px;
+            border: 2px dashed #b9c0ce;
+          }
+          .b .soon h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            font-weight: 850;
+          }
+          .b .soon ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 4px;
+            color: var(--ink2);
+            font-size: 16px;
+          }
+          .b .more {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin-top: 10px;
+            font-weight: 800;
+            color: var(--blue7);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+          }
+
+          .b .talk {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 48px;
+            align-items: center;
+            padding: 72px;
+            border-radius: 44px;
+            background: var(--navy);
+            color: #fff;
+          }
+          .b .talk p {
+            margin: 18px 0 0;
+            max-width: 30em;
+            color: #b9c0ce;
+            font-size: 19px;
+          }
+          .b .talk div:last-child {
+            display: grid;
+            gap: 12px;
+            justify-items: start;
+          }
+          .b .talk a.ig {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: underline;
+            text-decoration-color: var(--cyan);
+            text-underline-offset: 5px;
+          }
+          .b footer .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 40px;
+            padding-top: 44px;
+            padding-bottom: 56px;
+            font-size: 15.5px;
+            color: var(--ink2);
+          }
+          .b footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 26px;
+            margin-left: auto;
+            font-weight: 700;
+          }
+          .b footer nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+          }
+
+          @media (max-width: 1080px) {
+            .b .hero {
+              padding-bottom: 80px;
+            }
+            .b .slab {
+              top: auto;
+              height: 46%;
+              width: 100%;
+              bottom: 0;
+              border-radius: 56px 56px 0 0;
+            }
+            .b .hero .wrap,
+            .b .shelf,
+            .b .talk,
+            .b .duo {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .b .card,
+            .b .card.wide {
+              grid-column: span 12;
+            }
+            .b .panel {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .b .cup.one {
+              left: -24px;
+            }
+          }
+          @media (max-width: 720px) {
+            .b .wrap {
+              padding: 0 20px;
+            }
+            .b .nav {
+              display: none;
+            }
+            .b .top .btn {
+              margin-left: auto;
+            }
+            .b .screen {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .b .tip {
+              margin-left: 2px;
+            }
+            .b .cup {
+              display: none;
+            }
+            .b .card,
+            .b .mini,
+            .b .app {
+              padding: 28px;
+            }
+            .b .card {
+              min-height: 0;
+            }
+            .b .peek {
+              position: static;
+              width: 100%;
+              margin-top: 24px;
+              transform: none;
+            }
+            .b .panel {
+              grid-template-columns: minmax(0, 1fr);
+              padding: 32px 28px;
+            }
+            .b .talk {
+              padding: 40px 28px;
+              border-radius: 32px;
+            }
+            .b footer nav {
+              margin-left: 0;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .b .btn,
+            .b .tile {
+              transition: none;
+            }
+          }
+        </style>
+      </helmet>
+      <div class="b">
+        <header class="top">
+          <div class="wrap">
+            <a class="brand" href="#" aria-label="RYDESON, beranda"
+              ><img src="/_blob/1a5a4517793027b23a230b0ebb3d7d16" alt="" /><span>rydeson</span></a
+            >
+            <nav class="nav" aria-label="Navigasi utama">
+              <a href="#layanan">Layanan</a>
+              <a href="#proyek">Proyek</a>
+              <a href="#cara-kerja">Cara kerja</a>
+              <a href="#">English</a>
+            </nav>
+            <a class="btn s" href="#kontak">Diskusikan kebutuhan</a>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="slab"></div>
+          <div class="wrap">
+            <div>
+              <h1>Coba dulu. Baru kita bicara.</h1>
+              <p class="lead">
+                RYDESON membangun website, aplikasi, dan sistem data untuk bisnis. Portofolio kami
+                bisa Anda pakai langsung. Mulailah dari kasir kecil ini: ketuk produknya, lalu
+                bayar.
+              </p>
+              <div class="cta">
+                <a class="btn" href="https://pos.76-13-22-7.sslip.io">Buka demo lengkapnya</a>
+                <a class="btn o" href="#kontak">Diskusikan kebutuhan Anda</a>
+              </div>
+              <p class="fine">
+                Kasir ini potongan ringkas dari Takar POS, dengan data simulasi untuk toko fiktif
+                “Kopi Sudut Pagi”.
+              </p>
+            </div>
+
+            <div class="stage">
+              <div class="tablet">
+                <div class="screen">
+                  <div>
+                    <div class="bar">
+                      <b>Takar POS</b><span>Cabang Dago</span
+                      ><span class="chip">Data simulasi</span>
+                    </div>
+                    <div class="tiles">
+                      <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+                        <button
+                          class="tile"
+                          type="button"
+                          onClick="{{ p.add }}"
+                          aria-label="{{ p.label }}"
+                        >
+                          <img src="{{ p.img }}" alt="" />
+                          <span class="nm">{{ p.name }}</span>
+                          <span class="pr">{{ p.priceText }}</span>
+                          <sc-if value="{{ p.has }}" hint-placeholder-val="{{ false }}"
+                            ><span class="cnt">{{ p.count }}</span></sc-if
+                          >
+                        </button>
+                      </sc-for>
+                    </div>
+                    <p class="tip">Ketuk produk untuk menambah ke pesanan.</p>
+                  </div>
+                  <aside class="order" aria-live="polite" aria-label="Pesanan">
+                    <sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}">
+                      <div class="done">
+                        <i
+                          ><svg
+                            width="30"
+                            height="30"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 12.5l4.5 4.5L19 7.5"></path></svg
+                        ></i>
+                        <b>Penjualan tersimpan</b>
+                        <span>{{ totalText }}</span>
+                      </div>
+                      <button class="pay" type="button" onClick="{{ reset }}">Pesanan baru</button>
+                    </sc-if>
+                    <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+                      <h3>Pesanan <span>{{ countText }}</span></h3>
+                      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"
+                        ><p class="hint">Belum ada barang. Ketuk produk di sebelah kiri.</p></sc-if
+                      >
+                      <ul class="lines">
+                        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+                          <li><span>{{ l.text }}</span><span>{{ l.amount }}</span></li>
+                        </sc-for>
+                      </ul>
+                      <div class="tot"><span>Total</span><b>{{ totalText }}</b></div>
+                      <button class="pay" type="button" onClick="{{ pay }}">Bayar</button>
+                      <button class="clear" type="button" onClick="{{ reset }}">Kosongkan</button>
+                    </sc-if>
+                  </aside>
+                </div>
+              </div>
+              <img class="cup one" src="/_blob/42a754de5ad2445c6a0c46681be83292" alt="" />
+              <img class="cup two" src="/_blob/2c863f4f68cdd1a99bf2199a1f134142" alt="" />
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="layanan">
+          <div class="wrap">
+            <h2>Empat hal yang kami kerjakan untuk bisnis Anda.</h2>
+            <div class="bento">
+              <article class="card wide">
+                <h3>Pengembangan Digital</h3>
+                <p>
+                  Website, aplikasi web, dan sistem internal yang dirancang sesuai cara bisnis Anda
+                  bekerja.
+                </p>
+                <img
+                  class="peek"
+                  src="/_blob/b09eb8a6931b776ba3ac2270b6c5adf0"
+                  alt="Layar kasir Takar POS, salah satu aplikasi web yang dibangun RYDESON."
+                />
+              </article>
+              <article class="card">
+                <h3>Solusi Data</h3>
+                <p>
+                  Mengumpulkan, merapikan, dan menyajikan data agar keputusan tidak lagi berdasarkan
+                  perkiraan.
+                </p>
+                <div
+                  class="bars"
+                  role="img"
+                  aria-label="Grafik batang penjualan bersih tujuh hari terakhir dari data simulasi Takar POS; tertinggi pada hari Sabtu."
+                >
+                  <i style="height: 77%"></i><i style="height: 87%"></i><i style="height: 75%"></i
+                  ><i style="height: 75%"></i><i style="height: 93%"></i><i style="height: 100%"></i
+                  ><i class="now" style="height: 46%"></i>
+                </div>
+                <div class="days" aria-hidden="true">
+                  <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span
+                  ><span>Sab</span><span>Min</span>
+                </div>
+                <p class="cap">
+                  Penjualan bersih 7 hari terakhir, data simulasi Takar POS. Hari Minggu masih
+                  berjalan.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Otomasi &amp; AI</h3>
+                <p>
+                  Mengalihkan pekerjaan berulang ke sistem, agar tim Anda bisa fokus pada pekerjaan
+                  yang butuh pertimbangan.
+                </p>
+                <div class="flow">
+                  <div class="node">Stok sebuah produk turun di bawah batas</div>
+                  <div class="node">Sistem menyusun daftar yang perlu dipesan</div>
+                  <div class="node end">
+                    Pemilik menerima ringkasannya, tanpa mengecek satu per satu
+                  </div>
+                </div>
+                <p class="cap">Contoh alur otomasi.</p>
+              </article>
+              <article class="card wide">
+                <div class="duo">
+                  <div>
+                    <h3>Konsultasi TI</h3>
+                    <p>
+                      Arahan teknologi yang jujur, agar investasi Anda tepat sasaran sebelum satu
+                      baris kode pun ditulis.
+                    </p>
+                  </div>
+                  <div class="slips">
+                    <div class="slip" style="transform: rotate(-2deg)">
+                      Bangun sendiri, atau pakai yang sudah ada?
+                    </div>
+                    <div class="slip w" style="transform: rotate(1.5deg); margin-left: 28px">
+                      Sistem mana yang harus saling terhubung?
+                    </div>
+                    <div class="slip" style="transform: rotate(-1deg); margin-left: 8px">
+                      Apa yang dikerjakan lebih dulu?
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="cara-kerja">
+          <div class="wrap">
+            <h2>Dari masalah yang jelas menuju sistem yang bisa diandalkan.</h2>
+            <ol class="panel">
+              <li>
+                <b>1</b>
+                <h3>Pahami</h3>
+                <p>
+                  Kami mulai dari bisnis Anda: proses yang berjalan, hambatannya, dan hasil yang
+                  ingin dicapai.
+                </p>
+              </li>
+              <li>
+                <b>2</b>
+                <h3>Rancang</h3>
+                <p>
+                  Kebutuhan dituangkan menjadi spesifikasi dan rancangan antarmuka yang Anda tinjau
+                  sebelum pengembangan dimulai.
+                </p>
+              </li>
+              <li>
+                <b>3</b>
+                <h3>Bangun</h3>
+                <p>
+                  Sistem dikembangkan bertahap dalam bagian kecil yang bisa dicoba, diuji, dan
+                  dikoreksi sejak awal.
+                </p>
+              </li>
+              <li>
+                <b>4</b>
+                <h3>Serahkan &amp; rawat</h3>
+                <p>
+                  Hasil diserahkan bersama dokumentasi, panduan penggunaan, dan rencana
+                  pemeliharaan.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="sec" id="proyek">
+          <div class="wrap">
+            <h2>Dua aplikasi sudah bisa dicoba. Lima lagi dalam rencana.</h2>
+            <p class="sub">
+              Setiap aplikasi ditampilkan dengan status pengembangan yang sebenarnya.
+            </p>
+            <div class="shelf">
+              <article class="app">
+                <span class="tag">Demo tersedia</span>
+                <h3>Takar POS</h3>
+                <p>
+                  Aplikasi kasir dan pengelolaan stok untuk usaha ritel dan kuliner dengan beberapa
+                  cabang.
+                </p>
+                <a class="btn c s" href="https://pos.76-13-22-7.sslip.io">Buka demo</a>
+                <img
+                  class="peek"
+                  src="/_blob/a737c431280be48cb757d5b83021005f"
+                  alt="Dasbor pemilik Takar POS."
+                />
+              </article>
+              <div class="side">
+                <article class="mini">
+                  <span class="tag q">Versi pratinjau</span>
+                  <h3>RYDESON Company Website</h3>
+                  <p>Website resmi RYDESON, sekaligus rumah bagi katalog aplikasi ini.</p>
+                </article>
+                <article class="soon">
+                  <h3>Dalam rencana</h3>
+                  <ul>
+                    <li>Business Intelligence Dashboard</li>
+                    <li>Marketplace</li>
+                    <li>Corporate Website</li>
+                    <li>Internal Management System</li>
+                    <li>Automation Platform</li>
+                  </ul>
+                  <a class="more" href="#">Lihat seluruh katalog</a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="kontak" style="padding-bottom: 60px">
+          <div class="wrap">
+            <div class="talk">
+              <div>
+                <h2 style="max-width: 12em">Ceritakan kebutuhan Anda.</h2>
+                <p>
+                  Jelaskan kondisi bisnis Anda saat ini dan apa yang ingin dicapai. Tidak perlu
+                  istilah teknis. Menerjemahkannya menjadi solusi adalah tugas kami.
+                </p>
+              </div>
+              <div>
+                <a class="btn c" href="#">Diskusikan kebutuhan Anda</a>
+                <a class="ig" href="https://instagram.com/rydeson.id">Instagram @rydeson.id</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <div class="wrap">
+            <a class="brand" href="#" aria-label="RYDESON, beranda"
+              ><img src="/_blob/1a5a4517793027b23a230b0ebb3d7d16" alt="" /><span>rydeson</span></a
+            >
+            <span>Building Growth, Creating Trust. © 2026 RYDESON Growth Agency</span>
+            <nav aria-label="Navigasi footer">
+              <a href="#layanan">Layanan</a>
+              <a href="#proyek">Katalog aplikasi</a>
+              <a href="#">Tentang kami</a>
+              <a href="#kontak">Kontak</a>
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4360}}'>
+      class Component extends DCLogic {
+      renderVals() {
+      var self = this;
+      var st = this.state || {};
+      var qty = st.qty || { americano: 1, cappuccino: 1 };
+      var paid = !!st.paid;
+      var rp = function (n) {
+      return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      };
+      var list = [
+      { id: 'americano', name: 'Americano', price: 20000, img: '/_blob/0d8be89025ada50d7aecc4e8a80f6026' },
+      { id: 'cappuccino', name: 'Cappuccino', price: 24000, img: '/_blob/42a754de5ad2445c6a0c46681be83292' },
+      { id: 'aren', name: 'Es Kopi Gula Aren', price: 20000, img: '/_blob/4b967c891ff5ddbe8ead376bd9e45246' },
+      { id: 'matcha', name: 'Matcha Latte', price: 26000, img: '/_blob/2c863f4f68cdd1a99bf2199a1f134142' },
+      { id: 'lemon', name: 'Es Lemon Tea', price: 14000, img: '/_blob/53c48375b9218ddfd30856086bbd1761' },
+      { id: 'croissant', name: 'Croissant Mentega', price: 18000, img: '/_blob/5027cbb72976a47858fad8115fe677ed' }
+      ];
+      var total = 0;
+      var count = 0;
+      var lines = [];
+      var products = list.map(function (p) {
+      var n = qty[p.id] || 0;
+      total += n * p.price;
+      count += n;
+      if (n > 0) {
+      lines.push({ text: n + ' × ' + p.name, amount: rp(n * p.price) });
+      }
+      return {
+      name: p.name,
+      priceText: rp(p.price),
+      img: p.img,
+      count: n,
+      has: n > 0 && !paid,
+      label: 'Tambah ' + p.name + ' ke pesanan',
+      add: function () {
+      var next = paid ? {} : Object.assign({}, qty);
+      next[p.id] = (next[p.id] || 0) + 1;
+      self.setState({ qty: next, paid: false });
+      }
+      };
+      });
+      return {
+      products: products,
+      lines: lines,
+      totalText: rp(total),
+      countText: count + ' barang',
+      paid: paid,
+      open: !paid,
+      empty: count === 0,
+      pay: function () {
+      if (count > 0) {
+      self.setState({ paid: true });
+      }
+      },
+      reset: function () {
+      self.setState({ qty: {}, paid: false });
+      }
+      };
+      }
+      }
+    </script>
+  </body>
+</html>

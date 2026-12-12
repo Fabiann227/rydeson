@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectActions from '../components/ProjectActions.astro';
+import StatusTag from '../components/StatusTag.astro';
+import { categories, projectTypes } from '../data/catalog';
+import type { Project } from '../lib/content';
+import { formatDate, path, projectPath, useTranslations } from '../i18n';
+import type { Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = useTranslations(locale);
+const d = t.projects.detail;
+const data = project.data;
+const built = data.status !== 'planned';
+const [cover, ...gallery] = data.screenshots;
+---
+
+<Base
+  locale={locale}
+  title={`${data.name} — RYDESON`}
+  description={data.summary[locale]}
+  paths={{ id: projectPath(project.id, 'id'), en: projectPath(project.id, 'en') }}
+  section="projects"
+>
+  <section class="shell pt-8 md:pt-12">
+    <a href={path('projects', locale)} class="link-strong">
+      {d.back}
+    </a>
+    <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <StatusTag status={data.status} locale={locale} />
+      <span class="label text-ink-muted">{categories[data.category].label[locale]}</span>
+    </div>
+    <h1 class="title-page mt-4 max-w-4xl">{data.name}</h1>
+    <p class="mt-5 max-w-2xl text-lg text-ink-muted md:text-xl">{data.summary[locale]}</p>
+  </section>
+
+  <div class="shell grid gap-x-12 gap-y-10 pb-10 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-x-14 xl:gap-x-16">
+    <!-- Facts and actions. First in the source so they lead on small screens. -->
+    <aside class="lg:order-2 lg:col-span-4" aria-label={d.overview}>
+      <div class="rounded-card bg-surface p-6 shadow-rest lg:sticky lg:top-28">
+        <dl class="border-b border-line">
+          <div class="flex items-baseline justify-between gap-4 pb-4">
+            <dt class="label text-ink-muted">{d.type}</dt>
+            <dd class="text-right font-bold">{projectTypes[data.projectType].label[locale]}</dd>
+          </div>
+          <div class="border-t border-line py-4">
+            <dt class="label text-ink-muted">{built ? d.stack : d.stackPlanned}</dt>
+            <dd class="mt-3">
+              <ul class="flex flex-wrap gap-2">
+                {data.stack.map((item) => (
+                  <li class="rounded-full bg-surface-muted px-3 py-1 text-sm font-bold">{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 border-t border-line py-4">
+            <dt class="label text-ink-muted">{d.updated}</dt>
+            <dd class="text-right">
+              <time datetime={data.updated.toISOString().slice(0, 10)}>
+                {formatDate(data.updated, locale)}
+              </time>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-6">
+          <ProjectActions project={project} locale={locale} showDetails={false} />
+          <p class="mt-3 text-sm text-ink-muted">
+            {data.demoUrl && data.demoVerifiedOn
+              ? d.demoVerified(formatDate(data.demoVerifiedOn, locale))
+              : d.demoPending}
+          </p>
+        </div>
+
+        {data.repoUrl && (
+          <a href={data.repoUrl} rel="noopener" class="link-strong mt-3">
+            Repository
+          </a>
+        )}
+      </div>
+    </aside>
+
+    <div class="lg:order-1 lg:col-span-8">
+      {/* A cover only when there is a real screenshot; the header already names the app. */}
+      {cover && (
+        <div class="frame mb-12">
+          <Image
+            src={cover.src}
+            alt={cover.alt[locale]}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 64rem) 48rem, 100vw"
+            loading="eager"
+          />
+        </div>
+      )}
+
+      <section>
+        <h2 class="text-2xl font-extrabold tracking-tight">{d.about}</h2>
+        <p class="prose-rds mt-4">{data.description[locale]}</p>
+      </section>
+
+      {data.demoNotice && (
+        <section class="mt-10 rounded-card bg-surface px-7 py-6 shadow-rest">
+          <h2 class="label text-accent-hover">{d.demoNotice}</h2>
+          <p class="mt-2 text-ink-muted">{data.demoNotice[locale]}</p>
+        </section>
+      )}
+
+      <section class="mt-12">
+        <h2 class="text-2xl font-extrabold tracking-tight">{d.problems}</h2>
+        <ul class="mt-5 border-b border-line">
+          {data.problems.map((problem) => (
+            <li class="border-t border-line py-4 text-ink-muted">{problem[locale]}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="mt-12">
+        <h2 class="text-2xl font-extrabold tracking-tight">{d.features}</h2>
+        <ul class="mt-5 grid gap-x-10 border-b border-line sm:grid-cols-2">
+          {data.features.map((feature) => (
+            <li class="flex gap-3 border-t border-line py-4">
+              <span aria-hidden="true" class="mt-2.5 size-2 shrink-0 rounded-full bg-accent" />
+              <span>{feature[locale]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* The first screenshot is the cover above; the gallery shows the rest. */}
+      <section class:list={['mt-12', { hidden: data.screenshots.length === 1 }]}>
+        <h2 class="text-2xl font-extrabold tracking-tight">{d.screenshots}</h2>
+        {gallery.length > 0 ? (
+          <ul class="mt-6 grid gap-8">
+            {gallery.map((shot) => (
+              <li class="frame">
+                <Image
+                  src={shot.src}
+                  alt={shot.alt[locale]}
+                  widths={[640, 960, 1280]}
+                  sizes="(min-width: 64rem) 48rem, 100vw"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-4 max-w-2xl text-ink-muted">{d.noScreenshots}</p>
+        )}
+      </section>
+    </div>
+  </div>
+
+  <CtaBand locale={locale} title={d.ctaTitle} body={d.ctaBody} />
+</Base>
+
+<style>
+  /* A real screen, set in a white frame so it reads as an object on the page. */
+  .frame {
+    overflow: hidden;
+    border: 0.5rem solid var(--color-white);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    box-shadow: var(--shadow-stage);
+  }
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

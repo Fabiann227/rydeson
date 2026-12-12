@@ -1,0 +1,17 @@
+---
+import MessageView from '../views/MessageView.astro';
+import { routes, useTranslations } from '../i18n';
+
+// One static 404 for the whole site, in the default language with a link to both homes.
+const t = useTranslations('en');
+---
+
+<MessageView
+  locale="en"
+  metaTitle={t.meta.notFound.title}
+  metaDescription={t.meta.notFound.description}
+  paths={routes.home}
+  title={t.notFound.title}
+  body={t.notFound.body}
+  back={t.notFound.back}
+/>

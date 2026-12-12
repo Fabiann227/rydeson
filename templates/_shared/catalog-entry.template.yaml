@@ -1,0 +1,63 @@
+# Catalog entry. Copy to apps/website/src/content/projects/<slug>.yaml
+# The file name becomes the URL: /proyek/<slug>/ and /en/projects/<slug>/
+# Field reference and rules: docs/workflows/catalog-registration.md
+# Every visitor-facing text needs both languages: id (Indonesian) and en (English).
+
+name: Application Name
+
+# corporate-websites | marketplace-ecommerce | business-management-pos |
+# data-analytics | automation-ai | custom-web-apps
+category: custom-web-apps
+
+# concept | internal-product | client-project
+projectType: concept
+
+# planned | in-development | demo-available | live | archived
+# demo-available and live require a verified demoUrl.
+status: planned
+
+summary:
+  id: Satu kalimat tentang aplikasi ini.
+  en: One sentence about this application.
+
+description:
+  id: Satu atau dua paragraf singkat.
+  en: One or two short paragraphs.
+
+problems:
+  - id: Masalah bisnis yang dipecahkan.
+    en: A business problem it solves.
+
+features:
+  - id: Fitur utama.
+    en: A key feature.
+
+# Plain technology names. For a planned entry this is the intended stack.
+stack:
+  - TypeScript
+
+# Real screenshots only, stored in apps/website/src/assets/projects/<slug>/
+# screenshots:
+#   - src: ../../assets/projects/<slug>/dashboard.png
+#     alt:
+#       id: Deskripsi tangkapan layar.
+#       en: Description of the screenshot.
+
+# Set only after opening the deployed URL and completing the primary journey.
+# demoUrl: https://
+# demoVerifiedOn: 2026-01-31
+
+# Expected for every demo: what is simulated.
+# demoNotice:
+#   id: Seluruh data di dalam demo adalah data simulasi.
+#   en: All data in the demo is simulated.
+
+# repoUrl: https://
+
+# true shows the entry on the homepage.
+featured: false
+
+# Lower comes first in listings.
+order: 100
+
+updated: 2026-01-31

@@ -1,0 +1,53 @@
+---
+import { useTranslations } from '../../../i18n';
+import type { Locale } from '../../../i18n';
+
+/**
+ * The questions a consulting engagement starts from, written as slips of paper on a desk.
+ * They are questions, not claims, so they are the whole visual: no icon explains them better.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const b = useTranslations(locale).home.bento;
+---
+
+<ul class="slips">
+  {b.questions.map((question) => (
+    <li class="slip">{question}</li>
+  ))}
+</ul>
+
+<style>
+  .slips {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .slip {
+    padding: 1.125rem 1.25rem;
+    border-radius: 0.375rem 1rem 1rem 1rem;
+    background: var(--color-blue-100);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    line-height: 1.3;
+    box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--color-navy) 10%, transparent);
+  }
+
+  /* Dropped on the desk rather than filed: each slip lies at its own slight angle. */
+  .slip:nth-child(1) {
+    rotate: -2deg;
+  }
+  .slip:nth-child(2) {
+    margin-left: 1.75rem;
+    rotate: 1.5deg;
+    border: 2px solid var(--color-navy);
+    background: var(--color-surface);
+  }
+  .slip:nth-child(3) {
+    margin-left: 0.5rem;
+    rotate: -1deg;
+  }
+</style>

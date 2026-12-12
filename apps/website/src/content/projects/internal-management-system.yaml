@@ -1,0 +1,33 @@
+name: Internal Management System
+category: custom-web-apps
+projectType: concept
+status: planned
+order: 60
+updated: 2026-11-25
+summary:
+  id: Sistem operasional untuk mengelola data, pengguna, dan alur persetujuan di dalam organisasi.
+  en: An operational system for managing records, users, and approval workflows inside an organisation.
+description:
+  id: Aplikasi demonstrasi sistem internal dengan pengelolaan pengguna berbasis peran, pencatatan data, dan alur kerja yang dapat ditelusuri. Data yang digunakan adalah data simulasi.
+  en: A demonstration internal system with role-based user management, record keeping, and traceable workflows. The data used is simulated.
+problems:
+  - id: Proses internal berjalan lewat spreadsheet dan pesan yang sulit dilacak.
+    en: Internal processes run on spreadsheets and messages that are hard to trace.
+  - id: Tidak jelas siapa mengerjakan apa dan sampai di tahap mana.
+    en: It is unclear who is doing what, and at which stage.
+  - id: Hak akses terhadap data belum diatur dengan baik.
+    en: Access to data is not properly controlled.
+features:
+  - id: Pengelolaan pengguna dan hak akses berbasis peran
+    en: User management with role-based access
+  - id: Pencatatan dan pencarian data operasional
+    en: Operational record keeping and search
+  - id: Alur persetujuan bertahap
+    en: Multi-step approval workflows
+  - id: Riwayat aktivitas untuk audit
+    en: Activity history for audit
+stack:
+  - TypeScript
+  - Next.js
+  - PostgreSQL
+  - Tailwind CSS

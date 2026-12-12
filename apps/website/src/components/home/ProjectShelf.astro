@@ -1,0 +1,228 @@
+---
+import { Image } from 'astro:assets';
+import StatusTag from '../StatusTag.astro';
+import type { Project, Screenshot } from '../../lib/content';
+import { path, projectPath, useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * The portfolio as a shelf: the application that can be tried takes the large navy card, the
+ * other built one a smaller white card, and the applications that do not exist yet are a
+ * dashed list that says so. Every status comes from the catalog entry, never from this file.
+ */
+interface Props {
+  locale: Locale;
+  /** The application put forward. Without one the shelf shows only the side column. */
+  lead?: Project;
+  /** A real screen of the lead application. */
+  leadScreen?: Screenshot;
+  second?: Project;
+  planned: Project[];
+}
+
+const { locale, lead, leadScreen, second, planned } = Astro.props;
+const t = useTranslations(locale);
+const h = t.home;
+---
+
+<div class="shelf">
+  {lead && (
+    <article class="app on-navy">
+      <StatusTag status={lead.data.status} locale={locale} surface="navy" />
+      <h3>{lead.data.name}</h3>
+      <p>{lead.data.summary[locale]}</p>
+      <div class="acts">
+        {lead.data.demoUrl && (
+          <a
+            href={lead.data.demoUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-chunky btn-chunky-cyan"
+          >
+            {t.common.liveDemo}
+            <span class="sr-only">
+              : {lead.data.name} ({t.common.opensInNewTab})
+            </span>
+          </a>
+        )}
+        <a href={projectPath(lead.id, locale)} class="link-strong">
+          {t.common.viewDetails}
+          <span class="sr-only">: {lead.data.name}</span>
+        </a>
+      </div>
+      {leadScreen && (
+        <Image
+          class="peek"
+          src={leadScreen.src}
+          alt={leadScreen.alt[locale]}
+          widths={[560, 1120]}
+          sizes="(min-width: 68rem) 28rem, 100vw"
+          loading="lazy"
+        />
+      )}
+    </article>
+  )}
+
+  <div class="side">
+    {second && (
+      <article class="mini">
+        <StatusTag status={second.data.status} locale={locale} />
+        <h3>
+          <a href={projectPath(second.id, locale)}>{second.data.name}</a>
+        </h3>
+        <p>{second.data.summary[locale]}</p>
+      </article>
+    )}
+
+    {planned.length > 0 && (
+      <article class="soon">
+        <h3>{h.plannedTitle}</h3>
+        <ul>
+          {planned.map((project) => (
+            <li>
+              <a href={projectPath(project.id, locale)}>{project.data.name}</a>
+            </li>
+          ))}
+        </ul>
+        <a href={path('projects', locale)} class="link-strong">
+          {t.common.allProjects}
+        </a>
+      </article>
+    )}
+  </div>
+</div>
+
+<style>
+  .shelf {
+    display: grid;
+    gap: 1.375rem;
+  }
+
+  .app {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem;
+    border-radius: var(--radius-card);
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+  .app h3 {
+    margin-top: 1rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .app p {
+    max-width: 22em;
+    margin: 0.75rem 0 1.625rem;
+    color: var(--color-slate-300);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+  }
+
+  /* A real screen leaning out of the card's corner. */
+  .peek {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+    border: 0.4375rem solid var(--color-navy-700);
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 2.5rem color-mix(in srgb, var(--color-navy) 40%, transparent);
+  }
+
+  .side {
+    display: grid;
+    gap: 1.375rem;
+    align-content: start;
+  }
+
+  .mini {
+    padding: 1.75rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-rest);
+  }
+  .mini h3 {
+    margin: 0.875rem 0 0.375rem;
+    font-size: 1.4375rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .mini h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+  }
+  .mini h3 a:hover {
+    color: var(--color-accent-hover);
+  }
+  .mini p {
+    color: var(--color-ink-muted);
+  }
+
+  /* Dashed, because there is nothing behind it yet. */
+  .soon {
+    padding: 1.625rem 1.75rem;
+    border: var(--web-border-dashed);
+    border-radius: var(--radius-card);
+  }
+  .soon h3 {
+    margin-bottom: 0.625rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .soon ul {
+    display: grid;
+    gap: 0.125rem;
+  }
+  .soon a:not(.link-strong) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-ink-muted);
+  }
+  .soon a:not(.link-strong):hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (width >= 48rem) {
+    .app,
+    .mini {
+      padding: 2.5rem;
+    }
+    .soon {
+      padding: 1.875rem 2rem;
+    }
+    .app h3 {
+      font-size: 2.375rem;
+    }
+
+    .peek {
+      position: absolute;
+      right: -3.75rem;
+      bottom: -5.25rem;
+      width: 66%;
+      margin-top: 0;
+      rotate: -3deg;
+    }
+    .app {
+      min-height: 31.25rem;
+    }
+  }
+
+  @media (width >= 68rem) {
+    .shelf {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+</style>

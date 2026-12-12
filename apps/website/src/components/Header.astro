@@ -1,0 +1,199 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { htmlLang, otherLocale, path, useTranslations } from '../i18n';
+import type { Locale, Localized, RouteKey } from '../i18n';
+
+/** Site navigation: a frosted pill that floats over the page and stays in reach while scrolling. */
+interface Props {
+  locale: Locale;
+  paths: Localized;
+  section?: string;
+}
+
+const { locale, paths, section } = Astro.props;
+const t = useTranslations(locale);
+const alternate = otherLocale(locale);
+
+const items: { key: RouteKey; label: string }[] = [
+  { key: 'about', label: t.nav.about },
+  { key: 'services', label: t.nav.services },
+  { key: 'projects', label: t.nav.projects },
+  { key: 'contact', label: t.nav.contact },
+];
+---
+
+<header class="sticky top-0 z-40 px-3 pt-3 md:px-5 md:pt-4">
+  <div class="bar">
+    <a href={path('home', locale)} class="brand" aria-label={`${site.fullName}, ${t.nav.home}`}>
+      <Logo size={32} />
+    </a>
+
+    <nav aria-label={t.nav.primaryLabel} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {items.map((item) => (
+          <li>
+            <a
+              href={path(item.key, locale)}
+              aria-current={section === item.key ? 'page' : undefined}
+              class="item"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-1 lg:flex">
+      <a
+        href={paths[alternate]}
+        hreflang={htmlLang[alternate]}
+        lang={htmlLang[alternate]}
+        class="item"
+      >
+        {t.nav.switchTo}
+      </a>
+      <a href={path('contact', locale)} class="btn btn-primary ml-2">
+        {t.nav.cta}
+      </a>
+    </div>
+
+    <!-- Small screens: a native disclosure, so the menu works without JavaScript. -->
+    <details class="group lg:hidden" data-mobile-menu>
+      <summary class="toggle">
+        <span class="group-open:hidden">{t.nav.openMenu}</span>
+        <span class="hidden group-open:inline">{t.nav.closeMenu}</span>
+      </summary>
+      <nav aria-label={t.nav.primaryLabel} class="sheet">
+        <ul>
+          {items.map((item) => (
+            <li>
+              <a
+                href={path(item.key, locale)}
+                aria-current={section === item.key ? 'page' : undefined}
+                class="row"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href={paths[alternate]}
+              hreflang={htmlLang[alternate]}
+              lang={htmlLang[alternate]}
+              class="row"
+            >
+              {t.nav.switchTo}
+            </a>
+          </li>
+        </ul>
+        <a href={path('contact', locale)} class="btn btn-primary mt-3 w-full">
+          {t.nav.cta}
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-inline: auto;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border: 1px solid var(--color-white);
+    border-radius: 9999px;
+    background: var(--color-glass);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-rest);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-right: 0.75rem;
+    border-radius: 9999px;
+  }
+
+  .item,
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    transition: background-color var(--rds-duration-base) var(--ease-out);
+  }
+  .item:hover,
+  .item[aria-current='page'],
+  .toggle:hover {
+    background: var(--color-white);
+  }
+  .item[aria-current='page'] {
+    box-shadow: var(--shadow-rest);
+  }
+
+  .toggle {
+    cursor: pointer;
+    list-style: none;
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+  .toggle:hover {
+    background: var(--color-navy-800);
+  }
+  .toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The open menu hangs under the pill as its own sheet. */
+  .sheet {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 0.5rem);
+    padding: 0.75rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-control);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .row:hover,
+  .row[aria-current='page'] {
+    background: var(--color-surface-muted);
+  }
+
+  @media (width >= 64rem) {
+    .bar {
+      width: fit-content;
+    }
+  }
+</style>
+
+<script>
+  // Close the mobile menu with Escape, returning focus to its toggle.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

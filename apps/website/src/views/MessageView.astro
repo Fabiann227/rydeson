@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { path } from '../i18n';
+import type { Locale, Localized } from '../i18n';
+
+/** A single short statement with a way back: confirmation and not-found pages. */
+interface Props {
+  locale: Locale;
+  metaTitle: string;
+  metaDescription: string;
+  paths: Localized;
+  title: string;
+  body: string;
+  back: string;
+}
+
+const { locale, metaTitle, metaDescription, paths, title, body, back } = Astro.props;
+---
+
+<Base locale={locale} title={metaTitle} description={metaDescription} paths={paths} noindex>
+  <section class="shell py-20 md:py-32">
+    <h1 class="title-page max-w-3xl">{title}</h1>
+    <p class="mt-6 max-w-xl text-lg text-ink-muted">{body}</p>
+    <a href={path('home', locale)} class="btn btn-primary btn-lg mt-10">
+      {back}
+    </a>
+  </section>
+</Base>

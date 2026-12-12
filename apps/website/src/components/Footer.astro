@@ -1,0 +1,170 @@
+---
+import Logo from './Logo.astro';
+import { getServices } from '../lib/content';
+import { site } from '../config/site';
+import { path, servicePath, useTranslations } from '../i18n';
+import type { Locale, RouteKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const services = await getServices();
+
+const pages: { key: RouteKey; label: string }[] = [
+  { key: 'home', label: t.nav.home },
+  { key: 'about', label: t.nav.about },
+  { key: 'services', label: t.nav.services },
+  { key: 'projects', label: t.nav.projects },
+  { key: 'contact', label: t.nav.contact },
+];
+
+const { email, whatsapp } = site.contact;
+const year = new Date().getFullYear();
+---
+
+<footer class="shell pb-10">
+  <div class="grid gap-10 rounded-panel bg-surface p-8 shadow-rest md:grid-cols-12 md:p-12">
+    <div class="md:col-span-4">
+      <Logo size={40} />
+      <p class="mt-5 max-w-sm text-ink-muted">{t.footer.description}</p>
+      <p class="mt-5 font-extrabold">{site.tagline}</p>
+    </div>
+
+    <nav aria-label={t.nav.footerLabel} class="md:col-span-2">
+      <h2 class="label text-ink-subtle">{t.footer.sitemap}</h2>
+      <ul class="mt-3">
+        {pages.map((page) => (
+          <li>
+            <a href={path(page.key, locale)} class="entry">
+              {page.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="md:col-span-3">
+      <h2 class="label text-ink-subtle">{t.footer.services}</h2>
+      <ul class="mt-3">
+        {services.map((service) => (
+          <li>
+            <a href={servicePath(service.id, locale)} class="entry">
+              {service.data.title[locale]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="md:col-span-3">
+      <h2 class="label text-ink-subtle">{t.footer.connect}</h2>
+      <ul class="mt-3">
+        <li>
+          <a href={site.social.instagram.url} rel="noopener" class="entry">
+            {`Instagram ${site.social.instagram.handle}`}
+          </a>
+        </li>
+        {email && (
+          <li>
+            <a href={`mailto:${email}`} class="entry">
+              {email}
+            </a>
+          </li>
+        )}
+        {whatsapp && (
+          <li>
+            <a href={`https://wa.me/${whatsapp}`} rel="noopener" class="entry">
+              WhatsApp
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-2 text-sm">
+    <p class="text-ink-muted">{`© ${year} ${site.fullName}. ${t.footer.rights}`}</p>
+    <!-- Shown by the script below; without JavaScript nothing on the site needs pausing by hand. -->
+    <button type="button" class="motion" data-motion-toggle aria-pressed="false" hidden>
+      <span aria-hidden="true" class="motion-mark"></span>
+      {t.footer.pauseMotion}
+    </button>
+  </div>
+</footer>
+
+<style>
+  .entry {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-ink-muted);
+    transition: color var(--rds-duration-fast) var(--ease-out);
+  }
+  .entry:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .motion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 9999px;
+    background: var(--color-surface);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-rest);
+  }
+  .motion[hidden] {
+    display: none;
+  }
+  .motion[aria-pressed='true'] {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  /* Two bars while motion runs, a triangle once it is paused. */
+  .motion-mark {
+    width: 0.625rem;
+    height: 0.75rem;
+    border-inline: 0.1875rem solid currentColor;
+  }
+  .motion[aria-pressed='true'] .motion-mark {
+    width: 0;
+    height: 0;
+    border-block: 0.375rem solid transparent;
+    border-inline: 0.625rem solid currentColor;
+    border-inline-end-width: 0;
+  }
+</style>
+
+<script>
+  // One control stops every moving thing on the site, and the choice is remembered.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+  if (toggle) {
+    const root = document.documentElement;
+    const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.motion === 'off'));
+
+    toggle.addEventListener('click', () => {
+      const paused = root.dataset.motion !== 'off';
+      if (paused) root.dataset.motion = 'off';
+      else delete root.dataset.motion;
+      try {
+        if (paused) localStorage.setItem('rydeson:motion', 'off');
+        else localStorage.removeItem('rydeson:motion');
+      } catch {
+        // Storage can be blocked; the choice then lasts for this page only.
+      }
+      sync();
+    });
+
+    toggle.hidden = false;
+    sync();
+  }
+</script>

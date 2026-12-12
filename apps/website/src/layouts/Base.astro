@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import Backdrop from '../components/Backdrop.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { site } from '../config/site';
+import { htmlLang, ogLocale, otherLocale, useTranslations } from '../i18n';
+import type { Locale, Localized } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** This page's path in each language. Drives canonical, hreflang and the language switch. */
+  paths: Localized;
+  /** Which primary navigation item is current, if any. */
+  section?: 'home' | 'about' | 'services' | 'projects' | 'contact';
+  noindex?: boolean;
+}
+
+const { locale, title, description, paths, section, noindex = false } = Astro.props;
+const t = useTranslations(locale);
+const canonical = new URL(paths[locale], site.url).href;
+const alternate = otherLocale(locale);
+// A build for any host other than the real domain is a preview: keep it out of search engines.
+const isPreview = new URL(site.url).hostname !== site.productionHost;
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(noindex || isPreview) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={htmlLang[locale]} href={canonical} />
+    <link
+      rel="alternate"
+      hreflang={htmlLang[alternate]}
+      href={new URL(paths[alternate], site.url).href}
+    />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.en, site.url).href} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/icon-192.png" />
+    <meta name="theme-color" content="#0b1424" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:image" content={new URL('/brand/og.png', site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Applied before first paint so a visitor who paused motion never sees it start. -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem('rydeson:motion') === 'off') {
+          document.documentElement.dataset.motion = 'off';
+        }
+      } catch {
+        // Storage can be blocked; motion then simply follows the system setting.
+      }
+    </script>
+  </head>
+  <body class="relative isolate">
+    <Backdrop />
+    <a
+      href="#main"
+      class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-full focus-visible:bg-white focus-visible:px-5 focus-visible:py-3 focus-visible:font-bold focus-visible:text-navy focus-visible:shadow-raised"
+    >
+      {t.nav.skip}
+    </a>
+    <Header locale={locale} paths={paths} section={section} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <FloatingActions locale={locale} />
+  </body>
+</html>

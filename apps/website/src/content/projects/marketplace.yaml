@@ -1,0 +1,35 @@
+name: Marketplace
+category: marketplace-ecommerce
+projectType: concept
+status: planned
+order: 40
+updated: 2026-11-25
+summary:
+  id: Platform jual beli dengan katalog produk, keranjang, alur checkout, dan area penjual.
+  en: A buying and selling platform with a product catalog, cart, checkout flow, and seller area.
+description:
+  id: Aplikasi demonstrasi marketplace multi-penjual. Pembeli dapat mencari dan menyaring produk hingga menyelesaikan pesanan, sementara penjual mengelola produk dan pesanannya. Pembayaran di dalam demo bersifat simulasi.
+  en: A demonstration multi-seller marketplace. Buyers search and filter products through to a completed order, while sellers manage their products and orders. Payment in the demo is simulated.
+problems:
+  - id: Penjualan lewat chat dan media sosial sulit dikelola saat pesanan bertambah.
+    en: Selling through chat and social media becomes hard to manage as orders grow.
+  - id: Pembeli kesulitan menemukan produk tanpa pencarian dan penyaringan.
+    en: Buyers struggle to find products without search and filtering.
+  - id: Penjual membutuhkan tempat untuk mengelola produk dan memantau pesanan.
+    en: Sellers need a place to manage products and track orders.
+features:
+  - id: Katalog produk dengan pencarian dan penyaringan
+    en: Product catalog with search and filtering
+  - id: Halaman detail produk
+    en: Product detail pages
+  - id: Keranjang belanja dan alur checkout
+    en: Shopping cart and checkout flow
+  - id: Area penjual untuk produk dan pesanan
+    en: Seller area for products and orders
+  - id: Riwayat dan status pesanan untuk pembeli
+    en: Order history and status for buyers
+stack:
+  - TypeScript
+  - Next.js
+  - PostgreSQL
+  - Tailwind CSS

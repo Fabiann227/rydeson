@@ -1,0 +1,16 @@
+---
+import MessageView from '../../views/MessageView.astro';
+import { routes, useTranslations } from '../../i18n';
+
+const t = useTranslations('en');
+---
+
+<MessageView
+  locale="en"
+  metaTitle={t.meta.contactSent.title}
+  metaDescription={t.meta.contactSent.description}
+  paths={routes.contactSent}
+  title={t.contact.sent.title}
+  body={t.contact.sent.body}
+  back={t.contact.sent.back}
+/>

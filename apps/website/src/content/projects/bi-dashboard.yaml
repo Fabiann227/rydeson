@@ -1,0 +1,34 @@
+name: Business Intelligence Dashboard
+category: data-analytics
+projectType: concept
+status: planned
+featured: true
+order: 30
+updated: 2026-11-25
+summary:
+  id: Dashboard analitik yang merangkum kinerja bisnis dalam indikator dan grafik yang mudah dibaca.
+  en: An analytics dashboard that summarises business performance in readable indicators and charts.
+description:
+  id: Aplikasi demonstrasi yang memperlihatkan cara data penjualan dan operasional disajikan menjadi indikator kinerja, grafik tren, dan laporan yang bisa disaring. Dataset yang digunakan adalah data simulasi.
+  en: A demonstration application showing how sales and operational data become performance indicators, trend charts, and filterable reports. The dataset used is simulated.
+problems:
+  - id: Angka penting tersebar di banyak laporan dan sulit dibandingkan.
+    en: Important figures are spread across many reports and hard to compare.
+  - id: Menyusun laporan berkala memakan waktu dan rawan kesalahan.
+    en: Preparing periodic reports is slow and error-prone.
+  - id: Tren dan penyimpangan baru terlihat setelah terlambat.
+    en: Trends and deviations are noticed only when it is too late.
+features:
+  - id: Kartu indikator kinerja utama
+    en: Key performance indicator cards
+  - id: Grafik tren, perbandingan, dan komposisi
+    en: Trend, comparison, and composition charts
+  - id: Penyaringan berdasarkan periode, kategori, dan wilayah
+    en: Filtering by period, category, and region
+  - id: Tabel laporan yang bisa diekspor
+    en: Exportable report tables
+stack:
+  - TypeScript
+  - Next.js
+  - PostgreSQL
+  - Apache ECharts

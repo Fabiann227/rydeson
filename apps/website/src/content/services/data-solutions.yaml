@@ -1,0 +1,52 @@
+order: 2
+title:
+  id: Solusi Data
+  en: Data Solutions
+summary:
+  id: Mengumpulkan, merapikan, dan menyajikan data agar keputusan tidak lagi berdasarkan perkiraan.
+  en: Collecting, organising, and presenting data so decisions no longer rest on guesswork.
+problems:
+  - id: Data tersebar di banyak file dan sistem, dengan angka yang tidak pernah sama.
+    en: Data is scattered across files and systems, and the numbers never agree.
+  - id: Laporan disusun manual setiap minggu atau bulan dan memakan waktu berhari-hari.
+    en: Reports are assembled by hand every week or month and take days to produce.
+  - id: Informasi pasar dan pesaing sulit dipantau secara rutin.
+    en: Market and competitor information is hard to track on a regular basis.
+offerings:
+  - name:
+      id: Pengumpulan & Scraping Data
+      en: Data Scraping & Collection
+    description:
+      id: Pengumpulan data dari sumber publik dan sistem Anda secara terjadwal, dengan memperhatikan ketentuan penggunaan tiap sumber.
+      en: Scheduled collection of data from public sources and your own systems, respecting each source's terms of use.
+  - name:
+      id: Integrasi Basis Data
+      en: Database Integration
+    description:
+      id: Menyatukan data dari berbagai aplikasi ke dalam satu basis data yang konsisten.
+      en: Bringing data from separate applications into one consistent database.
+  - name:
+      id: Business Intelligence
+      en: Business Intelligence
+    description:
+      id: Definisi metrik yang disepakati dan laporan yang menjawab pertanyaan bisnis yang nyata.
+      en: Agreed metric definitions and reports that answer real business questions.
+  - name:
+      id: Analitik & Visualisasi Data
+      en: Data Analytics & Visualization
+    description:
+      id: Analisis dan grafik yang memperlihatkan tren, perbandingan, dan anomali dengan jelas.
+      en: Analysis and charts that make trends, comparisons, and anomalies clear.
+  - name:
+      id: Pengembangan Data Pipeline
+      en: Data Pipeline Development
+    description:
+      id: Alur otomatis yang memindahkan, memvalidasi, dan memperbarui data tanpa campur tangan manual.
+      en: Automated flows that move, validate, and refresh data without manual intervention.
+outcomes:
+  - id: Satu sumber angka yang dipercaya seluruh tim.
+    en: One set of numbers the whole team trusts.
+  - id: Laporan yang selalu terbaru tanpa perlu disusun ulang.
+    en: Reports that are always current without being rebuilt.
+  - id: Keputusan yang bisa dijelaskan dengan data yang mendasarinya.
+    en: Decisions that can be explained by the data behind them.

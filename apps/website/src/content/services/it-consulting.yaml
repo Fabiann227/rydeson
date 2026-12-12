@@ -1,0 +1,46 @@
+order: 4
+title:
+  id: Konsultasi TI
+  en: IT Consulting
+summary:
+  id: Arahan teknologi yang jujur, agar investasi Anda tepat sasaran sebelum satu baris kode pun ditulis.
+  en: Honest technology guidance, so your investment is well aimed before a single line of code is written.
+problems:
+  - id: Banyak pilihan teknologi dan vendor, tetapi tidak jelas mana yang sesuai kebutuhan.
+    en: There are many technology and vendor options, and it is unclear which one fits.
+  - id: Sistem yang ada sulit dikembangkan dan sering bermasalah.
+    en: Existing systems are hard to extend and fail often.
+  - id: Rencana digitalisasi ada, tetapi belum tahu harus mulai dari mana.
+    en: There is a plan to digitalise, but no clear place to start.
+offerings:
+  - name:
+      id: Konsultasi Teknologi
+      en: Technology Consulting
+    description:
+      id: Penilaian objektif atas pilihan yang tersedia, termasuk kapan sebaiknya tidak membangun apa pun.
+      en: An objective assessment of the options, including when the right answer is to build nothing.
+  - name:
+      id: Arsitektur Sistem
+      en: System Architecture
+    description:
+      id: Rancangan struktur sistem, data, dan integrasi yang sesuai skala serta anggaran Anda.
+      en: A design for systems, data, and integrations that fits your scale and budget.
+  - name:
+      id: Transformasi Digital
+      en: Digital Transformation
+    description:
+      id: Peta jalan bertahap untuk memindahkan proses manual ke digital tanpa mengganggu operasional.
+      en: A phased roadmap for moving manual processes to digital without disrupting operations.
+  - name:
+      id: Strategi Teknis
+      en: Technical Strategy
+    description:
+      id: Prioritas, urutan pengerjaan, dan risiko yang perlu diketahui sebelum mengambil keputusan besar.
+      en: Priorities, sequencing, and the risks to understand before making a major decision.
+outcomes:
+  - id: Keputusan teknologi yang didasari pemahaman atas pilihan dan konsekuensinya.
+    en: Technology decisions grounded in an understanding of the options and their consequences.
+  - id: Rencana yang realistis, dengan langkah pertama yang jelas.
+    en: A realistic plan with a clear first step.
+  - id: Terhindar dari biaya membangun sistem yang salah.
+    en: Avoiding the cost of building the wrong system.

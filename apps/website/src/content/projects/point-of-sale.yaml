@@ -1,0 +1,79 @@
+name: Takar POS
+category: business-management-pos
+projectType: concept
+status: demo-available
+demoUrl: https://pos.76-13-22-7.sslip.io
+demoVerifiedOn: 2026-12-11
+demoNotice:
+  id: Demo publik dengan data simulasi untuk toko fiktif "Kopi Sudut Pagi". Tidak ada pembayaran sungguhan, dan semua data kembali ke kondisi awal setiap jam. Akun demo tersedia di halaman masuk.
+  en: A public demo with simulated data for a fictional shop, "Kopi Sudut Pagi". No payment is real, and all data returns to its starting state every hour. Demo accounts are shown on the sign-in page.
+featured: true
+order: 20
+updated: 2026-12-11
+summary:
+  id: Aplikasi kasir dan pengelolaan stok untuk usaha ritel dan kuliner.
+  en: A cashier and stock management application for retail and food businesses.
+description:
+  id: Aplikasi demonstrasi untuk usaha dengan beberapa cabang. Pengunjung dapat menyelesaikan penjualan sebagai staf satu cabang, lalu masuk sebagai pemilik untuk melihat hasilnya di stok, riwayat, laporan, dan dasbor empat cabang. Staf hanya melihat cabangnya sendiri dan tidak pernah melihat HPP atau margin. Seluruh data di dalamnya adalah data simulasi.
+  en: A demonstration application for a business with several branches. A visitor can complete a sale as the staff of one branch, then sign in as the owner to see its effect across four branches in stock, history, reports, and the dashboard. Staff see only their own branch and never see cost or margin. All data in it is simulated.
+problems:
+  - id: Pencatatan penjualan manual membuat omzet harian sulit dipastikan.
+    en: Manual sales records make daily revenue hard to confirm.
+  - id: Stok sering tidak sesuai antara catatan dan kondisi di rak.
+    en: Stock records often differ from what is on the shelf.
+  - id: Pemilik usaha tidak punya gambaran cepat tentang produk yang paling laku.
+    en: Owners lack a quick view of which products sell best.
+features:
+  - id: Layar kasir untuk transaksi cepat, dengan pembayaran tunai dan QRIS simulasi
+    en: Checkout screen for fast transactions, with cash and simulated QRIS payment
+  - id: Pengelolaan produk, kategori, dan harga
+    en: Product, category, and price management
+  - id: Pemantauan stok dan riwayat pergerakannya
+    en: Stock tracking with movement history
+  - id: Laporan penjualan harian dan per periode
+    en: Daily and periodic sales reports
+  - id: Dasbor ringkasan untuk pemilik usaha
+    en: Summary dashboard for the owner
+  - id: Operasi beberapa cabang dengan data yang terpisah per cabang
+    en: Multi-branch operation with data kept separate per branch
+  - id: Peran pemilik dan staf cabang dengan hak akses berbeda
+    en: Owner and branch staff roles with different permissions
+  - id: Antarmuka dalam bahasa Indonesia dan Inggris
+    en: Interface in Indonesian and English
+stack:
+  - TypeScript
+  - Next.js
+  - React
+  - SQLite
+  - Tailwind CSS
+screenshots:
+  - src: ../../assets/projects/point-of-sale/kasir.png
+    alt:
+      id: Layar kasir Takar POS untuk Cabang Dago, dengan papan produk berfoto di kiri dan pesanan berisi tiga barang di kanan.
+      en: The Takar POS sale screen for Cabang Dago, with the photographed product board on the left and a three-item order on the right.
+    label:
+      id: Kasir
+      en: Checkout
+    caption:
+      id: Pilih produk dari papan berfoto. Pesanan dan total selalu berada di tempat yang sama.
+      en: Pick products from the photo board. The order and the total always stay in the same place.
+  - src: ../../assets/projects/point-of-sale/struk.png
+    alt:
+      id: Layar pembayaran Takar POS, dengan pilihan tunai atau QRIS simulasi, papan angka, dan ringkasan pesanan berisi tiga barang.
+      en: The Takar POS payment screen, with a choice of cash or simulated QRIS, a number pad, and the summary of a three-item order.
+    label:
+      id: Pembayaran
+      en: Payment
+    caption:
+      id: Tunai atau QRIS simulasi, dengan kembalian yang dihitung otomatis.
+      en: Cash or simulated QRIS, with the change worked out automatically.
+  - src: ../../assets/projects/point-of-sale/dasbor.png
+    alt:
+      id: Dasbor pemilik dengan penjualan bersih seluruh cabang hari ini, laba kotor, margin, dan tren tujuh hari.
+      en: The owner dashboard with today's net sales across all branches, gross profit, margin, and a seven-day trend.
+    label:
+      id: Dasbor pemilik
+      en: Owner dashboard
+    caption:
+      id: Penjualan bersih semua cabang, laba kotor, margin, dan hal yang perlu ditindak.
+      en: Net sales across all branches, gross profit, margin, and what needs attention.

@@ -1,0 +1,32 @@
+name: Corporate Website
+category: corporate-websites
+projectType: concept
+status: planned
+order: 50
+updated: 2026-11-25
+summary:
+  id: Contoh website perusahaan dengan halaman beranda, tentang, layanan, dan kontak.
+  en: A sample company website with home, about, services, and contact pages.
+description:
+  id: Aplikasi demonstrasi berupa website untuk sebuah perusahaan fiktif. Tujuannya memperlihatkan struktur, kualitas tampilan, dan kecepatan sebuah website korporat yang dikerjakan RYDESON.
+  en: A demonstration website for a fictional company. Its purpose is to show the structure, visual quality, and speed of a corporate website built by RYDESON.
+problems:
+  - id: Perusahaan membutuhkan profil daring yang tampil profesional dan mudah ditemukan.
+    en: A company needs an online profile that looks professional and is easy to find.
+  - id: Informasi layanan sulit diperbarui tanpa bantuan pengembang.
+    en: Service information is hard to update without a developer.
+  - id: Calon pelanggan tidak punya jalur yang jelas untuk menghubungi perusahaan.
+    en: Prospective customers have no clear way to get in touch.
+features:
+  - id: Halaman beranda, tentang, layanan, dan kontak
+    en: Home, about, services, and contact pages
+  - id: Konten terstruktur yang mudah diperbarui
+    en: Structured content that is easy to update
+  - id: Formulir kontak
+    en: Contact form
+  - id: Tampilan responsif di desktop, tablet, dan ponsel
+    en: Responsive layout on desktop, tablet, and phone
+stack:
+  - Astro
+  - TypeScript
+  - Tailwind CSS

@@ -1,0 +1,15 @@
+{
+  "name": "@rydeson/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RYDESON brand and semantic design tokens. Single source of truth for colour, type, radius and motion values.",
+  "type": "module",
+  "files": [
+    "tokens.css",
+    "tailwind.css"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tailwind.css": "./tailwind.css"
+  }
+}

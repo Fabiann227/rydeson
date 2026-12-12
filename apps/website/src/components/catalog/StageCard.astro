@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../../assets/brand/rydeson-mark.png';
+import StatusTag from '../StatusTag.astro';
+import { categories, projectTypes } from '../../data/catalog';
+import type { Project } from '../../lib/content';
+import { projectPath, useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * One application on the catalog stage: what it is, where it stands, and a way in.
+ * Its picture is the first real screenshot; an application that is not built yet says so
+ * instead of showing a mock-up.
+ */
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = useTranslations(locale);
+const { name, summary, category, projectType, status, screenshots, demoUrl } = project.data;
+const shot = screenshots[0];
+const planned = status === 'planned';
+---
+
+<article class:list={['card', planned && 'planned']} data-card>
+  <div class="body" data-card-body>
+    <StatusTag status={status} locale={locale} />
+    <h2 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight">{name}</h2>
+    <p class="mt-2 text-ink-muted">{summary[locale]}</p>
+    <p class="mt-3 text-sm font-bold text-ink-muted">
+      {`${categories[category].label[locale]}. ${projectTypes[projectType].label[locale]}.`}
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+      {demoUrl && (
+        <a href={demoUrl} target="_blank" rel="noopener" class="btn btn-primary">
+          {t.common.liveDemo}
+          <span class="sr-only">
+            : {name} ({t.common.opensInNewTab})
+          </span>
+        </a>
+      )}
+      <a href={projectPath(project.id, locale)} class="link-strong">
+        {t.common.viewDetails}
+        <span class="sr-only">: {name}</span>
+      </a>
+    </div>
+
+    {shot ? (
+      <div class="visual shot">
+        <Image src={shot.src} alt={shot.alt[locale]} widths={[540, 1080]} sizes="33rem" />
+      </div>
+    ) : planned ? (
+      <p class="visual empty">{t.projects.notBuilt}</p>
+    ) : (
+      <div class="visual brand" aria-hidden="true">
+        <Image src={mark} alt="" width={120} height={120} densities={[1, 2]} />
+      </div>
+    )}
+  </div>
+
+  <!-- On the stage, a card waiting at the side is brought forward by this cover. -->
+  <button type="button" class="reach" data-reach aria-label={t.projects.show(name)} hidden></button>
+</article>
+
+<style>
+  /* Standing layout: cards sit in a row that scrolls sideways. */
+  .card {
+    position: relative;
+    flex: none;
+    display: flex;
+    width: min(85vw, 24rem);
+    scroll-snap-align: center;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-rest);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 31rem;
+    padding: 1.75rem 1.75rem 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .planned .body {
+    padding-bottom: 1.75rem;
+  }
+
+  .visual {
+    flex: 1;
+    min-height: 9rem;
+    margin-top: 1.25rem;
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+    border: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: 0.875rem 0.875rem 0 0;
+  }
+  .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    border: 2px dashed var(--color-line-strong);
+    border-radius: 1.25rem;
+    text-align: center;
+    color: var(--color-ink-muted);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--color-navy);
+  }
+
+  .reach {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--web-glass-faint);
+    cursor: pointer;
+    transition: background-color var(--rds-duration-base) var(--ease-out);
+  }
+  .reach:hover {
+    background: transparent;
+  }
+  .reach[hidden] {
+    display: none;
+  }
+
+  /* On the stage: one card faces the visitor, the rest stand turned at its sides. */
+  @media (width >= 60rem) {
+    :global([data-stage][data-enhanced]) .card {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 36rem;
+      height: 36rem;
+      margin-left: -18rem;
+      box-shadow: var(--shadow-stage);
+      transition:
+        transform 700ms var(--web-ease-settle),
+        opacity 500ms ease;
+    }
+    :global([data-stage][data-enhanced]) .body {
+      min-height: 0;
+      height: 100%;
+    }
+
+    :global([data-stage][data-enhanced]) .card[data-slot='0'] {
+      z-index: 5;
+      transform: none;
+    }
+    :global([data-stage][data-enhanced]) .card[data-slot='1'] {
+      z-index: 4;
+      transform: translateX(64%) translateZ(-280px) rotateY(-34deg);
+    }
+    :global([data-stage][data-enhanced]) .card[data-slot='-1'] {
+      z-index: 4;
+      transform: translateX(-64%) translateZ(-280px) rotateY(34deg);
+    }
+    :global([data-stage][data-enhanced]) .card[data-slot='2'] {
+      z-index: 3;
+      opacity: 0.6;
+      transform: translateX(112%) translateZ(-520px) rotateY(-42deg);
+    }
+    :global([data-stage][data-enhanced]) .card[data-slot='-2'] {
+      z-index: 3;
+      opacity: 0.6;
+      transform: translateX(-112%) translateZ(-520px) rotateY(42deg);
+    }
+    :global([data-stage][data-enhanced]) .card[data-slot='x'] {
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateZ(-760px) scale(0.7);
+    }
+  }
+</style>

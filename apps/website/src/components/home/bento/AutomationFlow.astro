@@ -1,0 +1,56 @@
+---
+import { useTranslations } from '../../../i18n';
+import type { Locale } from '../../../i18n';
+
+/**
+ * One automated flow, shown as what it is: a sequence. Three steps, the last one landing on
+ * navy because that is where the work leaves the system and reaches a person.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const b = useTranslations(locale).home.bento;
+---
+
+<ol class="flow">
+  {b.flowSteps.map((step) => (
+    <li class="node">{step}</li>
+  ))}
+</ol>
+<p class="mt-4 text-sm text-ink-muted">{b.flowCaption}</p>
+
+<style>
+  .flow {
+    display: grid;
+    gap: 1.125rem;
+    margin-top: 1.75rem;
+  }
+
+  .node {
+    position: relative;
+    padding: 0.875rem 1.125rem;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-muted);
+    font-size: 0.96875rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* The connector between two steps. */
+  .node + .node::before {
+    content: '';
+    position: absolute;
+    left: 1.75rem;
+    top: -1.125rem;
+    width: 0.1875rem;
+    height: 1.125rem;
+    background: var(--color-blue);
+  }
+
+  .node:last-child {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+</style>

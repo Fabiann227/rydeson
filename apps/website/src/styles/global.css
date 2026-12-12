@@ -1,0 +1,582 @@
+@import 'tailwindcss';
+@import '@rydeson/design-tokens/tailwind.css';
+@import '@fontsource-variable/nunito-sans';
+
+/*
+ * Website-level styles. The site follows the "Panggung" direction; the home page follows
+ * "Etalase" (docs/design-system/principles.md). Brand values come from @rydeson/design-tokens.
+ * The --web-* tokens below belong to this app and are derived from brand tokens with
+ * color-mix(), so no raw colour is written here.
+ * Patterns are documented in docs/design-system/website-patterns.md.
+ */
+:root {
+  /* Pastel washes for the drifting backdrop. Decorative; text never relies on them. */
+  --web-tint-cyan: color-mix(in srgb, var(--rds-cyan) 34%, var(--rds-white));
+  --web-tint-purple: color-mix(in srgb, var(--rds-purple) 22%, var(--rds-white));
+  --web-tint-blue: color-mix(in srgb, var(--rds-blue) 26%, var(--rds-white));
+
+  /* Deep stops for coloured panels. Each is dark enough to carry white body text. */
+  --web-cyan-deep: color-mix(in srgb, var(--rds-cyan) 56%, var(--rds-navy));
+  --web-purple-deep: color-mix(in srgb, var(--rds-purple) 62%, var(--rds-navy));
+
+  /* Frosted surface for chrome that floats over the backdrop. */
+  --web-glass: color-mix(in srgb, var(--rds-white) 72%, transparent);
+  --web-glass-faint: color-mix(in srgb, var(--rds-white) 40%, transparent);
+
+  /* Gradients: the brand colours in order, with the cyan end deepened so text stays legible. */
+  --web-gradient-tile: linear-gradient(
+    140deg,
+    var(--web-cyan-deep),
+    var(--rds-blue) 60%,
+    var(--rds-purple)
+  );
+  --web-gradient-band: linear-gradient(
+    110deg,
+    var(--rds-navy),
+    var(--rds-blue-700),
+    var(--rds-purple),
+    var(--web-cyan-deep),
+    var(--rds-navy)
+  );
+
+  /* Elevation. Shadows are navy at low alpha, never neutral grey. */
+  --web-shadow-rest:
+    0 1px 2px color-mix(in srgb, var(--rds-navy) 6%, transparent),
+    0 14px 34px color-mix(in srgb, var(--rds-navy) 9%, transparent);
+  --web-shadow-raised:
+    0 2px 4px color-mix(in srgb, var(--rds-navy) 6%, transparent),
+    0 28px 50px color-mix(in srgb, var(--rds-navy) 14%, transparent);
+  --web-shadow-stage:
+    0 8px 20px color-mix(in srgb, var(--rds-navy) 10%, transparent),
+    0 40px 90px color-mix(in srgb, var(--rds-navy) 22%, transparent);
+  --web-shadow-action: 0 14px 30px color-mix(in srgb, var(--rds-navy) 28%, transparent);
+
+  /* Shape: soft and generous. Controls, cards, then the large panels. */
+  --web-radius-control: 0.875rem;
+  --web-radius-card: 1.75rem;
+  --web-radius-panel: 2.5rem;
+
+  /* Etalase shapes, larger than Panggung's and used only on the home page. */
+  --web-radius-tile: 1.25rem; /* small surfaces inside the tablet frame */
+  --web-radius-block: 2.75rem; /* the navy contact block */
+  --web-radius-slab: 3.5rem; /* the navy slab behind the hero */
+
+  /*
+   * Etalase buttons sit on a solid bottom edge, so they read as a physical key. The edge is a
+   * darker shade of the button's own colour; pressing moves the button down by exactly its
+   * height, which flattens the edge.
+   */
+  --web-edge-width: 0.1875rem;
+  --web-cyan-edge: color-mix(in srgb, var(--rds-cyan) 72%, var(--rds-navy));
+
+  /* Outline that says "not built yet": planned catalog entries and the planned list. */
+  --web-border-dashed: 2px dashed var(--rds-border-strong);
+
+  --web-tracking-display: -0.03em;
+  --web-ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --color-tint-cyan: var(--web-tint-cyan);
+  --color-tint-purple: var(--web-tint-purple);
+  --color-tint-blue: var(--web-tint-blue);
+  --color-cyan-deep: var(--web-cyan-deep);
+  --color-glass: var(--web-glass);
+
+  --radius-control: var(--web-radius-control);
+  --radius-card: var(--web-radius-card);
+  --radius-panel: var(--web-radius-panel);
+  --radius-tile: var(--web-radius-tile);
+  --radius-block: var(--web-radius-block);
+  --radius-slab: var(--web-radius-slab);
+
+  --shadow-rest: var(--web-shadow-rest);
+  --shadow-raised: var(--web-shadow-raised);
+  --shadow-stage: var(--web-shadow-stage);
+
+  --tracking-display: var(--web-tracking-display);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-surface-muted);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    min-height: 100vh;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--rds-focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Anything on a dark panel takes the cyan focus ring. */
+  .on-navy :focus-visible {
+    outline-color: var(--rds-inverse-focus);
+  }
+
+  ::selection {
+    background: var(--color-blue-100);
+    color: var(--color-navy);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* The visitor paused motion with the control in the footer. */
+  html[data-motion='off'] *,
+  html[data-motion='off'] *::before,
+  html[data-motion='off'] *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Page width and gutters, shared by every section. */
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Type roles. Titles are heavy and tight; everything else stays at body weight. */
+@utility title-hero {
+  font-weight: 800;
+  font-size: clamp(2.375rem, 4.5vw, 4.125rem);
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+}
+
+@utility title-page {
+  font-weight: 800;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+}
+
+@utility title-section {
+  font-weight: 800;
+  font-size: clamp(1.875rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+}
+
+/* Small bold kicker that names a section or a field. */
+@utility label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 800;
+}
+
+@layer components {
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.25rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform var(--rds-duration-base) var(--ease-out),
+      box-shadow var(--rds-duration-base) var(--ease-out),
+      background-color var(--rds-duration-fast) var(--ease-out);
+  }
+
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .btn-lg {
+    min-height: 3.5rem;
+    padding-inline: 1.875rem;
+    font-size: 1.0625rem;
+  }
+
+  /* Main action on light surfaces. A band of light crosses it on hover. */
+  .btn-primary {
+    background: var(--color-navy);
+    color: var(--color-white);
+    box-shadow: var(--web-shadow-action);
+  }
+
+  /* Main action on a dark panel. */
+  .btn-inverse {
+    background: var(--color-white);
+    color: var(--color-navy);
+    box-shadow: var(--web-shadow-action);
+  }
+
+  .btn-primary::after,
+  .btn-inverse::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      color-mix(in srgb, var(--color-white) 35%, transparent),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 600ms ease;
+  }
+  .btn-inverse::after {
+    background: linear-gradient(
+      100deg,
+      transparent,
+      color-mix(in srgb, var(--color-cyan) 40%, transparent),
+      transparent
+    );
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-inverse:hover {
+    transform: translateY(-2px);
+  }
+  .btn-primary:hover:not(:disabled)::after,
+  .btn-inverse:hover::after {
+    left: 120%;
+  }
+
+  /* Secondary action on light surfaces. */
+  .btn-outline {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--web-shadow-rest);
+  }
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--web-shadow-raised);
+  }
+
+  /*
+   * Etalase buttons (home page). A solid bottom edge under a soft drop shadow, so the button
+   * reads as a key standing above the page. Pressing it translates down by the edge's height
+   * and flattens the edge. Corners are soft rather than round, which is what separates them
+   * from the Panggung pill buttons above.
+   */
+  .btn-chunky {
+    border-radius: var(--radius-control);
+    transition:
+      transform var(--rds-duration-fast) var(--ease-out),
+      box-shadow var(--rds-duration-fast) var(--ease-out);
+  }
+  .btn-chunky:hover {
+    transform: translateY(-1px);
+  }
+  .btn-chunky:active {
+    transform: translateY(var(--web-edge-width));
+  }
+
+  .btn-chunky-blue {
+    background: var(--color-blue);
+    color: var(--color-white);
+    box-shadow:
+      0 var(--web-edge-width) 0 var(--color-blue-700),
+      0 1rem 1.625rem color-mix(in srgb, var(--color-blue-700) 30%, transparent);
+  }
+  .btn-chunky-blue:active {
+    box-shadow: 0 0.375rem 0.75rem color-mix(in srgb, var(--color-blue-700) 30%, transparent);
+  }
+
+  .btn-chunky-white {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow:
+      0 var(--web-edge-width) 0 var(--color-line-strong),
+      var(--web-shadow-rest);
+  }
+  .btn-chunky-white:active {
+    box-shadow: var(--web-shadow-rest);
+  }
+
+  /* Cyan carries text only on a dark surface, so this variant belongs on navy. */
+  .btn-chunky-cyan {
+    background: var(--color-cyan);
+    color: var(--color-navy);
+    box-shadow:
+      0 var(--web-edge-width) 0 var(--web-cyan-edge),
+      0 1rem 1.625rem color-mix(in srgb, var(--color-navy) 40%, transparent);
+  }
+  .btn-chunky-cyan:active {
+    box-shadow: 0 0.375rem 0.75rem color-mix(in srgb, var(--color-navy) 40%, transparent);
+  }
+
+  /* Onward text link. */
+  .link-strong {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 800;
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.3em;
+  }
+  .link-strong:hover {
+    color: var(--color-navy);
+  }
+  .on-navy .link-strong {
+    color: var(--color-white);
+  }
+  .on-navy .link-strong:hover {
+    color: var(--color-cyan-300);
+  }
+
+  /* Long-form text. */
+  .prose-rds p + p {
+    margin-top: 1.25rem;
+  }
+  .prose-rds {
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-ink-muted);
+  }
+
+  /* Form controls. */
+  .field-input {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    transition: border-color var(--rds-duration-fast) var(--ease-out);
+  }
+  .field-input:hover {
+    border-color: var(--color-slate-500);
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+
+  /*
+   * Sections rise into place as they scroll into view. Scroll-driven, so nothing is hidden
+   * where the browser lacks support, motion is reduced, or the visitor paused it.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      html:not([data-motion='off']) .reveal {
+        animation: web-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+    }
+  }
+}
+
+@keyframes web-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Brand illustrations (IsoGrowth, IsoLayers, IsoConnect). Geometry is in the components. */
+@layer components {
+  .iso {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .iso-glow-in {
+    stop-color: var(--color-cyan);
+    stop-opacity: 0.16;
+  }
+  .iso-glow-out {
+    stop-color: var(--color-cyan);
+    stop-opacity: 0;
+  }
+
+  .iso-floor {
+    fill: var(--color-navy-900);
+    stroke: var(--color-navy-700);
+    stroke-width: 1;
+  }
+  .iso-rule {
+    stroke: var(--color-navy-700);
+    stroke-width: 1;
+  }
+
+  /* Solid forms: top face lightest, left face darkest. */
+  .iso-top-a {
+    fill: var(--color-blue);
+  }
+  .iso-right-a {
+    fill: var(--color-blue-700);
+  }
+  .iso-left-a {
+    fill: var(--color-navy-700);
+  }
+  .iso-top-b {
+    fill: var(--color-cyan);
+  }
+  .iso-right-b {
+    fill: var(--color-blue);
+  }
+  .iso-left-b {
+    fill: var(--color-blue-700);
+  }
+  .iso-top-c {
+    fill: var(--color-navy-700);
+  }
+  .iso-right-c {
+    fill: var(--color-navy-800);
+  }
+  .iso-left-c {
+    fill: var(--color-navy-900);
+  }
+  .iso-top-e {
+    fill: var(--color-navy-800);
+  }
+  .iso-right-e {
+    fill: var(--color-navy-900);
+  }
+  .iso-left-e {
+    fill: var(--color-navy);
+  }
+  .iso-top-f {
+    fill: var(--color-blue-700);
+  }
+  .iso-right-f {
+    fill: var(--color-navy-700);
+  }
+  .iso-left-f {
+    fill: var(--color-navy-800);
+  }
+  .iso-top-d {
+    fill: var(--color-cyan-300);
+  }
+  .iso-right-d {
+    fill: var(--color-cyan);
+  }
+  .iso-left-d {
+    fill: var(--color-blue);
+  }
+
+  /* Flat surfaces that face the viewer. */
+  .iso-panel {
+    fill: var(--color-white);
+    fill-opacity: 0.05;
+    stroke: var(--color-cyan);
+    stroke-opacity: 0.45;
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+  .iso-panel-accent {
+    fill: var(--color-blue);
+    fill-opacity: 0.18;
+    stroke: var(--color-cyan);
+    stroke-opacity: 0.7;
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+  .iso-panel-rule {
+    stroke: var(--color-cyan);
+    stroke-opacity: 0.3;
+    stroke-width: 1;
+  }
+  .iso-panel-grid {
+    stroke: var(--color-white);
+    stroke-opacity: 0.08;
+    stroke-width: 1;
+  }
+  .iso-tag {
+    fill: var(--color-cyan);
+  }
+  .iso-tag-dim {
+    fill: var(--color-white);
+    fill-opacity: 0.22;
+  }
+
+  .iso-series {
+    fill: none;
+    stroke: var(--color-cyan);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .iso-area {
+    fill: var(--color-cyan);
+    fill-opacity: 0.08;
+    stroke: none;
+  }
+  .iso-node {
+    fill: var(--color-navy);
+    stroke: var(--color-cyan);
+    stroke-width: 2;
+  }
+  .iso-link {
+    stroke: var(--color-cyan);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .iso-ring {
+    fill: none;
+    stroke: var(--color-cyan);
+    stroke-opacity: 0.35;
+    stroke-width: 1.25;
+  }
+  .iso-ring-faint {
+    fill: none;
+    stroke: var(--color-cyan);
+    stroke-opacity: 0.18;
+    stroke-width: 1.25;
+  }
+}

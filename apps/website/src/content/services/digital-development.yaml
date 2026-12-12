@@ -1,0 +1,52 @@
+order: 1
+title:
+  id: Pengembangan Digital
+  en: Digital Development
+summary:
+  id: Website, aplikasi web, dan sistem internal yang dirancang sesuai cara bisnis Anda bekerja.
+  en: Websites, web applications, and internal systems designed around how your business works.
+problems:
+  - id: Kehadiran digital belum mencerminkan kualitas bisnis, atau belum ada sama sekali.
+    en: Your digital presence does not reflect the quality of the business, or does not exist yet.
+  - id: Pekerjaan operasional masih bergantung pada spreadsheet, chat, dan catatan manual.
+    en: Daily operations still depend on spreadsheets, chat messages, and manual notes.
+  - id: Perangkat lunak siap pakai tidak cocok dengan alur kerja yang sebenarnya.
+    en: Off-the-shelf software does not match the way work is actually done.
+offerings:
+  - name:
+      id: Pengembangan Website
+      en: Website Development
+    description:
+      id: Website perusahaan yang cepat, mudah dikelola, dan jelas menyampaikan apa yang Anda tawarkan.
+      en: Company websites that are fast, easy to manage, and clear about what you offer.
+  - name:
+      id: Landing Page
+      en: Landing Page Development
+    description:
+      id: Halaman yang berfokus pada satu tujuan — pendaftaran, pertanyaan, atau penjualan.
+      en: Pages focused on one goal — a sign-up, an inquiry, or a sale.
+  - name:
+      id: Aplikasi Web
+      en: Web Application Development
+    description:
+      id: Aplikasi berbasis browser untuk pelanggan atau tim Anda, dari katalog produk hingga portal layanan.
+      en: Browser-based applications for your customers or your team, from product catalogs to service portals.
+  - name:
+      id: Dashboard
+      en: Dashboard Development
+    description:
+      id: Tampilan ringkas atas angka yang penting, sehingga kondisi bisnis terbaca dalam sekali lihat.
+      en: A concise view of the numbers that matter, so the state of the business reads at a glance.
+  - name:
+      id: Sistem Manajemen Internal
+      en: Internal Management Systems
+    description:
+      id: Sistem untuk mengelola data, pengguna, persetujuan, dan alur kerja di dalam organisasi.
+      en: Systems for managing records, users, approvals, and workflows inside the organisation.
+outcomes:
+  - id: Informasi bisnis tersimpan di satu tempat dan bisa diakses oleh orang yang berhak.
+    en: Business information lives in one place and is available to the people who should have it.
+  - id: Proses yang sebelumnya manual berjalan lebih cepat dengan lebih sedikit kesalahan.
+    en: Processes that were manual run faster and with fewer mistakes.
+  - id: Sistem yang bisa dikembangkan seiring pertumbuhan bisnis, lengkap dengan dokumentasinya.
+    en: A system that can grow with the business, delivered with its documentation.

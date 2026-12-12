@@ -1,0 +1,34 @@
+name: Automation Platform
+category: automation-ai
+projectType: concept
+status: planned
+order: 70
+updated: 2026-11-25
+summary:
+  id: Aplikasi web untuk menjalankan dan memantau alur kerja otomatis antar sistem.
+  en: A web application for running and monitoring automated workflows between systems.
+description:
+  id: Aplikasi demonstrasi yang memperlihatkan alur kerja otomatis, mulai dari pemicu, langkah-langkah, hingga hasilnya, beserta riwayat setiap eksekusi. Sistem eksternal di dalam demo digantikan oleh konektor simulasi.
+  en: A demonstration application showing automated workflows from trigger through steps to outcome, with a history of every run. External systems in the demo are replaced by simulated connectors.
+problems:
+  - id: Tugas berulang antar aplikasi masih dikerjakan manual.
+    en: Repetitive tasks between applications are still done by hand.
+  - id: Saat otomasi gagal, tidak ada yang tahu sampai dampaknya terasa.
+    en: When an automation fails, nobody knows until the effect is felt.
+  - id: Tidak ada catatan tentang apa yang sudah dijalankan dan kapan.
+    en: There is no record of what ran and when.
+features:
+  - id: Definisi alur kerja dengan pemicu dan langkah
+    en: Workflow definitions with triggers and steps
+  - id: Eksekusi terjadwal dan berdasarkan kejadian
+    en: Scheduled and event-based execution
+  - id: Riwayat eksekusi dengan status dan durasi
+    en: Run history with status and duration
+  - id: Penanganan kegagalan dan percobaan ulang
+    en: Failure handling and retries
+  - id: Halaman pemantauan
+    en: Monitoring view
+stack:
+  - TypeScript
+  - Node.js
+  - PostgreSQL

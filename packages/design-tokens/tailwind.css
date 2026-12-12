@@ -1,0 +1,63 @@
+/*
+ * Tailwind CSS v4 theme mapping for RYDESON tokens.
+ *
+ * Usage in an app's global stylesheet:
+ *   @import "tailwindcss";
+ *   @import "@rydeson/design-tokens/tailwind.css";
+ *
+ * Values are NOT repeated here — every utility resolves to a variable from tokens.css.
+ * An application may add its own product accent in its own stylesheet, but must not
+ * redefine the variables below.
+ */
+@import './tokens.css';
+
+@theme inline {
+  /* Brand colours and their derived shades */
+  --color-navy: var(--rds-navy);
+  --color-navy-900: var(--rds-navy-900);
+  --color-navy-800: var(--rds-navy-800);
+  --color-navy-700: var(--rds-navy-700);
+  --color-blue: var(--rds-blue);
+  --color-blue-700: var(--rds-blue-700);
+  --color-blue-100: var(--rds-blue-100);
+  --color-purple: var(--rds-purple);
+  --color-cyan: var(--rds-cyan);
+  --color-cyan-300: var(--rds-cyan-300);
+
+  /* Neutrals */
+  --color-slate-600: var(--rds-slate-600);
+  --color-slate-500: var(--rds-slate-500);
+  --color-slate-400: var(--rds-slate-400);
+  --color-slate-300: var(--rds-slate-300);
+  --color-slate-200: var(--rds-slate-200);
+  --color-slate-100: var(--rds-slate-100);
+  --color-paper: var(--rds-paper);
+
+  /* Semantic */
+  --color-surface: var(--rds-surface);
+  --color-surface-muted: var(--rds-surface-muted);
+  --color-ink: var(--rds-text);
+  --color-ink-muted: var(--rds-text-muted);
+  --color-ink-subtle: var(--rds-text-subtle);
+  --color-line: var(--rds-border);
+  --color-line-strong: var(--rds-border-strong);
+  --color-accent: var(--rds-accent);
+  --color-accent-hover: var(--rds-accent-hover);
+  --color-success: var(--rds-success);
+  --color-warning: var(--rds-warning);
+  --color-danger: var(--rds-danger);
+
+  /* Type */
+  --font-sans: var(--rds-font-sans);
+  --font-mono: var(--rds-font-mono);
+  --tracking-label: var(--rds-tracking-label);
+  --tracking-wordmark: var(--rds-tracking-wordmark);
+
+  /* Shape */
+  --radius-sm: var(--rds-radius-sm);
+  --radius-md: var(--rds-radius-md);
+  --radius-lg: var(--rds-radius-lg);
+
+  /* Motion */
+  --ease-out: var(--rds-ease-out);
+}

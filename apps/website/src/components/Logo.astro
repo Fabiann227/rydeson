@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/rydeson-mark.png';
+
+/**
+ * Mark from the supplied artwork plus the wordmark as live text (Nunito Sans, light, wide
+ * tracking), following the brand guide. See docs/brand/brand-guidelines.md.
+ */
+interface Props {
+  /** Rendered height of the mark in CSS pixels. */
+  size?: number;
+  /** Hide the wordmark and show the mark only. */
+  markOnly?: boolean;
+}
+
+const { size = 36, markOnly = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-3">
+  <Image
+    src={mark}
+    alt=""
+    width={size}
+    height={size}
+    densities={[1, 2, 3]}
+    loading="eager"
+    class="shrink-0"
+  />
+  {!markOnly && (
+    <span class="text-xl font-light lowercase leading-none tracking-wordmark">rydeson</span>
+  )}
+</span>

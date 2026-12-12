@@ -1,0 +1,1000 @@
+@import 'tailwindcss';
+@import '@rydeson/design-tokens/tailwind.css';
+@import '@fontsource-variable/nunito-sans';
+
+/*
+ * Takar POS — application tokens and base styles (docs/products/pos/04-ui-plan.md, sections 5
+ * to 8). The direction is **Etalase** (owner's choice, 2026-12-03), drawn in
+ * `apps/pos/docs/design-reference/`: white objects floating on a cool paper ground, separated
+ * by a two-part lift rather than by hairlines, generous radii, round photographs, and a navy
+ * pill under whatever is current.
+ *
+ * Every `--pos-*` token aliases a `--rds-*` variable from @rydeson/design-tokens or is derived
+ * from one with `color-mix()`. One value is raw — print black — and says why on its own line.
+ * A strict CSP forbids inline `style` attributes, so every visual state is a class and every
+ * chart is an SVG with presentation attributes.
+ */
+
+:root {
+  /*
+   * ── The ground, and what floats on it ──────────────────────────────────────────
+   * The counter room and the office room stand on the same cool paper; white surfaces lift
+   * off it. Derived, not raw: half of the quiet blue wash over white.
+   */
+  --pos-ground: color-mix(in srgb, var(--rds-blue-100) 50%, var(--rds-white));
+
+  /*
+   * The lift: a 1 px contact shadow plus a wide soft drop, in navy so the shade belongs to
+   * the brand rather than to black. Seven of them, in order of how much the thing matters.
+   */
+  --pos-lift:
+    0 1px 2px color-mix(in srgb, var(--rds-navy) 6%, transparent),
+    0 8px 20px color-mix(in srgb, var(--rds-navy) 7%, transparent);
+  --pos-lift-raised:
+    0 1px 2px color-mix(in srgb, var(--rds-navy) 6%, transparent),
+    0 10px 24px color-mix(in srgb, var(--rds-navy) 9%, transparent);
+  /* The order tray and nothing else on its screen: the deepest shadow in the product. */
+  --pos-lift-tray:
+    0 1px 2px color-mix(in srgb, var(--rds-navy) 6%, transparent),
+    0 22px 46px color-mix(in srgb, var(--rds-navy) 13%, transparent);
+  /* Under the navy block, which is dark and therefore throws a darker shade. */
+  --pos-lift-block: 0 22px 40px color-mix(in srgb, var(--rds-navy) 25%, transparent);
+  /* Under a navy pill: the current rail item, the current segment. */
+  --pos-lift-pill: 0 8px 16px color-mix(in srgb, var(--rds-navy) 22%, transparent);
+  /* Under a round photograph, so it reads as an object lying on the tile. */
+  --pos-lift-photo: 0 7px 14px color-mix(in srgb, var(--rds-navy) 20%, transparent);
+  /* Under the one completing action, in its own colour. */
+  --pos-lift-action: 0 16px 26px color-mix(in srgb, var(--rds-blue) 30%, transparent);
+
+  /*
+   * ── Shape ──────────────────────────────────────────────────────────────────────
+   * Five corners, each with a job. Of the shared 2/4/8 px radii only `rounded-lg` is still
+   * used, on the two key-hint chips.
+   */
+  --pos-radius-control: 14px; /* buttons, inputs, keypad keys, a pill in a group */
+  --pos-radius-group: 18px; /* a container that holds controls: the search field, a segment set */
+  --pos-radius-tile: 22px; /* product tiles, figure tiles, the completing action */
+  --pos-radius-card: 24px; /* a card inside a sheet */
+  --pos-radius-sheet: 30px; /* the order tray, a page sheet, the navy block */
+
+  /* The solid bottom edge the completing action sits on, and how far it travels when pressed. */
+  --pos-edge: 4px;
+  --pos-edge-colour: var(--rds-blue-700);
+
+  /* The navy block: the one amount to say out loud. At most one per screen. */
+  --pos-block-surface: var(--rds-navy);
+  --pos-block-text: var(--rds-white);
+  --pos-block-label: var(--rds-slate-300);
+  /* A quiet chip inside the block, for the sentence under the figure. */
+  --pos-block-chip: var(--rds-navy-800);
+  /* The focus ring on the navy block. Cyan is for dark surfaces only, and this is one. */
+  --pos-block-focus: var(--rds-cyan);
+  /* Everything that is simulated. */
+  --pos-sim: var(--rds-purple);
+  /* Edges of controls: `line-strong` is below 3:1 on white. */
+  --pos-control-border: var(--rds-slate-500);
+  /* Tap feedback, hover on cells, selected rows. */
+  --pos-tap: var(--rds-blue-100);
+  --pos-stock-low: var(--rds-warning);
+  --pos-stock-out: var(--rds-danger);
+  --pos-bar: var(--rds-blue);
+  --pos-bar-today: var(--rds-navy);
+  --pos-bar-track: var(--rds-slate-100);
+  /* Minimum control size on the sale screen. */
+  --pos-target: 3rem;
+
+  /*
+   * The ground of a product tile that has no photograph, and the frame behind a photograph
+   * with transparency, so a transparent WebP cannot show as a white hole.
+   */
+  --pos-photo-frame: var(--rds-blue-100);
+  --pos-print-ink: #000000; /* allow-raw-value: receipt ink in print; the darkest --rds-* value is navy, which is what QA measured the receipt printing in (finding 6) */
+  /* The cost half of the two-part profit bar: the only second chart series in the product. */
+  --pos-bar-cost: var(--rds-slate-500);
+  /* Minimum control size in the office room (44 px), the counterpart of `--pos-target`. */
+  --pos-target-office: 2.75rem;
+}
+
+@theme inline {
+  --color-block: var(--pos-block-surface);
+  --color-on-block: var(--pos-block-text);
+  --color-block-label: var(--pos-block-label);
+  --color-block-chip: var(--pos-block-chip);
+  --color-sim: var(--pos-sim);
+  --color-control: var(--pos-control-border);
+  --color-tap: var(--pos-tap);
+  --color-stock-low: var(--pos-stock-low);
+  --color-stock-out: var(--pos-stock-out);
+  --color-bar: var(--pos-bar);
+  --color-bar-today: var(--pos-bar-today);
+  --color-bar-track: var(--pos-bar-track);
+  --color-ground: var(--pos-ground);
+  --color-photo-frame: var(--pos-photo-frame);
+  --color-bar-cost: var(--pos-bar-cost);
+
+  --radius-control: var(--pos-radius-control);
+  --radius-group: var(--pos-radius-group);
+  --radius-tile: var(--pos-radius-tile);
+  --radius-card: var(--pos-radius-card);
+  --radius-sheet: var(--pos-radius-sheet);
+
+  --shadow-lift: var(--pos-lift);
+  --shadow-raised: var(--pos-lift-raised);
+  --shadow-block: var(--pos-lift-block);
+}
+
+/* Hover styles and key hints only where there is a mouse and a hardware keyboard is likely. */
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--pos-ground);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Keeps a focused control clear of the sticky bars on a phone (WCAG 2.4.11). */
+    scroll-padding-top: 7rem;
+    scroll-padding-bottom: 5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  summary,
+  select,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  /* The boards draw a 3 px ring clear of the object it belongs to. */
+  :focus-visible {
+    outline: 3px solid var(--rds-focus);
+    outline-offset: 2px;
+  }
+
+  /* Adjoining controls (stepper parts, segments, rows) would clip an outer ring. */
+  .focus-inset:focus-visible,
+  .focus-inset :focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* Anything on the navy block takes the cyan ring: blue on navy is 3,2:1. */
+  .on-navy :focus-visible,
+  .on-navy:focus-visible {
+    outline-color: var(--pos-block-focus);
+  }
+
+  /* Headings and messages that receive focus programmatically show no ring of their own. */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  /* The browser default is the ink at 50% alpha, which measures 3,47:1 on white and fails
+     WCAG 1.4.3 for the placeholder that carries a field's visible name (QA, NFR-5). */
+  ::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Every amount, quantity, stock figure and time in a column. */
+  .pos-num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  .pos-label {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    /* `ink-subtle` is 4,44:1 on the ground and on a table's header band: below 4,5. */
+    color: var(--color-ink-muted);
+  }
+
+  /* The one title of a page, in both rooms: heavy and tightly tracked (design boards). */
+  .pos-heading {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  @media (min-width: 48rem) {
+    .pos-heading {
+      font-size: 2rem;
+    }
+  }
+
+  .pos-link {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  .pos-link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /*
+   * ── Surfaces ──────────────────────────────────────────────────────────────────
+   * White objects on the cool ground. A sheet carries a page, a card carries a section
+   * inside one, a tile carries one thing you can press.
+   */
+  .pos-sheet {
+    background: var(--color-surface);
+    border-radius: var(--pos-radius-sheet);
+    box-shadow: var(--pos-lift);
+  }
+  .pos-card {
+    background: var(--color-surface);
+    border-radius: var(--pos-radius-card);
+    box-shadow: var(--pos-lift);
+  }
+  .pos-tile {
+    background: var(--color-surface);
+    border-radius: var(--pos-radius-tile);
+    box-shadow: var(--pos-lift);
+  }
+  /*
+   * A tile floats when it lies on the ground and is a recess when it lies inside a sheet:
+   * white on white would be no object at all, and the design board sets its quiet rows in
+   * the ground colour for exactly that reason.
+   */
+  .pos-sheet .pos-tile,
+  .pos-card .pos-tile {
+    background: var(--pos-ground);
+    box-shadow: none;
+  }
+
+  /* A tile already in the order: a blue ring and a count, both visible without colour. */
+  .pos-tile-in {
+    box-shadow:
+      0 0 0 3px var(--color-accent),
+      var(--pos-lift);
+  }
+  /* The 120 ms confirmation of a tap, in navy so it cannot be read as "in the order". */
+  .pos-tile-flash {
+    box-shadow:
+      0 0 0 3px var(--pos-block-surface),
+      var(--pos-lift-raised);
+  }
+  /* Nothing left to sell: the tile lies flat on the ground instead of floating. */
+  .pos-tile-off {
+    background: var(--pos-ground);
+    box-shadow: none;
+  }
+
+  /* Tiles and rows take the press: 4% down, 120 ms, nothing else moves. */
+  .pos-press {
+    transition: transform var(--rds-duration-fast) var(--ease-out);
+  }
+  .pos-press:active {
+    transform: scale(0.96);
+  }
+
+  /* A round photograph lying on a tile. The size is set where it is used. */
+  .pos-photo {
+    border-radius: 9999px;
+    object-fit: cover;
+    box-shadow: var(--pos-lift-photo);
+  }
+
+  /*
+   * A set of related controls — the counter's destinations, a scope chooser — on one white
+   * pill, with the current one marked by a navy pill and its own soft navy shadow.
+   */
+  .pos-group {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--pos-radius-group);
+    background: var(--color-surface);
+    box-shadow: var(--pos-lift);
+  }
+  .pos-pill {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.875rem;
+    border-radius: var(--pos-radius-control);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+  .pos-pill:hover {
+    color: var(--color-ink);
+  }
+  .pos-pill[aria-current]:not([aria-current='false']),
+  .pos-pill[aria-pressed='true'],
+  .pos-pill:has(input:checked) {
+    background: var(--pos-block-surface);
+    color: var(--pos-block-text);
+    box-shadow: var(--pos-lift-pill);
+  }
+
+  /* A large rounded menu button in a rail. Same marking as a pill, more room. */
+  .pos-rail-item {
+    display: flex;
+    align-items: center;
+    padding-inline: 1rem;
+    border-radius: var(--pos-radius-control);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+  .pos-rail-item:hover {
+    background: var(--pos-ground);
+    color: var(--color-ink);
+  }
+  .pos-rail-item[aria-current]:not([aria-current='false']),
+  .pos-rail-item[aria-pressed='true'] {
+    background: var(--pos-block-surface);
+    color: var(--pos-block-text);
+    box-shadow: var(--pos-lift-pill);
+  }
+  .pos-rail-item[aria-current]:not([aria-current='false']):hover,
+  .pos-rail-item[aria-pressed='true']:hover {
+    background: var(--pos-block-surface);
+    color: var(--pos-block-text);
+  }
+
+  /* Actions on white. Owner screens use the 44 px size; the sale screen adds `.btn-lg`. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--pos-radius-control);
+    font-weight: 700;
+    line-height: 1.25rem;
+    text-align: center;
+  }
+  .btn-lg {
+    min-height: var(--pos-target);
+  }
+
+  /*
+   * The completing action is an object: it sits on a solid bottom edge under a soft drop,
+   * and travels down onto the edge when pressed.
+   */
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-white);
+    box-shadow:
+      0 var(--pos-edge) 0 var(--pos-edge-colour),
+      var(--pos-lift-action);
+    transition:
+      transform 100ms var(--ease-out),
+      box-shadow 100ms var(--ease-out);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+  }
+  .btn-primary:active {
+    transform: translateY(var(--pos-edge));
+    box-shadow:
+      0 0 0 var(--pos-edge-colour),
+      0 6px 12px color-mix(in srgb, var(--rds-blue) 30%, transparent);
+  }
+
+  .btn-outline {
+    border-color: var(--color-control);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
+    background: var(--color-tap);
+  }
+
+  .btn-danger {
+    background: var(--color-danger);
+    color: var(--color-white);
+  }
+
+  .btn-danger-outline {
+    border-color: var(--color-control);
+    background: var(--color-surface);
+    color: var(--color-danger);
+  }
+  .btn-danger-outline:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .btn-text {
+    padding-inline: 0.75rem;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  .btn-text:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* A key hint belongs to its action: on the completing action it sits on the solid edge. */
+  .btn-primary kbd {
+    background: var(--pos-edge-colour);
+    color: var(--color-white);
+  }
+
+  /* Unavailable actions stay focusable and legible; the reason is given in words nearby. */
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface-muted);
+    color: var(--color-ink-muted);
+    cursor: not-allowed;
+    text-decoration: none;
+    box-shadow: none;
+    transform: none;
+  }
+  .btn:disabled kbd,
+  .btn[aria-disabled='true'] kbd {
+    background: none;
+    color: inherit;
+  }
+
+  /* An action that is offered but not yet filled in: the dashed outline of the boards. */
+  .btn-dashed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: var(--pos-target);
+    padding-inline: 1rem;
+    /* The dashed edge is this control's only boundary, so it takes the 3:1 colour
+       (`line-strong` is 1,83:1 on white) even though the board draws it lighter. */
+    border: 2px dashed var(--color-control);
+    border-radius: var(--pos-radius-control);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .btn-dashed:hover {
+    border-color: var(--color-ink-muted);
+    background: var(--pos-ground);
+  }
+  .btn-dashed[aria-disabled='true'] {
+    color: var(--color-ink-muted);
+    cursor: not-allowed;
+  }
+
+  .field-input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-control);
+    border-radius: var(--pos-radius-control);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+  }
+  .field-input:disabled {
+    background: var(--color-surface-muted);
+    color: var(--color-ink-muted);
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: var(--color-danger);
+    border-width: 2px;
+  }
+
+  /* Messages: a 4 px rule on the left; the wording carries the meaning. */
+  .notice {
+    border-left: 4px solid var(--color-ink-muted);
+    padding: 0.5rem 0.75rem;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .notice-error {
+    border-left-color: var(--color-danger);
+    color: var(--color-danger);
+  }
+  .notice-warning {
+    border-left-color: var(--color-warning);
+    color: var(--color-warning);
+  }
+  .notice-success {
+    border-left-color: var(--color-success);
+    color: var(--color-success);
+  }
+  .notice-sim {
+    border-left-color: var(--color-sim);
+  }
+
+  /* Comparable items: a real table with a quiet header row and hairline rows. */
+  /*
+   * The scroll region around a wide table (`TableScroll`). `overflow-x: auto` alone does not
+   * keep the table out of the page's own scrollable area: measured at 360 px on
+   * `/log-aktivitas`, a 640 px table inside a 296 px region left `documentElement.scrollWidth`
+   * at 651 px and `window.scrollTo(500, 0)` really moved the page 291 px sideways, while the
+   * region itself clipped and scrolled correctly and every ancestor measured 360 px or less.
+   * `overflow-x: clip` on the sheet, on `main` and on `body` each changed nothing; paint
+   * containment is what holds the overflow inside the region. This is the same escape that
+   * slice 6 saw and worked around by making the ledgers never exceed their container.
+   */
+  .table-scroll {
+    contain: paint;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  /**
+   * For a ledger whose columns are prose, not figures: the table keeps to its container and
+   * the cells wrap, instead of growing to its widest cell and scrolling sideways.
+   *
+   * Auto layout is right for the figure tables — a rupiah amount must not wrap mid-number, so
+   * those grow and `TableScroll` scrolls them. It is wrong for the governance ledgers, whose
+   * cells are sentences: at 360 px the activity log grew to 504 px and the message outbox to
+   * 588 px, and the page itself then scrolled sideways. Each table that uses this sets its own
+   * column proportions with a `<colgroup>`, because equal fifths would starve the prose.
+   */
+  .data-table-fixed {
+    table-layout: fixed;
+    /*
+     * A floor under the columns. Fixed layout alone divides whatever width it is given, so at
+     * 360 px the five column proportions came out around 50 px each and the headers ran into
+     * one another — `WAKTU` touched `AKUN`, and `CATATAN TERKAIT` was cut off at the sheet's
+     * edge. Below this width the table scrolls inside its `TableScroll` region instead, which
+     * is what that region is for; the page itself still does not scroll sideways. Above it the
+     * table is 100% and nothing scrolls, so the desk view is unchanged.
+     */
+    min-width: 40rem;
+  }
+
+  /*
+   * The message outbox carries six columns rather than five, and its narrowest is a single
+   * twelfth: at the 40 rem floor that is 53 px, while the `STATUS` heading needs 62 px once it
+   * is uppercased and tracked. This floor gives that column 64 px. The table is still 100% of
+   * its container wherever the container is wider, so only the phone and small-tablet views
+   * scroll, inside the region.
+   */
+  .data-table-fixed-wide {
+    min-width: 48rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    /* 6 px of side padding: the office room is desk-first and dense, and nine columns of
+       figures have to fit a 1024 px laptop inside the page's sheet. */
+    padding: 0.5rem 0.375rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .data-table thead th {
+    height: 2.5rem;
+    background: var(--pos-ground);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-ink-muted);
+  }
+  /* The header row is a rounded band inside the sheet, not a ruled strip across it. */
+  .data-table thead th:first-child {
+    border-start-start-radius: var(--pos-radius-control);
+    border-end-start-radius: var(--pos-radius-control);
+  }
+  .data-table thead th:last-child {
+    border-start-end-radius: var(--pos-radius-control);
+    border-end-end-radius: var(--pos-radius-control);
+  }
+  .data-table tbody tr,
+  .data-table tfoot tr {
+    height: 3rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .data-table tbody tr:first-child {
+    border-top: 0;
+  }
+  .data-table tbody th {
+    font-weight: 600;
+  }
+  .data-table .is-number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table tr[aria-current='true'] {
+    background: var(--color-tap);
+    box-shadow: inset 4px 0 0 var(--color-accent);
+  }
+  .data-table tfoot td,
+  .data-table tfoot th {
+    font-weight: 700;
+  }
+
+  /* Long tables scroll with the page; their header row stays in view. */
+  .data-table.sticky-head thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  /* Dasbor on a phone: the bar gets its own line under the date and the value. */
+  .data-table tbody tr.dashboard-bar-row {
+    height: auto;
+    border-top: 0;
+  }
+  .data-table tr.dashboard-bar-row td {
+    padding-top: 0;
+    padding-bottom: 0.75rem;
+  }
+
+  /* A row whose first link covers the whole row. */
+  .row-link {
+    position: relative;
+  }
+  .row-link a.row-link-target::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .row-link:hover {
+    background: var(--color-tap);
+  }
+  .row-link:has(a.row-link-target:focus-visible) {
+    outline: 3px solid var(--rds-focus);
+    outline-offset: -3px;
+  }
+  .row-link a.row-link-target:focus-visible {
+    outline: none;
+  }
+
+  /*
+   * Masuk: one column in reading order; from 1024 px the identity, notice and footer sit
+   * in columns 1–5 and the role rows and manual form in columns 7–12 (04-ui-plan.md, 10.1).
+   */
+  .signin-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    .signin-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr auto;
+      column-gap: 1.5rem;
+    }
+    .signin-intro {
+      grid-area: 1 / 1 / 2 / 6;
+    }
+    .signin-notice {
+      grid-area: 2 / 1 / 3 / 6;
+    }
+    .signin-footer {
+      grid-area: 3 / 1 / 4 / 6;
+    }
+    .signin-roles {
+      grid-area: 1 / 7 / 4 / 13;
+    }
+    .signin-manual {
+      grid-area: 4 / 7 / 5 / 13;
+    }
+  }
+
+  /*
+   * Kasir (04-ui-plan.md, 13.2.12). Phone: one column that scrolls under the sticky search,
+   * with the tray's foot as a fixed bottom bar. From 768 px: two panes at viewport height,
+   * the order tray a single white card at a fixed width with the deepest shadow on the
+   * screen. From 1152 px the category rail stands down the left of the board, as the
+   * design board draws it.
+   */
+  .kasir-page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .kasir {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  .kasir-left,
+  .kasir-slip,
+  .kasir-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .kasir-pane {
+    flex: 1;
+  }
+  .kasir-scroll {
+    min-height: 0;
+  }
+  /* Below 768 px the tray's two parts keep their own places; above it they are one card. */
+  .kasir-tray {
+    display: contents;
+  }
+  .kasir-foot {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4.5rem;
+    padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+    border-radius: var(--pos-radius-sheet) var(--pos-radius-sheet) 0 0;
+    background: var(--color-surface);
+    box-shadow: var(--pos-lift-tray);
+  }
+  /* The rule above the total, dashed, as the boards draw it. */
+  .kasir-total {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  @media (min-width: 48rem) {
+    .kasir-total {
+      flex: none;
+      border-top: 2px dashed var(--color-line-strong);
+      padding-top: 0.75rem;
+    }
+  }
+  .pos-total {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .pos-total-medium {
+    font-size: 1.375rem;
+  }
+  .pos-total-small {
+    font-size: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .pos-total {
+      font-size: 2.5rem;
+    }
+    .pos-total-medium {
+      font-size: 2rem;
+    }
+    .pos-total-small {
+      font-size: 1.625rem;
+    }
+  }
+  /* The board of product tiles: objects with air between them, no rules. */
+  .kasir-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 1rem;
+  }
+  .kasir-find {
+    position: sticky;
+    top: 1.5rem;
+    z-index: 10;
+    background: var(--pos-ground);
+    padding: 0.75rem 1rem 0.5rem;
+  }
+  .kasir-rail {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1rem 0.5rem;
+    overflow-x: auto;
+  }
+  .kasir-rail > * {
+    flex: none;
+  }
+  @media (min-width: 48rem) {
+    .kasir {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      grid-template-rows: minmax(0, 1fr);
+      padding-bottom: 0;
+    }
+    .kasir-left {
+      grid-area: 1 / 1 / 2 / 2;
+    }
+    .kasir-tray {
+      display: flex;
+      flex-direction: column;
+      grid-area: 1 / 2 / 2 / 3;
+      min-height: 0;
+      margin: 0.25rem 1rem 0.75rem 0;
+      border-radius: var(--pos-radius-sheet);
+      background: var(--color-surface);
+      box-shadow: var(--pos-lift-tray);
+    }
+    .kasir-slip {
+      flex: 1;
+      min-height: 0;
+    }
+    .kasir-foot {
+      position: static;
+      display: block;
+      /* The half-line of white above the dashed rule is what stops a scrolling receipt
+         looking as though it ran into the foot. */
+      padding: 0.375rem 1rem 1rem;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .kasir-find {
+      top: 0;
+      padding: 0.25rem 1rem 0.5rem;
+    }
+    .kasir-board {
+      grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+      padding: 0 1rem 1rem;
+    }
+    .kasir-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+  }
+  @media (min-width: 64rem) {
+    .kasir {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+    }
+  }
+  @media (min-width: 72rem) {
+    /* The rail stands down the left of the board, level with the search field. */
+    .kasir-find-wrap {
+      display: contents;
+    }
+    .kasir-pane {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      min-height: 0;
+    }
+    .kasir-find {
+      position: static;
+      grid-area: 1 / 2 / 2 / 3;
+      padding-inline: 0.75rem 1.25rem;
+    }
+    .kasir-rail {
+      grid-area: 1 / 1 / 3 / 2;
+      flex-direction: column;
+      gap: 0.375rem;
+      min-height: 0;
+      padding: 0.25rem 0 1.5rem 1.25rem;
+      overflow-x: visible;
+      overflow-y: auto;
+    }
+    .kasir-scroll {
+      grid-area: 2 / 2 / 3 / 3;
+    }
+    .kasir-board {
+      padding-inline: 0.75rem 1.25rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .kasir {
+      grid-template-columns: minmax(0, 1fr) 27rem;
+    }
+  }
+
+  /*
+   * The two rooms (04-ui-plan.md, 11): the same cool ground, white objects on it, and on
+   * Kasir one fixed screen from 768 px with the demo strip sticky at every width.
+   */
+  .pos-counter,
+  .pos-office {
+    background: var(--pos-ground);
+  }
+  /* The staff bottom bar: a white object lying over the page, clear of the home indicator. */
+  .pos-tab-bar {
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: var(--pos-radius-sheet) var(--pos-radius-sheet) 0 0;
+    box-shadow:
+      0 -1px 2px color-mix(in srgb, var(--rds-navy) 6%, transparent),
+      0 -10px 24px color-mix(in srgb, var(--rds-navy) 9%, transparent);
+  }
+  /* The office index card stays clear of both ends of the viewport while it sticks. */
+  .pos-rail-card {
+    max-height: calc(100dvh - 2rem);
+  }
+  /* A navigation disclosure never grows past the viewport; the index scrolls inside it. */
+  .pos-menu-sheet {
+    max-height: 80dvh;
+    overflow-y: auto;
+  }
+  .pos-counter:has([data-kasir]) .pos-demo-strip {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  @media (min-width: 48rem) {
+    .pos-counter:has([data-kasir]) {
+      height: 100dvh;
+      overflow: hidden;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    /* On a phone the steps after the board give the band's height to the task. */
+    .pos-counter:has([data-kasir][data-phone-chrome='step']) .pos-shop-band {
+      display: none;
+    }
+  }
+}
+
+/*
+ * Print (NFR-11): the receipt only, in `--pos-print-ink` on white, 80 mm wide at the top
+ * left of the page. Nothing prints in brand navy (QA finding 6).
+ */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: var(--rds-white);
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .pos-counter,
+  .pos-counter *,
+  .pos-office,
+  .pos-office * {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  [data-receipt],
+  [data-receipt] * {
+    visibility: visible;
+    /* One ink for everything: the status and simulation colours do not print. */
+    color: var(--pos-print-ink) !important;
+    background: transparent !important;
+    border-color: var(--pos-print-ink) !important;
+  }
+
+  [data-receipt] {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 80mm;
+    max-width: 100%;
+    padding: 4mm;
+    font-size: 12pt;
+    line-height: 1.35;
+  }
+
+  [data-receipt] [data-no-print] {
+    display: none;
+  }
+}

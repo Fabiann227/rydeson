@@ -1,0 +1,39 @@
+---
+import { statuses } from '../data/catalog';
+import type { StatusKey } from '../data/catalog';
+import type { Locale } from '../i18n';
+
+interface Props {
+  status: StatusKey;
+  locale: Locale;
+  /** The surface the tag sits on. On navy the colours invert so the label stays legible. */
+  surface?: 'light' | 'navy';
+}
+
+const { status, locale, surface = 'light' } = Astro.props;
+const { tone, label } = statuses[status];
+
+// The label always carries the meaning; tone only reinforces it.
+const tones = {
+  light: {
+    neutral: 'border-line-strong bg-surface text-ink-muted',
+    progress: 'border-transparent bg-blue-100 text-blue-700',
+    ready: 'border-transparent bg-navy text-cyan',
+  },
+  navy: {
+    neutral: 'border-navy-700 bg-navy-900 text-slate-300',
+    progress: 'border-transparent bg-blue text-white',
+    ready: 'border-transparent bg-cyan text-navy',
+  },
+} as const;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full border px-3 py-1 text-sm font-extrabold',
+    tones[surface][tone],
+  ]}
+>
+  <span aria-hidden="true" class="size-1.5 rounded-full bg-current"></span>
+  {label[locale]}
+</span>

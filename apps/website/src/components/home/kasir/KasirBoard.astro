@@ -1,0 +1,184 @@
+---
+import { Image } from 'astro:assets';
+import { demoOpeningOrder, demoProducts, rupiah } from '../../../data/demo-shop';
+import { useTranslations } from '../../../i18n';
+import type { Locale } from '../../../i18n';
+
+/**
+ * The product board of the miniature cashier: the photographed tiles a cashier taps.
+ * Server-rendered as a plain list. The island in MiniKasir.astro lays a button over each tile;
+ * without it the board stays a static picture of the screen rather than a dead widget.
+ */
+interface Props {
+  locale: Locale;
+  /** The highest quantity one tile accepts, so the badge and the tray keep their shape. */
+  maxPerProduct: number;
+}
+
+const { locale, maxPerProduct } = Astro.props;
+const k = useTranslations(locale).home.kasir;
+
+// Line texts for every quantity a tile accepts: the script needs no translation logic.
+const quantities = Array.from({ length: maxPerProduct }, (_, i) => i + 1);
+---
+
+<div class="board">
+  <p class="bar">
+    <strong>{k.appName}</strong>
+    <span class="chip">{k.simulated}</span>
+  </p>
+
+  <ul class="tiles">
+    {demoProducts.map((product) => {
+      const quantity = demoOpeningOrder[product.sku] ?? 0;
+      return (
+        <li
+          class="tile"
+          data-tile
+          data-quantity={quantity}
+          data-price={product.price}
+          data-add={k.add(product.name)}
+          data-line-texts={JSON.stringify(quantities.map((n) => k.line(n, product.name)))}
+        >
+          <Image
+            src={product.photo}
+            alt=""
+            width={110}
+            height={110}
+            densities={[1, 2]}
+            loading="eager"
+          />
+          <span class="name">{product.name}</span>
+          <span class="price">{rupiah(product.price, locale)}</span>
+          <span class="badge" data-badge aria-hidden="true" hidden={quantity === 0}>
+            {quantity}
+          </span>
+        </li>
+      );
+    })}
+  </ul>
+
+  <p class="tip" data-tip hidden>
+    {k.tip}
+  </p>
+  <p class="tip tip-static">{k.staticNote}</p>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-ink-muted);
+  }
+  .bar strong {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .chip {
+    margin-left: auto;
+    padding: 0.25rem 0.6875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background: var(--color-surface);
+    font-size: 0.78125rem;
+    font-weight: 800;
+    color: var(--color-purple);
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3125rem;
+    padding: 0.875rem 0.375rem 0.8125rem;
+    border-radius: var(--radius-tile);
+    background: var(--color-surface);
+    text-align: center;
+    box-shadow: var(--shadow-rest);
+    transition: transform var(--rds-duration-fast) var(--ease-out);
+  }
+
+  .tile :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 4.875rem;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0.4375rem 0.875rem color-mix(in srgb, var(--color-navy) 20%, transparent);
+  }
+
+  .name {
+    margin-top: 0.3125rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .price {
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    position: absolute;
+    top: 0.5625rem;
+    right: 0.5625rem;
+    min-width: 1.6875rem;
+    height: 1.6875rem;
+    padding-inline: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-blue);
+    color: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.6875rem;
+  }
+
+  /* The button the island lays over the tile. The whole tile is its target. */
+  .tile :global(.hit) {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+  }
+  .tile:has(:global(.hit):hover) {
+    transform: translateY(-0.125rem);
+  }
+  .tile:has(:global(.hit):active) {
+    transform: scale(0.96);
+  }
+
+  .tip {
+    margin: 1rem 0.125rem 0;
+    font-size: 0.84375rem;
+    color: var(--color-ink-muted);
+  }
+
+  /* Shown only where the island cannot run, so the panel explains itself. */
+  @media (scripting: enabled) {
+    .tip-static {
+      display: none;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .tip {
+      margin-left: 6rem;
+    }
+  }
+</style>

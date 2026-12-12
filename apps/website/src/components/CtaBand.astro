@@ -1,0 +1,71 @@
+---
+import { site } from '../config/site';
+import { path, useTranslations } from '../i18n';
+import type { Locale } from '../i18n';
+
+/** Closing invitation to get in touch: one dark panel whose colours move slowly. */
+interface Props {
+  locale: Locale;
+  title: string;
+  body: string;
+}
+
+const { locale, title, body } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="shell pb-16 pt-6 md:pb-24">
+  <div class="band on-navy reveal">
+    <div>
+      <h2 class="title-section max-w-xl">{title}</h2>
+      <p class="mt-4 max-w-xl text-lg text-slate-100">{body}</p>
+    </div>
+    <div class="grid justify-items-start gap-2">
+      <a href={path('contact', locale)} class="btn btn-inverse btn-lg">
+        {t.common.discuss}
+      </a>
+      <a href={site.social.instagram.url} rel="noopener" class="link-strong">
+        {`Instagram ${site.social.instagram.handle}`}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    display: grid;
+    gap: 2rem;
+    padding: 2.75rem 1.75rem;
+    border-radius: var(--radius-card);
+    color: var(--color-white);
+    background: var(--web-gradient-band);
+    background-size: 300% 100%;
+    box-shadow: var(--shadow-stage);
+    animation: band-pan 14s ease-in-out infinite alternate;
+  }
+
+  @keyframes band-pan {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .band {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 3rem;
+      padding: 5rem 4.5rem;
+      border-radius: var(--radius-panel);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band {
+      animation: none;
+    }
+  }
+</style>

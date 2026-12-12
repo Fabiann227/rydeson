@@ -1,0 +1,116 @@
+---
+import MiniKasir from './kasir/MiniKasir.astro';
+import { path, useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * The hero of the "Etalase" direction: an invitation to try the work, with a navy slab behind
+ * the right of the page carrying the miniature cashier. On narrow screens the slab becomes a
+ * full-width block with a rounded top, under the same panel.
+ */
+interface Props {
+  locale: Locale;
+  /** The deployed demo the miniature is a piece of. Without one the button is left out. */
+  demoUrl?: string;
+}
+
+const { locale, demoUrl } = Astro.props;
+const t = useTranslations(locale);
+const h = t.home;
+---
+
+<section class="hero">
+  <div class="shell grid">
+    <div class="say">
+      <h1 class="title-hero">{h.heroTitle}</h1>
+      <p class="mt-7 max-w-xl text-lg text-ink-muted md:text-xl">{h.heroLead}</p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        {demoUrl && (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-lg btn-chunky btn-chunky-blue"
+          >
+            {h.heroDemo}
+            <span class="sr-only">({t.common.opensInNewTab})</span>
+          </a>
+        )}
+        <a href={path('contact', locale)} class="btn btn-lg btn-chunky btn-chunky-white">
+          {t.common.discuss}
+        </a>
+      </div>
+      <p class="mt-6 max-w-lg text-sm text-ink-muted">{h.heroFine}</p>
+    </div>
+
+    <div class="slab" aria-hidden="true"></div>
+    <div class="show">
+      <MiniKasir locale={locale} />
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * The slab runs past the page's right edge, so sideways overflow is clipped. Clipping only
+   * that axis leaves the round photographs free to hang above and below the frame.
+   */
+  .hero {
+    overflow-x: clip;
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-areas: 'say' 'show';
+    gap: 4.5rem 4rem;
+    padding-block: 2.75rem 5rem;
+  }
+
+  .say {
+    grid-area: say;
+  }
+  .show {
+    grid-area: show;
+    position: relative;
+  }
+
+  /*
+   * Narrow: the slab shares the cell with the panel and bleeds through the page's gutters, so
+   * the panel sits on navy while the words stay on paper. It is tied to the panel rather than
+   * to a share of the hero's height, so longer copy cannot push text onto the navy.
+   */
+  .slab {
+    grid-area: show;
+    z-index: -1;
+    margin: 4rem -1.25rem -5rem;
+    border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+    background: var(--color-navy);
+  }
+
+  @media (width >= 48rem) {
+    .slab {
+      margin-inline: -2.5rem;
+    }
+  }
+
+  @media (width >= 68rem) {
+    .grid {
+      grid-template-areas: 'say show';
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      padding-block: 3rem 8rem;
+    }
+
+    /* Wide: the slab is absolute inside the panel's grid area and runs off the right edge. */
+    .slab {
+      position: absolute;
+      top: -3rem;
+      bottom: -3.5rem;
+      left: 24%;
+      right: -50vw;
+      margin: 0;
+      border-radius: var(--radius-slab) 0 0 var(--radius-slab);
+    }
+  }
+</style>

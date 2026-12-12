@@ -1,0 +1,99 @@
+---
+/**
+ * Pastel washes that drift slowly behind every page. Decorative only: hidden from assistive
+ * technology, and still when motion is reduced or paused. The lower washes show only on pages
+ * long enough to reach them.
+ */
+---
+
+<div class="backdrop" aria-hidden="true">
+  <span class="wash wash-1"></span>
+  <span class="wash wash-2"></span>
+  <span class="wash wash-3"></span>
+  <span class="wash wash-4"></span>
+  <span class="wash wash-5"></span>
+</div>
+
+<style>
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .wash {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(5.5rem);
+    animation: backdrop-drift 24s ease-in-out infinite alternate;
+  }
+
+  .wash-1 {
+    left: -8%;
+    top: -10rem;
+    width: 40rem;
+    height: 40rem;
+    background: var(--color-tint-cyan);
+    opacity: 0.9;
+  }
+  .wash-2 {
+    right: -6%;
+    top: -2.5rem;
+    width: 44rem;
+    height: 44rem;
+    background: var(--color-tint-purple);
+    opacity: 0.85;
+    animation-duration: 29s;
+    animation-delay: -9s;
+  }
+  .wash-3 {
+    left: 34%;
+    top: 26rem;
+    width: 44rem;
+    height: 29rem;
+    background: var(--color-tint-blue);
+    opacity: 0.9;
+    animation-duration: 33s;
+    animation-delay: -15s;
+  }
+  .wash-4 {
+    left: -10%;
+    top: 110rem;
+    width: 39rem;
+    height: 39rem;
+    background: var(--color-tint-purple);
+    opacity: 0.6;
+    animation-duration: 27s;
+    animation-delay: -4s;
+  }
+  .wash-5 {
+    right: -10%;
+    top: 170rem;
+    width: 42rem;
+    height: 42rem;
+    background: var(--color-tint-cyan);
+    opacity: 0.7;
+    animation-duration: 31s;
+    animation-delay: -12s;
+  }
+
+  @keyframes backdrop-drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(5rem, 3rem, 0) scale(1.14);
+    }
+    100% {
+      transform: translate3d(-4rem, 5.5rem, 0) scale(0.95);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wash {
+      animation: none;
+    }
+  }
+</style>

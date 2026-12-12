@@ -1,0 +1,88 @@
+/*
+ * RYDESON design tokens — the only place raw colour values may be written.
+ *
+ * BRAND values come from the brand guide (temp/rydeson 2.0.pdf, page 2) and must not change
+ * without a brand decision. DERIVED values were chosen to extend the brand palette for
+ * interface use (neutrals, states) and may be tuned. See docs/design-system/tokens.md.
+ */
+:root {
+  /* ── BRAND (brand guide, page 2) ─────────────────────────────── */
+  --rds-navy: #0b1424;
+  --rds-blue: #4164ad;
+  --rds-purple: #803392;
+  --rds-cyan: #40c5ee;
+  --rds-white: #ffffff;
+
+  /* Logo gradient: cyan fold running into purple. Use only for the logo and one thin accent rule. */
+  --rds-gradient-brand: linear-gradient(
+    135deg,
+    var(--rds-cyan) 0%,
+    var(--rds-blue) 62%,
+    var(--rds-purple) 100%
+  );
+
+  /* ── DERIVED neutrals (navy-tinted) ──────────────────────────── */
+  --rds-navy-900: #111c30;
+  --rds-navy-800: #1a2740;
+  --rds-navy-700: #2a3854;
+  --rds-slate-600: #4a5670;
+  --rds-slate-500: #66718a;
+  --rds-slate-400: #8d97ab;
+  --rds-slate-300: #b9c0ce;
+  --rds-slate-200: #dce0e8;
+  --rds-slate-100: #eef0f4;
+  --rds-paper: #f7f8fa;
+
+  /* ── DERIVED brand tints / shades ────────────────────────────── */
+  --rds-blue-700: #33508c; /* hover / pressed on light surfaces */
+  --rds-blue-100: #e3e9f5; /* quiet blue wash */
+  --rds-cyan-300: #7dd8f4; /* hover on dark surfaces */
+
+  /* ── DERIVED status ──────────────────────────────────────────── */
+  --rds-success: #1e7a4f;
+  --rds-warning: #9a5b00;
+  --rds-danger: #b3261e;
+
+  /* ── SEMANTIC: light surface (default) ───────────────────────── */
+  --rds-surface: var(--rds-white);
+  --rds-surface-muted: var(--rds-paper);
+  --rds-text: var(--rds-navy);
+  --rds-text-muted: var(--rds-slate-600);
+  --rds-text-subtle: var(--rds-slate-500);
+  --rds-border: var(--rds-slate-200);
+  --rds-border-strong: var(--rds-slate-300);
+  --rds-accent: var(--rds-blue);
+  --rds-accent-hover: var(--rds-blue-700);
+  --rds-focus: var(--rds-blue);
+
+  /* ── SEMANTIC: inverse (navy) surface ────────────────────────── */
+  --rds-inverse-surface: var(--rds-navy);
+  --rds-inverse-surface-raised: var(--rds-navy-900);
+  --rds-inverse-text: var(--rds-white);
+  --rds-inverse-text-muted: var(--rds-slate-300);
+  --rds-inverse-border: var(--rds-navy-700);
+  --rds-inverse-accent: var(--rds-cyan);
+  --rds-inverse-focus: var(--rds-cyan);
+
+  /* ── TYPE ────────────────────────────────────────────────────── */
+  /* Nunito Sans is the brand typeface (embedded in the brand guide). */
+  --rds-font-sans:
+    'Nunito Sans Variable', 'Nunito Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --rds-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* The wordmark and "AGENCY" label are set light and wide; labels echo that. */
+  --rds-tracking-label: 0.14em;
+  --rds-tracking-wordmark: 0.22em;
+
+  /* ── SHAPE ───────────────────────────────────────────────────── */
+  /* Corners stay tight; the logo's geometry is diagonal cuts, not soft pills. */
+  --rds-radius-sm: 2px;
+  --rds-radius-md: 4px;
+  --rds-radius-lg: 8px;
+
+  /* ── MOTION ──────────────────────────────────────────────────── */
+  --rds-duration-fast: 120ms;
+  --rds-duration-base: 200ms;
+  --rds-ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
