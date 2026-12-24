@@ -36,7 +36,7 @@ and tested locally only; the live demo still runs 0.4.0.
 | 5   | Implementation               | in progress                                    | apps/pos/                            | Slices 1-6 done and verified; restyled to Etalase (0.3.0), then to the dark foundation (0.5.0, local); slice 7 not started                                                                      |
 | 6   | Quality assurance            | done, slice 1                                  | docs/products/pos/06-qa-report.md    | Rewritten for revision 2 on 2026-11-29: 70 rows, 5 defects fixed, 11 open items                                                                                                                 |
 | 7   | Documentation and deployment | deployed; the slice 7 quality pass not started | apps/pos/docs/                       | 0.3.0 live since 2026-12-11, replacing 0.2.0 at the same URL. Accessibility with a screen reader, A4 and 80 mm print, Web Vitals on the live URL and the dependency audit are still outstanding |
-| 8   | Catalog registration         | done                                           | point-of-sale.yaml                   | Points at 0.3.0; three screenshots recaptured from the live demo on 2026-12-11 and `demoVerifiedOn` updated                                                                                     |
+| 8   | Catalog registration         | done                                           | point-of-sale.yaml                   | Three screenshots recaptured on 2026-12-25 from a local 0.5.0 production build (dark foundation); they match the live demo once 0.5.0 is deployed. `demoVerifiedOn` stays 2026-12-24 (0.4.0)    |
 
 ## Assets ready for revision 2
 

@@ -9,7 +9,7 @@ demoNotice:
   en: A public demo with simulated data for a fictional shop, "Kopi Sudut Pagi". No payment is real, and all data returns to its starting state every hour. Demo accounts are shown on the sign-in page.
 featured: true
 order: 20
-updated: 2026-12-24
+updated: 2026-12-25
 summary:
   id: Aplikasi kasir dan pengelolaan stok untuk usaha ritel dan kuliner.
   en: A cashier and stock management application for retail and food businesses.
