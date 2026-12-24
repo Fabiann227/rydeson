@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import ContactBlock from '../components/home/ContactBlock.astro';
 import EtalaseHero from '../components/home/EtalaseHero.astro';
-import ProcessPanel from '../components/home/ProcessPanel.astro';
 import ProjectShelf from '../components/home/ProjectShelf.astro';
 import ServiceBento from '../components/home/ServiceBento.astro';
 import { getProjects, getServices, getShowcaseProject } from '../lib/content';
+import type { Project, Screenshot } from '../lib/content';
 import { path, routes, useTranslations } from '../i18n';
 import type { Locale } from '../i18n';
 
@@ -19,11 +19,32 @@ const h = t.home;
 const services = await getServices();
 const projects = await getProjects();
 
-// The application put forward. Its first screen also carries the development service card.
+// The application put forward, whose miniature cashier is on the shelf.
 const lead = await getShowcaseProject();
-const screens = lead?.data.screenshots ?? [];
-const tryable = projects.filter((project) => project.data.demoUrl);
-const second = tryable.find((project) => project.id !== lead?.id);
+const leadScreens = lead?.data.screenshots ?? [];
+
+/**
+ * Applications that exist, at least in development, and have a real screen to show, in catalog
+ * order. The first two go in the hero under their first screen; the shelf shows a second screen
+ * of each, where the entry has one, so the same picture does not appear twice.
+ */
+const builtStatuses = new Set<Project['data']['status']>([
+  'in-development',
+  'demo-available',
+  'live',
+]);
+const built = projects
+  .filter((project) => builtStatuses.has(project.data.status))
+  .flatMap((project) => {
+    const [first, second] = project.data.screenshots;
+    return first ? [{ project, first, second }] : [];
+  });
+const heroWork: { project: Project; screen: Screenshot }[] = built
+  .slice(0, 2)
+  .map(({ project, first }) => ({ project, screen: first }));
+const others = built
+  .filter(({ project }) => project.id !== lead?.id)
+  .map(({ project, second }) => ({ project, screen: second }));
 const planned = projects.filter((project) => project.data.status === 'planned');
 ---
 
@@ -34,38 +55,25 @@ const planned = projects.filter((project) => project.data.status === 'planned');
   paths={routes.home}
   section="home"
 >
-  <EtalaseHero locale={locale} demoUrl={lead?.data.demoUrl} />
+  <EtalaseHero locale={locale} work={heroWork} />
 
-  <section class="shell pb-24 md:pb-32">
+  <section class="shell pt-12 pb-24 md:pt-20 md:pb-32">
     <h2 class="title-section reveal max-w-2xl">{h.servicesTitle}</h2>
     <div class="mt-12">
-      <ServiceBento locale={locale} services={services} screen={screens[0]} />
+      <ServiceBento locale={locale} services={services} screen={leadScreens.at(-1)} />
     </div>
     <a href={path('services', locale)} class="link-strong mt-6">
       {t.common.allServices}
     </a>
   </section>
 
-  <section class="shell pb-24 md:pb-32">
-    <h2 class="title-section reveal max-w-3xl">{h.approachTitle}</h2>
-    <div class="mt-12">
-      <ProcessPanel locale={locale} />
-    </div>
-  </section>
-
   <section class="shell pb-20 md:pb-28">
     <div class="reveal">
-      <h2 class="title-section max-w-3xl">{h.projectsTitle(tryable.length, planned.length)}</h2>
-      <p class="mt-5 max-w-2xl text-lg text-ink-muted">{h.projectsLead}</p>
+      <h2 class="title-section max-w-3xl">{h.tryTitle}</h2>
+      <p class="mt-5 max-w-2xl text-lg text-ink-muted">{h.tryLead}</p>
     </div>
     <div class="mt-12">
-      <ProjectShelf
-        locale={locale}
-        lead={lead}
-        leadScreen={screens.at(-1)}
-        second={second}
-        planned={planned}
-      />
+      <ProjectShelf locale={locale} lead={lead} others={others} planned={planned} />
     </div>
   </section>
 

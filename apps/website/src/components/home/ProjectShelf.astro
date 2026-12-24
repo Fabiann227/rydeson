@@ -1,95 +1,119 @@
 ---
 import { Image } from 'astro:assets';
+import MiniKasir from './kasir/MiniKasir.astro';
 import StatusTag from '../StatusTag.astro';
 import type { Project, Screenshot } from '../../lib/content';
 import { path, projectPath, useTranslations } from '../../i18n';
 import type { Locale } from '../../i18n';
 
 /**
- * The portfolio as a shelf: the application that can be tried takes the large navy card, the
- * other built one a smaller white card, and the applications that do not exist yet are a
- * dashed list that says so. Every status comes from the catalog entry, never from this file.
+ * The portfolio as a shelf you can try. The application with a public demo takes a navy block
+ * that holds a working piece of it, the miniature cashier. The other built applications are
+ * white cards with a second real screen where the entry has one, and the applications that do
+ * not exist yet are a dashed list that says so. Every status comes from the catalog entry,
+ * never from this file.
  */
 interface Props {
   locale: Locale;
-  /** The application put forward. Without one the shelf shows only the side column. */
+  /** The application put forward, whose miniature is on this page. Without one the block is left out. */
   lead?: Project;
-  /** A real screen of the lead application. */
-  leadScreen?: Screenshot;
-  second?: Project;
+  /** Other built applications, each with a screen not already shown in the hero, if it has one. */
+  others: { project: Project; screen?: Screenshot }[];
   planned: Project[];
 }
 
-const { locale, lead, leadScreen, second, planned } = Astro.props;
+const { locale, lead, others, planned } = Astro.props;
 const t = useTranslations(locale);
 const h = t.home;
 ---
 
 <div class="shelf">
   {lead && (
-    <article class="app on-navy">
-      <StatusTag status={lead.data.status} locale={locale} surface="navy" />
-      <h3>{lead.data.name}</h3>
-      <p>{lead.data.summary[locale]}</p>
-      <div class="acts">
-        {lead.data.demoUrl && (
-          <a
-            href={lead.data.demoUrl}
-            target="_blank"
-            rel="noopener"
-            class="btn btn-chunky btn-chunky-cyan"
-          >
-            {t.common.liveDemo}
-            <span class="sr-only">
-              : {lead.data.name} ({t.common.opensInNewTab})
-            </span>
+    <article class="try on-navy">
+      <div class="say">
+        <StatusTag status={lead.data.status} locale={locale} surface="navy" />
+        <h3>{lead.data.name}</h3>
+        <p class="what">{lead.data.summary[locale]}</p>
+        <div class="acts">
+          {lead.data.demoUrl && (
+            <a
+              href={lead.data.demoUrl}
+              target="_blank"
+              rel="noopener"
+              class="btn btn-chunky btn-chunky-cyan"
+            >
+              {h.tryDemo}
+              <span class="sr-only">
+                : {lead.data.name} ({t.common.opensInNewTab})
+              </span>
+            </a>
+          )}
+          <a href={projectPath(lead.id, locale)} class="link-strong">
+            {t.common.viewDetails}
+            <span class="sr-only">: {lead.data.name}</span>
           </a>
-        )}
-        <a href={projectPath(lead.id, locale)} class="link-strong">
-          {t.common.viewDetails}
-          <span class="sr-only">: {lead.data.name}</span>
-        </a>
+        </div>
+        <p class="fine">{h.tryFine}</p>
       </div>
-      {leadScreen && (
-        <Image
-          class="peek"
-          src={leadScreen.src}
-          alt={leadScreen.alt[locale]}
-          widths={[560, 1120]}
-          sizes="(min-width: 68rem) 28rem, 100vw"
-          loading="lazy"
-        />
-      )}
+      <div class="show">
+        <MiniKasir locale={locale} />
+      </div>
     </article>
   )}
 
-  <div class="side">
-    {second && (
-      <article class="mini">
-        <StatusTag status={second.data.status} locale={locale} />
-        <h3>
-          <a href={projectPath(second.id, locale)}>{second.data.name}</a>
-        </h3>
-        <p>{second.data.summary[locale]}</p>
-      </article>
-    )}
+  {(others.length > 0 || planned.length > 0) && (
+    <div class="row">
+      {others.map(({ project, screen }) => (
+        <article class:list={['card', screen && 'has-peek']}>
+          <StatusTag status={project.data.status} locale={locale} />
+          <h3>{project.data.name}</h3>
+          <p>{project.data.summary[locale]}</p>
+          <div class="links">
+            <a href={projectPath(project.id, locale)} class="link-strong">
+              {t.common.viewDetails}
+              <span class="sr-only">: {project.data.name}</span>
+            </a>
+            {project.data.demoUrl ? (
+              <a href={project.data.demoUrl} target="_blank" rel="noopener" class="link-strong">
+                {t.common.liveDemo}
+                <span class="sr-only">
+                  : {project.data.name} ({t.common.opensInNewTab})
+                </span>
+              </a>
+            ) : (
+              <span class="none">{t.common.demoUnavailable}</span>
+            )}
+          </div>
+          {screen && (
+            <Image
+              class="peek"
+              src={screen.src}
+              alt={screen.alt[locale]}
+              widths={[560, 1120]}
+              sizes="(min-width: 68rem) 28rem, 100vw"
+              loading="lazy"
+            />
+          )}
+        </article>
+      ))}
 
-    {planned.length > 0 && (
-      <article class="soon">
-        <h3>{h.plannedTitle}</h3>
-        <ul>
-          {planned.map((project) => (
-            <li>
-              <a href={projectPath(project.id, locale)}>{project.data.name}</a>
-            </li>
-          ))}
-        </ul>
-        <a href={path('projects', locale)} class="link-strong">
-          {t.common.allProjects}
-        </a>
-      </article>
-    )}
-  </div>
+      {planned.length > 0 && (
+        <article class="soon">
+          <h3>{h.plannedTitle}</h3>
+          <ul>
+            {planned.map((project) => (
+              <li>
+                <a href={projectPath(project.id, locale)}>{project.data.name}</a>
+              </li>
+            ))}
+          </ul>
+          <a href={path('projects', locale)} class="link-strong">
+            {t.common.allProjects}
+          </a>
+        </article>
+      )}
+    </div>
+  )}
 </div>
 
 <style>
@@ -98,23 +122,26 @@ const h = t.home;
     gap: 1.375rem;
   }
 
-  .app {
-    position: relative;
-    overflow: hidden;
-    padding: 1.75rem;
+  .try {
+    display: grid;
+    gap: 3rem;
+    padding: 2rem 1.5rem 2.5rem;
     border-radius: var(--radius-card);
     background: var(--color-navy);
+  }
+  /* White text stays in this column: the miniature beside it sets its own colours. */
+  .try .say {
     color: var(--color-white);
   }
-  .app h3 {
+  .try h3 {
     margin-top: 1rem;
     font-size: 2rem;
     font-weight: 800;
     letter-spacing: -0.025em;
     line-height: 1.05;
   }
-  .app p {
-    max-width: 22em;
+  .what {
+    max-width: 24em;
     margin: 0.75rem 0 1.625rem;
     color: var(--color-slate-300);
   }
@@ -124,48 +151,61 @@ const h = t.home;
     align-items: center;
     gap: 0.75rem 1.75rem;
   }
-
-  /* A real screen leaning out of the card's corner. */
-  .peek {
-    display: block;
-    width: 100%;
-    height: auto;
+  .fine {
+    max-width: 28em;
     margin-top: 1.5rem;
-    border: 0.4375rem solid var(--color-navy-700);
-    border-radius: 1rem;
-    box-shadow: 0 1.5rem 2.5rem color-mix(in srgb, var(--color-navy) 40%, transparent);
+    font-size: 0.875rem;
+    color: var(--color-slate-300);
   }
 
-  .side {
+  .row {
     display: grid;
     gap: 1.375rem;
-    align-content: start;
   }
 
-  .mini {
+  .card {
+    position: relative;
+    overflow: hidden;
     padding: 1.75rem;
     border-radius: var(--radius-card);
     background: var(--color-surface);
     box-shadow: var(--shadow-rest);
   }
-  .mini h3 {
-    margin: 0.875rem 0 0.375rem;
-    font-size: 1.4375rem;
+  .card h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.75rem;
     font-weight: 800;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
-  .mini h3 a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: inherit;
-  }
-  .mini h3 a:hover {
-    color: var(--color-accent-hover);
-  }
-  .mini p {
+  .card p {
+    max-width: 26em;
     color: var(--color-ink-muted);
+  }
+  .links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.75rem;
+    margin-top: 0.75rem;
+  }
+  /* No demo is stated in words, never as a disabled control. */
+  .none {
+    font-size: 0.875rem;
+    color: var(--color-ink-subtle);
+  }
+
+  /* A second real screen leaning out of the card's corner. */
+  .peek {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+    border: 0.4375rem solid var(--color-navy);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-stage);
   }
 
   /* Dashed, because there is nothing behind it yet. */
@@ -196,32 +236,41 @@ const h = t.home;
   }
 
   @media (width >= 48rem) {
-    .app,
-    .mini {
+    .try {
+      padding: 3rem 2.5rem 4rem;
+    }
+    .try h3 {
+      font-size: 2.375rem;
+    }
+    .card {
       padding: 2.5rem;
     }
     .soon {
       padding: 1.875rem 2rem;
     }
-    .app h3 {
-      font-size: 2.375rem;
-    }
 
-    .peek {
+    .card.has-peek {
+      min-height: 30rem;
+    }
+    .has-peek .peek {
       position: absolute;
       right: -3.75rem;
       bottom: -5.25rem;
-      width: 66%;
+      width: 70%;
       margin-top: 0;
       rotate: -3deg;
-    }
-    .app {
-      min-height: 31.25rem;
     }
   }
 
   @media (width >= 68rem) {
-    .shelf {
+    .try {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      align-items: center;
+      gap: 3.5rem;
+      padding: 4rem 3.5rem 4.5rem;
+      border-radius: var(--radius-block);
+    }
+    .row {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
   }

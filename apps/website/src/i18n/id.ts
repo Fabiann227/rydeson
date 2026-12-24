@@ -65,16 +65,31 @@ export const id = {
   },
 
   /*
-   * The home page follows the "Etalase" direction (docs/design-system/principles.md): the
-   * miniature cashier is the strongest statement on the page, so the copy points at it.
+   * The home page follows the "Etalase" direction (docs/design-system/principles.md). Its first
+   * screen says what the agency builds, for whom, and how working together goes; the miniature
+   * cashier comes further down, as the part of the page you can try.
    */
   home: {
-    heroTitle: 'Coba dulu. Baru kita bicara.',
+    heroTitle: 'Sistem yang mengikuti cara Anda berbisnis.',
     heroLead:
-      'RYDESON membangun website, aplikasi, dan sistem data untuk bisnis. Portofolio kami bukan sekadar tangkapan layar: Anda bisa memakainya sendiri, mulai dari kasir kecil di halaman ini.',
-    heroDemo: 'Buka demo lengkapnya',
-    heroFine:
-      'Kasir itu potongan ringkas dari Takar POS, dengan data simulasi untuk toko fiktif "Kopi Sudut Pagi".',
+      'RYDESON Growth Agency membangun website, aplikasi, sistem data, dan otomasi untuk pemilik dan pengelola bisnis, termasuk UMKM di Indonesia.',
+    workTitle: 'Hasil kerja kami',
+    workNote: 'Layar dari aplikasi kami sendiri. Seluruh datanya fiktif.',
+    stepsTitle: 'Cara kami bekerja dengan Anda',
+    // One short line per step of `approach` below, in the same order. The titles come from there.
+    steps: [
+      'Anda menceritakan cara bisnis berjalan hari ini dan hambatannya.',
+      'Kami menyusun rencana dan rancangan layar. Anda meninjaunya sebelum kami membangun.',
+      'Kami membangun dalam bagian kecil yang bisa Anda coba dan koreksi sejak awal.',
+      'Anda menerima sistem beserta dokumentasi, panduan, dan rencana pemeliharaan.',
+    ],
+
+    tryTitle: 'Coba dulu. Baru kita bicara.',
+    tryLead:
+      'Setiap aplikasi ditampilkan dengan status pengembangan yang sebenarnya. Anda bisa memakai kasir kecil di halaman ini, atau membuka demo lengkap Takar POS.',
+    tryDemo: 'Buka demo lengkapnya',
+    tryFine:
+      'Kasir di halaman ini potongan ringkas dari Takar POS, dengan data simulasi untuk toko fiktif "Kopi Sudut Pagi".',
 
     kasir: {
       frameLabel: 'Miniatur layar kasir Takar POS',
@@ -114,7 +129,6 @@ export const id = {
       ],
     },
 
-    approachTitle: 'Dari masalah yang jelas menuju sistem yang bisa diandalkan.',
     approach: [
       {
         title: 'Pahami',
@@ -134,9 +148,6 @@ export const id = {
       },
     ],
 
-    projectsTitle: (ready: number, planned: number) =>
-      `${ready} aplikasi sudah bisa dicoba. ${planned} lagi dalam rencana.`,
-    projectsLead: 'Setiap aplikasi ditampilkan dengan status pengembangan yang sebenarnya.',
     plannedTitle: 'Dalam rencana',
 
     talkTitle: 'Ceritakan kebutuhan Anda.',
