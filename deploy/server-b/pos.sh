@@ -8,7 +8,7 @@
 #
 # Run it from a checkout of the commit to release; the image is built from the committed tree,
 # never from uncommitted files. Run the app's checks first (apps/pos/docs/deployment.md, step 1).
-# SSH_HOST overrides the ssh alias (default server-b).
+# Settings (SSH_HOST, PUBLIC_CHECK, CURL_OPTIONS): common.sh.
 
 source "$(dirname "$0")/common.sh"
 
@@ -53,7 +53,8 @@ run() {
   if [ "$PUBLIC_CHECK" = 1 ]; then
     check_url "$PUBLIC_URL/masuk" 200 && check_url "$PUBLIC_URL/api/v1/health" 200 ||
       die "public checks failed. Roll back with: $0 run ${previous##*:}"
-    curl -s --max-time 20 "$PUBLIC_URL/api/v1/health"
+    # shellcheck disable=SC2086 # CURL_OPTIONS holds several words on purpose
+    curl -s --max-time 20 $CURL_OPTIONS "$PUBLIC_URL/api/v1/health"
     echo
   fi
   echo "Released $NAME:$version (previous: $previous)."

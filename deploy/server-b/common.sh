@@ -7,6 +7,9 @@ SSH_HOST=${SSH_HOST:-server-b}
 REMOTE_ROOT=/opt/rydeson
 # Set PUBLIC_CHECK=0 to skip the checks against the public URL (before DNS or Caddy exist).
 PUBLIC_CHECK=${PUBLIC_CHECK:-1}
+# Extra curl options for those checks. When this machine's resolver does not answer for the
+# domain yet, CURL_OPTIONS='--doh-url https://1.1.1.1/dns-query' resolves through Cloudflare.
+CURL_OPTIONS=${CURL_OPTIONS:-}
 
 die() {
   printf 'error: %b\n' "$*" >&2
@@ -22,10 +25,10 @@ check_version() {
 }
 
 # The image is built from the commit (git archive), so an uncommitted edit would be left out
-# without any warning. Refuse instead.
+# without any warning. Refuse instead. An app's docs/ and README do not reach the image.
 require_committed() {
   local dirty
-  dirty=$(git status --porcelain -- "$@")
+  dirty=$(git status --porcelain -- "$@" ':(exclude)apps/*/docs/**' ':(exclude)apps/*/README.md')
   [ -z "$dirty" ] || die "uncommitted changes in files this release ships:\n$dirty\nCommit them first: the image is built from HEAD."
 }
 
@@ -34,8 +37,8 @@ require_committed() {
 send_source() {
   local destination=$1
   shift
-  git archive --format=tar HEAD -- "$@" |
-    remote "rm -rf '$destination' && mkdir -p '$destination' && tar -xf - -C '$destination'"
+  git archive --format=tar HEAD -- "$@" | gzip -c |
+    remote "rm -rf '$destination' && mkdir -p '$destination' && tar -xzf - -C '$destination'"
 }
 
 # A BuildKit container capped at 2 GB and given a low CPU weight, so a build on the one-vCPU
@@ -70,7 +73,9 @@ refuse_existing_image() {
 }
 
 current_image() {
-  remote "docker inspect -f '{{.Config.Image}}' '$1' 2>/dev/null" || echo none
+  local image
+  image=$(remote "docker inspect -f '{{.Config.Image}}' '$1' 2>/dev/null") || image=
+  echo "${image:-none}"
 }
 
 wait_healthy() {
@@ -91,7 +96,8 @@ wait_healthy() {
 # check_url <url> <expected status>
 check_url() {
   local code
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1" || true)
+  # shellcheck disable=SC2086 # CURL_OPTIONS holds several words on purpose
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 $CURL_OPTIONS "$1" || true)
   if [ "$code" = "$2" ]; then
     echo "ok    $code  $1"
   else

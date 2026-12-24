@@ -7,7 +7,7 @@
 #   deploy/server-b/website.sh status             running container and the images kept
 #
 # Run it from a checkout of the commit to release; the image is built from the committed tree,
-# never from uncommitted files. SSH_HOST overrides the ssh alias (default server-b).
+# never from uncommitted files. Settings (SSH_HOST, PUBLIC_CHECK, CURL_OPTIONS): common.sh.
 # Procedure, smoke test and records: apps/website/docs/deployment.md.
 
 source "$(dirname "$0")/common.sh"
