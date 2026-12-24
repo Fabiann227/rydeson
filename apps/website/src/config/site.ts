@@ -9,13 +9,12 @@ export const site = {
   fullName: 'RYDESON Growth Agency',
   tagline: 'Building Growth, Creating Trust',
   /** Origin this build is served from; set by `site` in astro.config.mjs (SITE_URL). */
-  url: import.meta.env.SITE ?? 'https://rydeson.com',
+  url: import.meta.env.SITE ?? 'https://rydeson.tech',
   /** The real public domain. Builds for any other host are previews and are not indexed. */
-  productionHost: 'rydeson.com',
+  productionHost: 'rydeson.tech',
 
   contact: {
-    /** e.g. 'hello@rydeson.com' */
-    email: null as string | null,
+    email: 'rydeson.tech@gmail.com' as string | null,
     /** International format, digits only, e.g. '6281234567890' */
     whatsapp: null as string | null,
     /** Free text, one line */

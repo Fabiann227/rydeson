@@ -1,0 +1,93 @@
+name: Rydesea
+category: business-management-pos
+projectType: internal-product
+# The real backend is still being built; the public demo is a click-through prototype.
+status: in-development
+demoUrl: https://sea.rydeson.tech/demo/
+demoVerifiedOn: 2026-12-24
+demoNotice:
+  id: Demo ini adalah prototipe yang bisa diklik. Semua nama, perusahaan, kapal, dan dokumen di dalamnya fiktif. Demo ini mensimulasikan backend, termasuk pergerakan kapal, data BBM, pemeriksaan AI, pesan WhatsApp, dan pembayaran. Akun demo tersedia di halaman masuk, tanpa perlu mendaftar.
+  en: This demo is a click-through prototype. Every name, company, vessel, and document in it is fictional. The demo simulates the backend, including vessel movements, fuel data, AI checks, WhatsApp messages, and payments. Demo accounts are on the sign-in page, with no sign-up needed.
+order: 15
+updated: 2026-12-24
+summary:
+  id: Platform operasional armada untuk perusahaan tugboat dan tongkang. Dokumen kapal dan kru, perpanjangan, posisi armada, dan peringatan BBM di satu dashboard.
+  en: A fleet operations platform for tugboat and barge operators, with vessel and crew documents, renewals, fleet positions, and fuel alerts in one dashboard.
+description:
+  id: Rydesea adalah platform yang sedang dikembangkan RYDESON untuk perusahaan tugboat dan tongkang. Sertifikat kapal dan dokumen kru tercatat di satu tempat, dengan pengingat bertahap sebelum masa berlakunya habis. Kru memperbarui dokumennya sendiri dari HP, lalu AI membaca file tersebut dan mencocokkannya dengan isian kru. Dokumen yang tidak cocok atau kurang jelas diperiksa Admin, dan keaslian dokumen tetap dicek oleh manusia. Perpanjangan diurus bersama mitra PT Sahabat Pelayaran Indonesia (SPI), dengan harga yang disepakati per permintaan. Backend sesungguhnya sedang dibangun; demo publiknya adalah prototipe dengan data fiktif.
+  en: Rydesea is a platform RYDESON is building for tugboat and barge operators. Vessel certificates and crew documents are kept in one place, with reminders in stages before they expire. Crew update their own documents from a phone, and AI reads each file and compares it with what the crew member entered. An Admin reviews any document that does not match or is unclear, and people, not the AI, check that a document is authentic. Renewals are handled with partner PT Sahabat Pelayaran Indonesia (SPI), with the price agreed per request. The real backend is under construction; the public demo is a prototype with fictional data.
+problems:
+  - id: Sertifikat kapal yang lewat tanggal baru ketahuan saat kapal diperiksa.
+    en: An expired vessel certificate is only noticed when the vessel is inspected.
+  - id: Dokumen kru tersebar di WhatsApp dan map fisik.
+    en: Crew documents are scattered across WhatsApp and paper folders.
+  - id: Status dan biaya perpanjangan dokumen hanya ada di percakapan chat.
+    en: The status and cost of a document renewal exist only in chat threads.
+  - id: Posisi kapal baru diketahui setelah menelepon kru satu per satu.
+    en: A vessel's position is known only after calling the crew one by one.
+  - id: Selisih BBM sulit dicek karena tidak ada catatan untuk dicocokkan.
+    en: Fuel discrepancies are hard to check without a record to compare against.
+features:
+  - id: Sertifikat kapal dan dokumen kru dalam satu tabel, yang paling mendesak di atas, dengan pengingat sebelum dokumen berakhir
+    en: Vessel certificates and crew documents in one table, most urgent first, with reminders before each one expires
+  - id: Kru memotret dan memperbarui dokumennya sendiri dari HP
+    en: Crew photograph and update their own documents from a phone
+  - id: AI membaca dokumen yang diunggah dan mencocokkannya dengan isian kru; Admin memeriksa yang ditandai, dan keaslian dokumen tetap dicek manusia
+    en: AI reads each uploaded document and compares it with what the crew member entered; an Admin reviews what it flags, and people check authenticity
+  - id: Pengajuan perpanjangan dokumen ke SPI dari dashboard, dengan harga disepakati per permintaan sebelum invoice terbit
+    en: Document renewal requests to SPI from the dashboard, with the price agreed per request before the invoice is issued
+  - id: Peta armada dengan posisi terakhir setiap kapal beserta jam laporannya; kapal yang berhenti mengirim data ditandai offline (memerlukan perangkat di kapal)
+    en: A fleet map with each vessel's last reported position and report time; vessels that stop sending data are marked offline (requires a device on board)
+  - id: Peringatan "perlu dicek" untuk penurunan BBM yang tidak wajar, lengkap dengan grafiknya (memerlukan perangkat di kapal)
+    en: Alerts that flag unusual fuel drops for checking, with the chart behind them (requires a device on board)
+  - id: Tampilan terpisah untuk Owner, Admin, dan kru, masing-masing hanya berisi yang perlu dikerjakan
+    en: Separate views for Owner, Admin, and crew, each showing only what that person needs to act on
+  - id: Antarmuka dalam bahasa Indonesia dan Inggris
+    en: Interface in Indonesian and English
+stack:
+  - Python
+  - FastAPI
+  - PostgreSQL
+  - Redis
+  - MapLibre GL
+screenshots:
+  - src: ../../assets/projects/rydesea/dasbor.webp
+    alt:
+      id: Dasbor Owner Rydesea untuk perusahaan fiktif PT Arunika Tirta Lines, dengan daftar Perlu tindakan berisi kapal offline, penurunan BBM, dan sertifikat kedaluwarsa, serta ringkasan kondisi armada.
+      en: The Rydesea Owner dashboard for the fictional PT Arunika Tirta Lines, with a Needs action list of an offline vessel, a fuel drop, and an expired certificate, beside a summary of the fleet's condition.
+    label:
+      id: Dasbor Owner
+      en: Owner dashboard
+    caption:
+      id: Yang perlu tindakan ada di paling atas, disusul kondisi armada.
+      en: What needs action sits at the top, followed by the state of the fleet.
+  - src: ../../assets/projects/rydesea/dokumen-kapal.webp
+    alt:
+      id: Tabel dokumen kapal dengan nomor dokumen, kapal, tanggal berakhir, status, dan tombol Ajukan perpanjangan, dimulai dari dokumen yang sudah kedaluwarsa.
+      en: The vessel documents table with document number, vessel, expiry date, status, and a Request renewal button, starting with the documents that have already expired.
+    label:
+      id: Dokumen kapal
+      en: Vessel documents
+    caption:
+      id: Semua sertifikat dalam satu tabel, yang paling mendesak di atas.
+      en: Every certificate in one table, the most urgent first.
+  - src: ../../assets/projects/rydesea/perpanjangan.webp
+    alt:
+      id: Permintaan perpanjangan pada langkah Cek hasil, dengan hasil negosiasi SPI yang harganya disamarkan, riwayat permintaan, dan tombol untuk menerbitkan invoice.
+      en: A renewal request at the Check result step, with SPI's negotiated terms and the price masked, the request history, and a button to issue the invoice.
+    label:
+      id: Perpanjangan
+      en: Renewals
+    caption:
+      id: Harga disepakati per permintaan dan dicek dulu sebelum invoice terbit.
+      en: The price is agreed per request and checked before the invoice is issued.
+  - src: ../../assets/projects/rydesea/bbm.webp
+    alt:
+      id: Grafik jumlah BBM TB Arunika 03 selama 12 jam terakhir dengan satu penurunan tidak wajar yang ditandai, di samping aturan deteksinya.
+      en: A fuel chart for TB Arunika 03 over the last 12 hours with one unusual drop marked, beside the detection rules.
+    label:
+      id: BBM
+      en: Fuel
+    caption:
+      id: Penurunan BBM yang tidak wajar ditandai untuk dicek, lengkap dengan grafiknya.
+      en: Unusual fuel drops are flagged for checking, with the chart behind them.

@@ -11,7 +11,7 @@ WORKDIR /repo
 ENV ASTRO_TELEMETRY_DISABLED=1
 
 # Origin the site is served from. Pass --build-arg SITE_URL=https://… for a preview host.
-ARG SITE_URL=https://rydeson.com
+ARG SITE_URL=https://rydeson.tech
 ENV SITE_URL=$SITE_URL
 
 # Install with only the manifests first so this layer is cached until dependencies change.

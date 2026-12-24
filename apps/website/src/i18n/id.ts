@@ -27,7 +27,7 @@ export const id = {
     contact: {
       title: 'Kontak — RYDESON',
       description:
-        'Ceritakan kebutuhan bisnis Anda kepada RYDESON. Kirim pertanyaan melalui formulir atau hubungi kami di Instagram.',
+        'Ceritakan kebutuhan bisnis Anda kepada RYDESON. Kirim pertanyaan melalui formulir, atau hubungi kami lewat email atau Instagram.',
     },
     contactSent: {
       title: 'Pesan terkirim — RYDESON',
@@ -324,9 +324,9 @@ export const id = {
         validation: 'Periksa kembali kolom yang ditandai, lalu kirim ulang.',
         rate_limited: 'Terlalu banyak percobaan. Silakan coba lagi beberapa menit lagi.',
         delivery_not_configured:
-          'Formulir sedang tidak dapat menerima pesan. Silakan hubungi kami melalui Instagram.',
+          'Formulir sedang tidak dapat menerima pesan. Silakan hubungi kami lewat email atau Instagram; keduanya tercantum di halaman ini.',
         delivery_failed:
-          'Terjadi gangguan saat mengirim pesan. Silakan coba lagi, atau hubungi kami melalui Instagram.',
+          'Terjadi gangguan saat mengirim pesan. Silakan coba lagi, atau hubungi kami lewat email atau Instagram.',
         network: 'Koneksi terputus. Periksa jaringan Anda, lalu kirim ulang.',
       },
       fieldErrors: {

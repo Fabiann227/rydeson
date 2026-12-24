@@ -14,7 +14,9 @@ simulated and labelled. The answers are at the top of `02-prd.md`.
 
 **Version 0.3.0 — slices 1 to 6 and the Etalase restyle — is deployed** at
 https://pos.76-13-22-7.sslip.io since 2026-12-11, and the catalog entry points at it with
-screenshots recaptured from that demo the same day. It replaced 0.2.0, which was slice 1 only.
+screenshots recaptured from that demo the same day. The demo's new address is
+https://pos.rydeson.tech (2026-12-24); the move off the preview server is under way, and the
+catalog entry switches to the new address once it has been opened and checked there. It replaced 0.2.0, which was slice 1 only.
 Slice 7, the quality and documentation pass, has not run: this release went out on the owner's
 explicit instruction before that pass, so its accessibility, print and Web Vitals checks are
 still outstanding on the live demo. Verification of the release is in

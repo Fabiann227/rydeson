@@ -2,14 +2,22 @@
 
 ## Facts
 
-|                    |                                 |
-| ------------------ | ------------------------------- |
-| Brand name         | RYDESON                         |
-| Full name          | RYDESON Growth Agency           |
-| Tagline            | Building Growth, Creating Trust |
-| Primary website    | rydeson.com                     |
-| Alternative domain | rydeson.co                      |
-| Instagram          | @rydeson.id                     |
+|            |                                 |
+| ---------- | ------------------------------- |
+| Brand name | RYDESON                         |
+| Full name  | RYDESON Growth Agency           |
+| Tagline    | Building Growth, Creating Trust |
+| Website    | rydeson.tech                    |
+| Email      | rydeson.tech@gmail.com          |
+| Instagram  | @rydeson.id                     |
+
+`rydeson.tech` is the company's domain (DNS on Cloudflare). Applications run on subdomains:
+Takar POS at `pos.rydeson.tech` and Rydesea at `sea.rydeson.tech`.
+
+**Not RYDESON's domains.** `rydeson.com` and `rydeson.co` were named earlier as company
+domains, but the owner confirmed on 2026-12-24 that RYDESON owns neither. Never link to them,
+send mail to them, or present them as the company's. On that date `rydeson.com` served an
+unrelated business and `rydeson.co` did not answer over HTTPS.
 
 The logo artwork reads "rydeson AGENCY". The formal name in copy is "RYDESON Growth Agency";
 "RYDESON" alone is used after first mention.
@@ -73,8 +81,9 @@ When real facts become available, record them here first, with their source, and
 
 ## Contact channels
 
-Confirmed: Instagram @rydeson.id.
+Confirmed: Instagram @rydeson.id; email rydeson.tech@gmail.com (from 2026-12-24; it replaces
+rydeson.id@gmail.com, which is no longer used).
 
-Not yet provided: email address, phone or WhatsApp number, office address. These are configured
-in `apps/website/src/config/site.ts` and appear on the site once filled in. Do not invent
-placeholders that look real.
+Not yet provided for the company: phone or WhatsApp number, office address. Contact channels
+are configured in `apps/website/src/config/site.ts` and appear on the site once filled in. Do
+not invent placeholders that look real.

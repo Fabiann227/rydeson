@@ -2,14 +2,14 @@ name: RYDESON Company Website
 category: corporate-websites
 projectType: internal-product
 status: demo-available
-demoUrl: https://rydeson.76-13-22-7.sslip.io
-demoVerifiedOn: 2026-11-25
+demoUrl: https://rydeson.tech
+demoVerifiedOn: 2026-12-24
 demoNotice:
   id: Ini adalah versi pratinjau. Formulir kontak belum terhubung ke saluran pengiriman.
   en: This is a preview version. The contact form is not yet connected to a delivery channel.
 featured: true
 order: 10
-updated: 2026-11-25
+updated: 2026-12-24
 summary:
   id: Website resmi RYDESON, sekaligus rumah bagi katalog aplikasi ini.
   en: RYDESON's official website, and the home of this application catalog.

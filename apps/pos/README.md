@@ -9,7 +9,7 @@ margin report, in that branch's stock and in that branch's history.
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Status        | Revision 2 slices 1 to 6, restyled to Etalase. **0.3.0 is the live demo** (deployed 2026-12-11); slice 7, the quality and documentation pass, is not started |
 | Project type  | Concept                                                                                                                                                      |
-| Live demo     | https://pos.76-13-22-7.sslip.io (verified 2026-11-26)                                                                                                        |
+| Live demo     | https://pos.76-13-22-7.sslip.io (verified 2026-11-26). New address: https://pos.rydeson.tech, moving there from 2026-12-24 and not yet verified              |
 | Specification | [docs/products/pos/](../../docs/products/pos/)                                                                                                               |
 
 > **Demo data.** Everything is simulated: the shop, its products, prices, sales history and
