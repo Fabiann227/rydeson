@@ -125,7 +125,8 @@ Going back to the retired preview server is described in
 
 Measured on server-b (2026-12-24): image 458 MB; build 4 min 51 s including the upload; peak
 builder memory about 1.1 GB (sampled every 15 s), server memory in use 1.8 GB of 3.9 GB, no swap;
-boot including the seed 1.9 s (`reset_succeeded`, `durationMs` 1856); 115 MB in use at idle.
+boot including the seed 1.9 s (`reset_succeeded`, `durationMs` 1856); 115 MB in use at idle. The
+first scheduled reset, at 16:00 UTC, succeeded in 1.9 s with 178 MB resident.
 On the preview server the same image booted in 0.9 s and built with a peak of about 950 MB.
 
 ## Known gaps on this deployment
