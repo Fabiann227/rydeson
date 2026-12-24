@@ -92,6 +92,7 @@ async function firstHref(page: Page, listPath: string, pattern: RegExp): Promise
 }
 
 const SCREENS: Screen[] = [
+  { name: 'beranda', path: '/', role: 'anonymous' },
   { name: 'masuk', path: '/masuk', role: 'anonymous' },
   { name: 'kasir', path: '/kasir', role: 'staff' },
   { name: 'riwayat', path: '/riwayat', role: 'staff' },

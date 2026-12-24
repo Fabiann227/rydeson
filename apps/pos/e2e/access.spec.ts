@@ -22,7 +22,8 @@ const OWNER_ONLY_PAGES = [
 ];
 
 test('a visitor without a session is sent to the sign-in page', async ({ page }) => {
-  for (const path of ['/', '/kasir', '/dasbor', '/riwayat']) {
+  // `/` is the public product page since 0.4.0; it has its own spec in landing.spec.ts.
+  for (const path of ['/kasir', '/dasbor', '/riwayat']) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/masuk$/);
   }

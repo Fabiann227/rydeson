@@ -94,6 +94,169 @@ export const id = {
     companyLink: 'Dibuat oleh RYDESON',
     companyCredit: 'Dibuat oleh RYDESON.',
   },
+  /** The product page at `/` (04-ui-plan.md, 13.30). */
+  landing: {
+    title: 'Takar POS: aplikasi kasir untuk usaha dengan beberapa cabang',
+    description:
+      'Demo aplikasi kasir dan stok buatan RYDESON. Jual sebagai staf cabang, lalu lihat penjualan itu dari sisi pemilik. Semua data di dalamnya simulasi.',
+    sections: 'Bagian halaman',
+    navJourney: 'Cara mencoba',
+    navFeatures: 'Fitur',
+    navRoles: 'Peran',
+    navDemoData: 'Data demo',
+    tryDemo: 'Coba demo',
+    heroTitle: 'Aplikasi kasir untuk usaha dengan beberapa cabang',
+    heroLede:
+      'Staf mencatat penjualan di kasir cabangnya. Pemilik melihat penjualan, stok, dan laba semua cabang dari satu dasbor. RYDESON membuat Takar POS untuk usaha ritel dan kuliner.',
+    heroSecondary: 'Lihat cara mencobanya',
+    heroDemoNote:
+      'Demo dengan data simulasi untuk toko fiktif Kopi Sudut Pagi. Data kembali ke awal setiap jam, dan akun demo ada di halaman masuk.',
+    simTitle: 'Satu penjualan, dua layar',
+    simIntro:
+      'Pilih produk di kasir, tekan Bayar, lalu lihat penjualannya masuk ke dasbor pemilik.',
+    simNotice:
+      'Simulasi di halaman ini. Halaman ini tidak menyimpan penjualan Anda dan tidak mengubah data demo. Produk dan harganya diambil dari menu demo Kopi Sudut Pagi.',
+    simBranchChooser: 'Kasir cabang',
+    simTaxHint: 'Cabang Buah Batu menarik pajak 11%. Dua cabang lainnya tidak.',
+    simTill: 'Kasir {branch}',
+    simProducts: 'Produk',
+    simInOrder: '{n} di pesanan',
+    simOrder: 'Pesanan',
+    simOrderEmpty: 'Pesanan masih kosong. Ketuk produk untuk menambahkannya.',
+    simRemoveOne: 'Kurangi satu {name}',
+    simSubtotal: 'Subtotal',
+    simTax: 'Pajak {percent}%',
+    simTotal: 'Total',
+    simPay: 'Bayar',
+    simPayHint: 'Tambahkan produk dulu.',
+    simClear: 'Kosongkan',
+    simSaved: '{number} tersimpan, dibayar tunai uang pas.',
+    simSeeDashboard: 'Lihat di dasbor pemilik',
+    simDashboard: 'Dasbor pemilik',
+    simNetAll: 'Penjualan bersih, semua cabang',
+    simNoSales: 'Belum ada penjualan di simulasi ini.',
+    simSaleCount: '{n} transaksi di simulasi ini',
+    simPerBranch: 'Per cabang',
+    simColumnBranch: 'Cabang',
+    simColumnNet: 'Penjualan bersih',
+    simColumnCount: 'Transaksi',
+    simInactive: 'nonaktif',
+    simNew: 'baru',
+    simRecent: 'Transaksi terakhir',
+    simColumnNumber: 'Nomor',
+    simColumnTotal: 'Total',
+    simRestart: 'Mulai ulang simulasi',
+    simAnnounceAdded: '{name} ditambahkan. Total {total}.',
+    simAnnounceRemoved: '{name} dikurangi. Total {total}.',
+    simAnnounceCleared: 'Pesanan dikosongkan.',
+    simAnnounceSaved:
+      'Penjualan {number} tersimpan. {branch} kini {amount} dari {count} transaksi.',
+    simAnnounceRestarted: 'Simulasi dimulai ulang dari nol.',
+    journeyTitle: 'Cara mencoba demo',
+    journeyIntro:
+      'Mulai sebagai staf cabang, lalu masuk lagi sebagai pemilik untuk melihat penjualan yang sama.',
+    step1Title: 'Masuk sebagai staf Cabang Dago',
+    step1Body:
+      'Di halaman masuk, pilih akun staf Cabang Dago. Anda tiba di kasir: produk berfoto di kiri, pesanan di kanan.',
+    step1Alt:
+      'Layar kasir Takar POS untuk Cabang Dago, dengan papan produk berfoto di kiri dan pesanan berisi tiga produk di kanan.',
+    step2Title: 'Jual tiga produk dan lihat struknya',
+    step2Body:
+      'Ketuk tiga produk, tekan Bayar, lalu pilih tunai atau QRIS simulasi. Struk muncul dengan nomor transaksi yang diawali kode cabang, DAG.',
+    step2Alt:
+      'Struk penjualan tunai di Cabang Dago dengan nomor transaksi, tiga produk, total, uang diterima, dan kembalian.',
+    step3Title: 'Ganti peran dan buka dasbor pemilik',
+    step3Body:
+      'Pilih Ganti peran, lalu masuk sebagai pemilik. Penjualan tadi sudah ada di dasbor empat cabang, di laporan laba dan margin, di stok cabang, dan di riwayat transaksinya.',
+    step3Alt: 'Dasbor pemilik dengan penjualan bersih semua cabang hari ini dan tabel per cabang.',
+    journeyAction: 'Buka halaman masuk',
+    featuresTitle: 'Yang dikerjakan Takar POS',
+    featureCheckoutTitle: 'Layar kasir untuk transaksi cepat',
+    featureCheckoutBody:
+      'Tiga produk sampai lunas dalam enam ketukan. Bayar tunai dengan kembalian yang dihitung aplikasi, atau dengan QRIS simulasi.',
+    featureCatalogTitle: 'Produk, kategori, dan harga',
+    featureCatalogBody:
+      'Pemilik mengatur menu dan harga jual. HPP bisa diturunkan dari resep bahan dan kemasan.',
+    featureStockTitle: 'Stok dan riwayat pergerakannya',
+    featureStockBody:
+      'Stok setiap cabang dan gudang pusat, dengan kartu stok yang mencatat barang masuk, terjual, dan disesuaikan.',
+    featureReportsTitle: 'Laporan harian dan per periode',
+    featureReportsBody:
+      'Penjualan, HPP, laba kotor, dan margin untuk satu hari atau rentang sampai 60 hari, dengan ekspor ke CSV.',
+    featureDashboardTitle: 'Dasbor ringkasan untuk pemilik',
+    featureDashboardBody:
+      'Penjualan bersih semua cabang hari ini, dan apa yang menunggu keputusan: setoran, selisih stok, catatan staf.',
+    featureBranchesTitle: 'Beberapa cabang, data terpisah',
+    featureBranchesBody:
+      'Setiap cabang punya stok, kas, dan nomor transaksinya sendiri. Pajak diatur per cabang.',
+    featureRolesTitle: 'Peran pemilik dan staf cabang',
+    featureRolesBody:
+      'Staf hanya melihat cabangnya sendiri dan tidak pernah melihat HPP atau margin.',
+    featureLanguagesTitle: 'Bahasa Indonesia dan Inggris',
+    featureLanguagesBody:
+      'Ganti bahasa dari halaman mana pun. Pilihan Anda tersimpan di perangkat ini.',
+    rolesTitle: 'Dua peran, hak yang berbeda',
+    rolesIntro:
+      'Pemilik memegang semua cabang. Staf bekerja di satu cabang dan hanya melihat cabang itu.',
+    rolesCaption: 'Apa yang bisa dilakukan setiap peran',
+    rolesColumnTask: 'Pekerjaan',
+    roleRows: {
+      visible: {
+        task: 'Cabang yang terlihat',
+        staff: 'Cabangnya sendiri',
+        owner: 'Keempat cabang',
+      },
+      checkout: {
+        task: 'Menjual di kasir',
+        staff: 'Ya',
+        owner: 'Ya, setelah memilih cabang',
+      },
+      cost: { task: 'HPP, laba kotor, dan margin', staff: 'Tidak pernah', owner: 'Ya' },
+      history: {
+        task: 'Riwayat transaksi',
+        staff: 'Cabangnya sendiri',
+        owner: 'Semua cabang, termasuk membatalkan penjualan',
+      },
+      countAndDeposit: {
+        task: 'Hitung stok harian dan setor kas',
+        staff: 'Mengirim',
+        owner: 'Memeriksa dan memutuskan',
+      },
+      expenses: {
+        task: 'Pengeluaran',
+        staff: 'Mencatat untuk cabangnya',
+        owner: 'Mencatat, mengubah, dan membatalkan',
+      },
+      people: {
+        task: 'Absensi dan catatan staf',
+        staff: 'Absen dan menulis catatan',
+        owner: 'Memantau dan membaca',
+      },
+      manage: {
+        task: 'Produk, resep, promo, cabang, dan akun staf',
+        staff: 'Tidak',
+        owner: 'Mengelola',
+      },
+      insight: { task: 'Dasbor, laporan, dan log aktivitas', staff: 'Tidak', owner: 'Ya' },
+    },
+    rolesAccounts:
+      'Halaman masuk menampilkan akun demo untuk kedua peran, lengkap dengan kata sandinya.',
+    demoTitle: 'Tentang data demo',
+    demoShop:
+      'Kopi Sudut Pagi adalah toko fiktif. Sebuah skrip membuat produk, harga, stok, dan riwayat penjualan 60 hari terakhir.',
+    demoReset:
+      'Data kembali ke awal setiap jam tepat dan setiap kali server dimulai. Apa pun yang Anda masukkan ikut terhapus.',
+    demoAccounts:
+      'Halaman masuk menampilkan lima akun demo: satu pemilik dan satu staf untuk setiap cabang. Cabang Cihampelas dan akun stafnya sengaja dinonaktifkan.',
+    demoNothingSent:
+      'Tidak ada yang keluar dari aplikasi. QRIS simulasi tidak menghubungi penyedia pembayaran, pesan WhatsApp hanya disimpan sebagai contoh, dan tidak ada foto yang diunggah.',
+    demoPhotos: 'Foto produk adalah foto stok berlisensi bebas, bukan foto toko sungguhan.',
+    closingTitle: 'Coba Takar POS',
+    closingBody:
+      'Mulai sebagai staf Cabang Dago, selesaikan satu penjualan, lalu masuk sebagai pemilik.',
+    footerScreens:
+      'Tangkapan layar di halaman ini diambil dari demo. Semua nama, produk, dan angka di dalamnya fiktif.',
+  },
   shell: {
     skipToContent: 'Langsung ke isi',
     skipToOrder: 'Lewati ke pesanan',

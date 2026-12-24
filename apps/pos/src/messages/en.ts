@@ -90,6 +90,164 @@ export const en = {
     companyLink: 'Built by RYDESON',
     companyCredit: 'Built by RYDESON.',
   },
+  landing: {
+    title: 'Takar POS: a point of sale for businesses with several branches',
+    description:
+      'A demo of the cashier and stock application RYDESON built. Ring up a sale as branch staff, then see that sale from the owner’s side. All data in it is simulated.',
+    sections: 'Page sections',
+    navJourney: 'How to try it',
+    navFeatures: 'Features',
+    navRoles: 'Roles',
+    navDemoData: 'Demo data',
+    tryDemo: 'Try the demo',
+    heroTitle: 'A point of sale for businesses with several branches',
+    heroLede:
+      'Staff ring up sales at their own branch’s till. The owner sees sales, stock and profit for every branch on one dashboard. RYDESON built Takar POS for retail and food businesses.',
+    heroSecondary: 'See how to try it',
+    heroDemoNote:
+      'A demo with simulated data for a fictional shop, Kopi Sudut Pagi. The data returns to its starting state every hour, and the demo accounts are on the sign-in page.',
+    simTitle: 'One sale, two screens',
+    simIntro:
+      'Pick products at the till, press Pay, and watch the sale reach the owner’s dashboard.',
+    simNotice:
+      'A simulation on this page. This page keeps none of your sales and does not change the demo data. The products and prices come from the Kopi Sudut Pagi demo menu.',
+    simBranchChooser: 'Branch till',
+    simTaxHint: 'Cabang Buah Batu charges 11% tax. The other two branches do not.',
+    simTill: 'Kasir at {branch}',
+    simProducts: 'Products',
+    simInOrder: '{n} in the order',
+    simOrder: 'Order',
+    simOrderEmpty: 'The order is empty. Tap a product to add it.',
+    simRemoveOne: 'Remove one {name}',
+    simSubtotal: 'Subtotal',
+    simTax: 'Tax {percent}%',
+    simTotal: 'Total',
+    simPay: 'Pay',
+    simPayHint: 'Add a product first.',
+    simClear: 'Clear',
+    simSaved: '{number} saved, paid in exact cash.',
+    simSeeDashboard: 'See it on the owner dashboard',
+    simDashboard: 'Owner dashboard',
+    simNetAll: 'Net sales, all branches',
+    simNoSales: 'No sales in this simulation yet.',
+    simSaleCount: 'Sales in this simulation: {n}',
+    simPerBranch: 'By branch',
+    simColumnBranch: 'Branch',
+    simColumnNet: 'Net sales',
+    simColumnCount: 'Transactions',
+    simInactive: 'inactive',
+    simNew: 'new',
+    simRecent: 'Latest sales',
+    simColumnNumber: 'Number',
+    simColumnTotal: 'Total',
+    simRestart: 'Restart the simulation',
+    simAnnounceAdded: '{name} added. Total {total}.',
+    simAnnounceRemoved: 'One {name} removed. Total {total}.',
+    simAnnounceCleared: 'The order is empty.',
+    simAnnounceSaved:
+      'Sale {number} saved. {branch} now shows {amount} in net sales. Sales at this branch: {count}.',
+    simAnnounceRestarted: 'The simulation starts again from zero.',
+    journeyTitle: 'How to try the demo',
+    journeyIntro:
+      'Start as branch staff, then sign in again as the owner to see the same sale from the other side.',
+    step1Title: 'Sign in as staff of Cabang Dago',
+    step1Body:
+      'On the sign-in page, choose the Cabang Dago staff account. You land on Kasir: the photo board on the left, the order on the right.',
+    step1Alt:
+      'The Takar POS sale screen for Cabang Dago, with the photographed product board on the left and a three-item order on the right.',
+    step2Title: 'Sell three products and read the receipt',
+    step2Body:
+      'Tap three products, press Pay, then choose cash or simulated QRIS. The receipt carries a transaction number that starts with the branch code, DAG.',
+    step2Alt:
+      'A cash sale receipt at Cabang Dago with its transaction number, three products, the total, the cash received and the change.',
+    step3Title: 'Switch role and open the owner dashboard',
+    step3Body:
+      'Choose Switch role, then sign in as the owner. The sale is already on the four-branch dashboard, in the profit and margin report, in the branch’s stock and in its transaction history.',
+    step3Alt:
+      'The owner dashboard with today’s net sales across all branches and a table by branch.',
+    journeyAction: 'Open the sign-in page',
+    featuresTitle: 'What Takar POS does',
+    featureCheckoutTitle: 'A sale screen for quick transactions',
+    featureCheckoutBody:
+      'Three products to paid in six taps. Cash with the change worked out for you, or simulated QRIS.',
+    featureCatalogTitle: 'Products, categories and prices',
+    featureCatalogBody:
+      'The owner sets the menu and the selling prices. A product’s cost can come from its recipe of ingredients and packaging.',
+    featureStockTitle: 'Stock and its movement history',
+    featureStockBody:
+      'Stock at every branch and at the central store, with a stock card that records what came in, what sold and what was adjusted.',
+    featureReportsTitle: 'Daily and periodic reports',
+    featureReportsBody:
+      'Sales, cost of goods, gross profit and margin for one day or a range of up to 60 days, with a CSV export.',
+    featureDashboardTitle: 'A summary dashboard for the owner',
+    featureDashboardBody:
+      'Today’s net sales across all branches, and what is waiting for a decision: deposits, stock differences, staff notes.',
+    featureBranchesTitle: 'Several branches, separate data',
+    featureBranchesBody:
+      'Each branch has its own stock, cash and transaction numbers. Tax is set per branch.',
+    featureRolesTitle: 'Owner and branch staff roles',
+    featureRolesBody: 'Staff see only their own branch and never see cost or margin.',
+    featureLanguagesTitle: 'Indonesian and English',
+    featureLanguagesBody: 'Switch language from any page. This device remembers your choice.',
+    rolesTitle: 'Two roles, different permissions',
+    rolesIntro: 'The owner holds every branch. Staff work at one branch and see only that branch.',
+    rolesCaption: 'What each role can do',
+    rolesColumnTask: 'Work',
+    roleRows: {
+      visible: {
+        task: 'Branches in view',
+        staff: 'Their own branch',
+        owner: 'All four branches',
+      },
+      checkout: {
+        task: 'Selling at the till',
+        staff: 'Yes',
+        owner: 'Yes, after choosing a branch',
+      },
+      cost: { task: 'Cost of goods, gross profit and margin', staff: 'Never', owner: 'Yes' },
+      history: {
+        task: 'Transaction history',
+        staff: 'Their own branch',
+        owner: 'Every branch, including voiding a sale',
+      },
+      countAndDeposit: {
+        task: 'Daily stock count and cash deposit',
+        staff: 'Submit',
+        owner: 'Check and decide',
+      },
+      expenses: {
+        task: 'Expenses',
+        staff: 'Record for their branch',
+        owner: 'Record, edit and void',
+      },
+      people: {
+        task: 'Attendance and staff notes',
+        staff: 'Clock in and write notes',
+        owner: 'Monitor and read',
+      },
+      manage: {
+        task: 'Products, recipes, promos, branches and staff accounts',
+        staff: 'No',
+        owner: 'Manage',
+      },
+      insight: { task: 'Dashboard, reports and activity log', staff: 'No', owner: 'Yes' },
+    },
+    rolesAccounts: 'The sign-in page lists the demo accounts for both roles, with their passwords.',
+    demoTitle: 'About the demo data',
+    demoShop:
+      'Kopi Sudut Pagi is a fictional shop. A script generates its products, prices, stock and the last 60 days of sales.',
+    demoReset:
+      'The data returns to its starting state on every hour and at every server start. Anything you enter goes with it.',
+    demoAccounts:
+      'The sign-in page shows five demo accounts: one owner and one staff member per branch. Cabang Cihampelas and its staff account are deactivated on purpose.',
+    demoNothingSent:
+      'Nothing leaves the application. Simulated QRIS never contacts a payment provider, WhatsApp messages are stored as examples only, and no photo is uploaded.',
+    demoPhotos: 'The product photos are freely licensed stock images, not pictures of a real shop.',
+    closingTitle: 'Try Takar POS',
+    closingBody: 'Start as staff of Cabang Dago, complete one sale, then sign in as the owner.',
+    footerScreens:
+      'The screenshots on this page come from the demo. Every name, product and figure in them is fictional.',
+  },
   shell: {
     skipToContent: 'Skip to content',
     skipToOrder: 'Skip to the order',
