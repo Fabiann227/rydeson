@@ -1,9 +1,9 @@
-import { SIGN_IN_PATH } from '@/lib/route-policy';
 import { formatMessage, type Messages } from '@/messages';
 import { SECTION_IDS } from './landing-header';
 
 /**
- * What is simulated, stated once and in full (UI plan §16), and the closing way in. The facts
+ * What is simulated, stated once and in full (UI plan §16), on a panel edged in lilac — the
+ * foundation's colour for fictional data — as the company site sets its demo note. The facts
  * match the README's "Demo data" and "Demo accounts" sections and the catalogue's demo notice.
  */
 export function LandingDemoData({
@@ -24,33 +24,23 @@ export function LandingDemoData({
   ];
 
   return (
-    <div className="mx-auto mt-24 grid max-w-6xl gap-8 px-4 md:mt-32 md:px-8 lg:grid-cols-12 lg:items-start">
-      <section
-        id={SECTION_IDS.demoData}
-        aria-labelledby={`${SECTION_IDS.demoData}-judul`}
-        className="lg:col-span-7"
-      >
+    <section
+      id={SECTION_IDS.demoData}
+      aria-labelledby={`${SECTION_IDS.demoData}-judul`}
+      className="landing-band"
+    >
+      <div className="landing-frame py-14 md:py-20">
         <h2 id={`${SECTION_IDS.demoData}-judul`} className="landing-h2">
           {copy.demoTitle}
         </h2>
-        <ul className="mt-6 grid gap-3">
+        <ul className="landing-demo-note mt-8 max-w-3xl px-6 py-2">
           {facts.map((fact) => (
-            <li key={fact} className="notice notice-sim text-base">
+            <li key={fact} className="border-line py-4 not-first:border-t">
               {fact}
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="coba" className="pos-sheet p-6 md:p-8 lg:col-span-5 lg:mt-16">
-        <h2 id="coba" className="landing-h2">
-          {copy.closingTitle}
-        </h2>
-        <p className="mt-3 text-lg">{copy.closingBody}</p>
-        <a href={SIGN_IN_PATH} className="btn btn-primary btn-lg mt-6 w-full px-6 text-lg">
-          {copy.tryDemo}
-        </a>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

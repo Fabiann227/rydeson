@@ -1,0 +1,291 @@
+---
+import { Image } from 'astro:assets';
+import CashierBoard from './CashierBoard.astro';
+import CashierTray from './CashierTray.astro';
+import { demoProducts } from '../../data/demo-shop';
+import type { Screenshot } from '../../lib/content';
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * "Try the checkout": a working piece of the Takar POS checkout, drawn in the application's own
+ * light screen. Tap products to build an order, "Pay" saves it, "New order" starts again.
+ * Every change is announced in a polite live region. Products and prices are the simulated
+ * menu of the fictional shop in src/data/demo-shop.ts; nothing leaves the page.
+ *
+ * Without JavaScript the panel is a plain picture instead: the application's real checkout
+ * screenshot, with a sentence saying it is a static view.
+ */
+interface Props {
+  locale: Locale;
+  /** The application's name, shown in the screen's bar. */
+  appName: string;
+  /** The real checkout screenshot shown when the script cannot run. */
+  screen: Screenshot;
+}
+
+const { locale, appName, screen } = Astro.props;
+const c = useTranslations(locale).projects.cashier;
+
+/** One product takes at most this many, so the badge, the tray and the total keep their shape. */
+const max = 9;
+const countLabels = Array.from({ length: max * demoProducts.length + 1 }, (_, n) => c.items(n));
+---
+
+<div
+  class="cashier"
+  data-cashier
+  data-money-locale={locale === 'id' ? 'id-ID' : 'en-GB'}
+  data-max={max}
+  data-count-labels={JSON.stringify(countLabels)}
+  data-summary={c.summary('{count}', '{total}')}
+  data-paid-text={c.paid('{total}')}
+  data-cleared={c.cleared}
+  data-fresh-text={c.fresh}
+>
+  <div class="fallback">
+    <div class="device">
+      <p class="bar">
+        <strong>{appName}</strong>
+        <span class="sim">
+          <span class="sim-mark" aria-hidden="true"></span>
+          {c.simulated}
+        </span>
+      </p>
+      <Image
+        src={screen.src}
+        alt={screen.alt[locale]}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 80rem) 48rem, (min-width: 64rem) 62vw, 100vw"
+        loading="lazy"
+      />
+    </div>
+    <p class="static-note">{c.staticNote(appName)}</p>
+  </div>
+
+  <div class="live" role="group" aria-label={c.frameLabel(appName)}>
+    <div class="device">
+      <p class="bar">
+        <strong>{appName}</strong>
+        <span class="sim">
+          <span class="sim-mark" aria-hidden="true"></span>
+          {c.simulated}
+        </span>
+      </p>
+      <div class="body">
+        <CashierBoard locale={locale} max={max} />
+        <CashierTray locale={locale} />
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-announce></p>
+  </div>
+</div>
+
+<style>
+  /*
+   * The Takar POS screen is light, as in its screenshots. Its shades are mixed from the brand
+   * navy, blue and white; text on them stays above 7:1.
+   */
+  .cashier {
+    --cashier-ground: color-mix(in srgb, var(--color-navy) 3%, var(--color-white));
+    --cashier-line: color-mix(in srgb, var(--color-screen-blue) 18%, var(--color-white));
+    --cashier-line-soft: color-mix(in srgb, var(--color-screen-blue) 8%, var(--color-white));
+    --cashier-muted: color-mix(in srgb, var(--color-navy) 78%, var(--color-white));
+    --cashier-done: color-mix(in srgb, var(--color-success) 45%, var(--color-navy));
+  }
+
+  .device {
+    overflow: hidden;
+    border: 1px solid var(--color-ink-quiet);
+    border-radius: var(--radius-md);
+    background: var(--cashier-ground);
+    color: var(--color-navy);
+  }
+  /* The site's cyan focus ring is too faint on a white screen; navy marks focus here. */
+  .device :global(:focus-visible) {
+    outline-color: var(--color-navy);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--cashier-line);
+    background: var(--color-white);
+    font-size: 0.875rem;
+  }
+  .bar strong {
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+  .sim {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    color: var(--color-purple);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sim-mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-purple);
+  }
+
+  .fallback .device :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .static-note {
+    margin: 1rem 0 0;
+    max-width: 38.75rem;
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* The working panel replaces the picture wherever scripting runs. */
+  .live {
+    display: none;
+  }
+  @media (scripting: enabled) {
+    .live {
+      display: block;
+    }
+    .fallback {
+      display: none;
+    }
+  }
+  .cashier[data-ready] .live {
+    display: block;
+  }
+  .cashier[data-ready] .fallback {
+    display: none;
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-cashier]')) {
+    const max = Number(root.dataset.max);
+    const countLabels: string[] = JSON.parse(root.dataset.countLabels ?? '[]');
+    const money = new Intl.NumberFormat(root.dataset.moneyLocale, {
+      style: 'currency',
+      currency: 'IDR',
+      currencyDisplay: 'narrowSymbol',
+      maximumFractionDigits: 0,
+    });
+    const find = <T extends HTMLElement>(selector: string) =>
+      root.querySelector<T>(`.live ${selector}`)!;
+
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>('.live [data-tile]')];
+    const rows = [...root.querySelectorAll<HTMLElement>('.live [data-row]')];
+    const quantities = tiles.map((tile) => Number(tile.dataset.quantity ?? 0));
+    const prices = tiles.map((tile) => Number(tile.dataset.price));
+    const lines = tiles.map((tile): string[] => JSON.parse(tile.dataset.lines ?? '[]'));
+
+    const building = find('[data-building]');
+    const paid = find('[data-paid]');
+    const empty = find('[data-empty]');
+    const filled = find('[data-filled]');
+    const count = find('[data-count]');
+    const total = find('[data-total]');
+    const savedTotal = find('[data-saved-total]');
+    const announcer = find('[data-announce]');
+    let isPaid = false;
+
+    const sum = () => quantities.reduce((all, quantity, i) => all + quantity * prices[i]!, 0);
+    const items = () => quantities.reduce((all, quantity) => all + quantity, 0);
+
+    const announce = (text: string) => {
+      // Cleared first, so the same sentence twice in a row is still read out.
+      announcer.textContent = '';
+      requestAnimationFrame(() => (announcer.textContent = text));
+    };
+    const summary = () =>
+      (root.dataset.summary ?? '')
+        .replace('{count}', countLabels[items()] ?? String(items()))
+        .replace('{total}', money.format(sum()));
+
+    const render = () => {
+      const n = items();
+      tiles.forEach((tile, i) => {
+        const quantity = isPaid ? 0 : quantities[i]!;
+        const badge = tile.querySelector<HTMLElement>('[data-badge]')!;
+        badge.textContent = String(quantity);
+        badge.hidden = quantity === 0;
+        tile.toggleAttribute('data-picked', quantity > 0);
+
+        const row = rows[i]!;
+        row.hidden = quantities[i] === 0;
+        if (quantities[i]! > 0) {
+          row.querySelector('[data-row-text]')!.textContent = lines[i]![quantities[i]! - 1]!;
+          row.querySelector('[data-row-amount]')!.textContent = money.format(
+            quantities[i]! * prices[i]!,
+          );
+        }
+      });
+      count.textContent = countLabels[n] ?? String(n);
+      total.textContent = money.format(sum());
+      savedTotal.textContent = money.format(sum());
+      empty.hidden = n > 0;
+      filled.hidden = n === 0;
+      building.hidden = isPaid;
+      paid.hidden = !isPaid;
+    };
+
+    const emptyOrder = () => quantities.fill(0);
+
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', () => {
+        // A tap after a saved sale starts the next order with that product.
+        if (isPaid) {
+          isPaid = false;
+          emptyOrder();
+        }
+        if (quantities[i]! >= max) {
+          announce(tile.dataset.limit ?? '');
+          return;
+        }
+        quantities[i] = quantities[i]! + 1;
+        render();
+        announce(`${tile.dataset.added ?? ''} ${summary()}`);
+      });
+    });
+
+    find<HTMLButtonElement>('[data-pay]').addEventListener('click', () => {
+      isPaid = true;
+      render();
+      announce((root.dataset.paidText ?? '').replace('{total}', money.format(sum())));
+      // Focus follows the one control left in the tray.
+      find<HTMLButtonElement>('[data-fresh]').focus();
+    });
+
+    // Both ways back to an empty order remove the button that was pressed, so focus moves to
+    // the first product rather than being dropped on the page.
+    find<HTMLButtonElement>('[data-clear]').addEventListener('click', () => {
+      emptyOrder();
+      render();
+      announce(root.dataset.cleared ?? '');
+      tiles[0]?.focus();
+    });
+    find<HTMLButtonElement>('[data-fresh]').addEventListener('click', () => {
+      isPaid = false;
+      emptyOrder();
+      render();
+      announce(root.dataset.freshText ?? '');
+      tiles[0]?.focus();
+    });
+
+    render();
+    root.dataset.ready = '';
+  }
+</script>

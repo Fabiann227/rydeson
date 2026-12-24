@@ -13,7 +13,7 @@ export function SkipLink() {
   return (
     <a
       href={`#${isCheckout ? ORDER_ID : CONTENT_ID}`}
-      className="bg-surface text-accent sr-only z-50 font-bold underline focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:px-4 focus:py-2"
+      className="bg-accent text-on-accent rounded-control sr-only z-50 font-semibold focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:px-4 focus:py-3"
     >
       {isCheckout ? messages.shell.skipToOrder : messages.shell.skipToContent}
     </a>

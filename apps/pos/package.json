@@ -1,6 +1,6 @@
 {
   "name": "@rydeson/pos",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "Takar POS — public demonstration point of sale by RYDESON. All data is simulated.",
@@ -17,6 +17,7 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/nunito-sans": "5.3.0",
     "@rydeson/design-tokens": "*",
     "bcryptjs": "3.0.3",

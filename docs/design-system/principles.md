@@ -5,75 +5,41 @@ assembled from defaults.
 
 ## The direction for RYDESON's own surfaces
 
-Two directions are in use, and they share the brand, the typeface and the token layer.
-**Panggung** carries every page except the home page. **Etalase** carries the home page. The
-earlier "precise, calm, structural" direction (navy and white, light headlines, hairlines,
-numbered sections) was rejected as flat and applies to nothing; do not restore it.
+One direction carries the website and Takar POS since 2026-12-25, when the owner replaced the
+two light directions ("Panggung" and "Etalase") with the Claude Design canvas "RYDESON website
+redesign". The canvas is the reference: its pages "foundation", "chrome", "home", "about",
+"services", "projects", "detail" and "contact" show every component and state. Do not restore
+the light directions.
 
-### Panggung — a stage for real work
+- **A dark workshop, lit by one colour.** Pages sit on near-black navy grounds with panels one
+  step lighter. Cyan is the only action colour: the primary button, the bar under the current
+  page, the focus ring. Everything else is text, hairlines and the screens of built work.
+- **A visible frame.** Content lives in a 1200 px column between two hairline edges, and each
+  section opens with a hairline across the page. The frame gives long pages a rhythm without
+  cards around every block.
+- **Built work is the imagery.** Screens of applications RYDESON has built, and simple
+  drawings of the systems behind them, carry the page. No stock photographs, no illustrations
+  of products that do not exist.
+- **Type does the hierarchy.** Instrument Sans at weight 600 with tight tracking for headlines,
+  in four steps (86, 64, 58, 30 px); 20 px leads in muted text; 17 px body. No uppercase tracked
+  labels, no numbered eyebrows; a number appears only where the content is a sequence.
+- **The fold is the motif.** The background pattern is made of right triangles cut at the 45
+  degree angle of the logo's fold. It gathers in a corner of a page hero or a closing band and
+  fades out; it never sits behind text that must be read.
+- **Fictional data says so.** Every screen that shows demo content carries a lilac "Fictional
+  data" tag inside the screen itself.
+- **Motion is small and stoppable.** A few pulsing triangles, a slow marquee of the kinds of
+  system RYDESON builds, a flowing line in a system drawing. Every loop stops under
+  `prefers-reduced-motion` and under "Pause animation" in the footer; nothing is reachable only
+  through motion.
 
-The owner chose this direction on 2026-11-30 from four options.
-
-- **Built work is the imagery.** Screens of applications RYDESON has built carry the page:
-  fanned in the hero, toured in a frame, set on catalog cards. No stock photographs, no
-  illustrations of products that do not exist, no mock-ups posing as screenshots.
-- **Light, soft and layered.** A paper ground with slow pastel washes of the brand colours.
-  Content sits on white surfaces with large radii and navy-tinted shadows at three heights:
-  rest, raised, stage. Frosted glass is for chrome that floats over the page (the navigation,
-  small notes), never for content.
-- **Titles are heavy and tight.** Nunito Sans at weight 800 with slightly negative tracking;
-  body text at regular weight. A small bold kicker may name a section. No uppercase tracked
-  labels, no numbered eyebrows.
-- **Colour comes in moments.** Navy carries text and the main action. The brand colours run
-  together, cyan through blue to purple, in a few named places: the turning word in the home
-  headline, number tiles, the service panels, the closing band. Where text sits on the cyan
-  end, cyan is deepened first (see [tokens.md](tokens.md)).
-- **Motion is part of the identity, and it has rules.** Three kinds are used: ambient (the
-  washes, a slow glow), demonstrative (the turning word, the screen tour, the catalog rail,
-  the stage) and responsive (hover lift, a band of light across a button, sections rising as
-  they scroll in). Every loop stops under `prefers-reduced-motion` and under the pause control
-  in the footer; loops that carry content also pause on hover and focus; nothing can be
-  reached only through motion.
-- **One dark panel per view opens or closes it.** The inner-page header and the closing
-  invitation are dark, rounded panels on the light page. There are no full-bleed dark bands.
-
-### Etalase — a shop window you are invited to touch
-
-The owner chose this direction for the landing page on 2026-12-03, from three options, while
-keeping Panggung for the catalog and the rest of the site. Where Panggung shows the work,
-Etalase hands it over: the page opens by giving the visitor something to use.
-
-- **The miniature is the argument.** A working piece of a built application — the Takar POS
-  checkout, in a tablet frame — sits in the hero. Tap a product, the order builds, "Pay"
-  confirms a saved sale. It is the one place on the site that carries real client JavaScript,
-  and it reads as a plain picture of a cashier screen when that script is absent.
-- **Solid blocks, not a gradient stage.** A navy slab runs off the right of the hero (and
-  becomes a full-width block with a rounded top on narrow screens); the shelf's lead card and
-  the closing invitation are flat navy. The brand gradient belongs to Panggung and is not used
-  here.
-- **Buttons are objects.** Each sits on a solid bottom edge under a soft drop shadow and
-  travels down when pressed, flattening the edge. Three variants: filled blue, white outline,
-  and cyan on navy. Corners are softened rectangles; Panggung's pills do not appear.
-- **Every card carries its own evidence**, never an icon standing in for it: a real screen
-  leaning out of a corner, a week of sales as bars, an automation as three steps ending on
-  navy, a consultation as the questions it starts from.
-- **Round photographs with thick white rings** overlap the tablet's corners, so the frame
-  belongs to a shop rather than to a product page.
-- **Numbers are allowed to be huge.** The four process steps sit on one white panel under blue
-  numerals large enough to be the landmark of each column.
-- **Simulated data says so, in the interface.** The miniature's products, prices and the bar
-  chart are the fictional shop "Kopi Sudut Pagi"; the panel is labelled "Simulated data" and
-  the chart's caption names its source.
-
-Portfolio applications each get their own direction, chosen for that product's users, while
-keeping RYDESON's typeface, neutrals and spacing unless the spec gives the product a distinct
-identity. The website's direction is not a template for them.
+Portfolio applications each get their own direction, chosen for that product's users. Takar POS
+follows this foundation with denser spacing for the counter; Rydesea keeps its own palette on
+its dashboard and uses this foundation on its landing page.
 
 ## What to avoid
 
-These are the marks of a generated interface. Each has a replacement. The first seven rows hold
-for every RYDESON surface; the last six describe how the website's two directions stay
-deliberate.
+These are the marks of a generated interface. Each has a replacement.
 
 | Avoid                                                                                                     | Do instead                                                                                                                                              |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,11 +50,10 @@ deliberate.
 | Arbitrary spacing and one-off colours                                                                     | The spacing scale and tokens.                                                                                                                           |
 | Placeholder copy, invented numbers, fake testimonials                                                     | Real copy, or an honest "not yet available".                                                                                                            |
 | Everything centred                                                                                        | Left-aligned text on a grid; centre only short, isolated statements.                                                                                    |
-| Flat pages carried by type alone; hairline rows where an object would read better                         | Real screens, depth and surfaces. Hairlines only inside a surface, to separate rows of one list.                                                        |
-| Gradients as a wash over everything                                                                       | The brand gradient in the named moments only, with the cyan end deepened under text. Etalase uses no gradient at all.                                   |
-| Mixing the two website directions in one block: a pill button on the home page, a chunky edge elsewhere   | Pick the direction from the page, not from the component shelf. A block that needs the other look probably belongs on the other page.                   |
-| Glass, glow and blur on content                                                                           | Glass for floating chrome only. Washes stay behind the content and never carry meaning.                                                                 |
-| Motion that cannot be stopped, or that hides content until it runs                                        | Loops that pause on hover and focus, stop under reduced motion and the footer control, and leave everything visible when they are off.                  |
+| Cards around every block                                                                                  | The frame and hairlines carry the structure. A panel only where an object needs a surface: a form, a screen, a menu.                                    |
+| Gradients as a wash over everything                                                                       | The brand gradient stays on the logo. Interfaces use flat grounds and one action colour.                                                                |
+| Glass, glow and blur on content                                                                           | Flat panels with hairlines. The pattern stays in corners and never carries meaning.                                                                     |
+| Motion that cannot be stopped, or that hides content until it runs                                        | Loops that stop under reduced motion and the footer control, and leave everything visible when they are off.                                            |
 | Uppercase tracked labels and numbered eyebrows above every heading                                        | A heading that says the thing. A number only where the content is a real sequence.                                                                      |
 
 ## The design workflow

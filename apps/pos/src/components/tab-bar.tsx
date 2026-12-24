@@ -50,7 +50,11 @@ export function TabBar() {
         onKeyDown={onKeyDown}
         className="pos-tab-bar bg-surface fixed inset-x-0 bottom-0 z-20 md:hidden print:hidden"
       >
-        <div id={panelId} hidden={!open} className="pos-card absolute inset-x-2 bottom-full mb-2">
+        <div
+          id={panelId}
+          hidden={!open}
+          className="pos-card pos-popover absolute inset-x-2 bottom-full mb-2"
+        >
           <DestinationList destinations={COUNTER_OVERFLOW} itemClass="min-h-12" />
         </div>
         <ul className="flex items-stretch gap-1 px-2 py-2">

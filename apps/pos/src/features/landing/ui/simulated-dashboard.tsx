@@ -35,7 +35,7 @@ export function SimulatedDashboard({
 
   return (
     <div id={id} tabIndex={-1} className={`pos-sheet p-4 md:p-6 ${className}`}>
-      <h3 className="text-xl font-extrabold tracking-tight">{messages.simDashboard}</h3>
+      <h3 className="text-xl font-semibold tracking-tight">{messages.simDashboard}</h3>
 
       <div className="on-navy bg-block text-on-block shadow-block rounded-sheet mt-4 p-5 md:p-6">
         <p className="text-block-label text-sm font-bold">{messages.simNetAll}</p>
@@ -86,7 +86,7 @@ export function SimulatedDashboard({
                   {isNew ? (
                     <>
                       {' '}
-                      <span className="bg-accent rounded-control px-2 py-0.5 text-xs font-bold text-white">
+                      <span className="bg-accent text-on-accent rounded-sm px-2 py-0.5 text-xs font-bold">
                         {messages.simNew}
                       </span>
                     </>
@@ -102,7 +102,7 @@ export function SimulatedDashboard({
 
       {saleCount > 0 ? (
         <>
-          <h4 className="mt-6 text-base font-extrabold">{messages.simRecent}</h4>
+          <h4 className="mt-6 text-base font-semibold">{messages.simRecent}</h4>
           <table className="data-table mt-2">
             <thead>
               <tr>

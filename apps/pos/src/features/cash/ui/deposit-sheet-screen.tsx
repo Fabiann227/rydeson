@@ -61,7 +61,7 @@ export function DepositSheetScreen({
           </Notice>
         ) : null}
 
-        <div className="bg-surface border-line border p-4">
+        <div className="bg-surface border-line border rounded-card p-4">
           <ExpectedCashList
             expected={expected}
             links={{
@@ -80,7 +80,7 @@ export function DepositSheetScreen({
           note={formatDate(expected.businessDate, locale)}
         />
 
-        <div className="bg-surface border-line border p-4">
+        <div className="bg-surface border-line border rounded-card p-4">
           {deposit === null ? (
             <DepositForm expected={expected} />
           ) : (

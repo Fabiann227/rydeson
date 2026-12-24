@@ -1,0 +1,66 @@
+---
+import { site } from '../../config/site';
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * The direct channels as secondary buttons: offered when a message could not be sent (the
+ * form's error notice and the "not sent" page). Channels left `null` in site.ts are not shown.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const c = t.contact;
+const { email, whatsapp } = site.contact;
+const { instagram } = site.social;
+---
+
+<ul class="channels" role="list">
+  {email && (
+    <li>
+      <a href={`mailto:${email}`} class="btn btn-secondary">
+        {email}
+      </a>
+    </li>
+  )}
+  <li>
+    <a href={instagram.url} target="_blank" rel="noopener" class="btn btn-secondary">
+      {`${c.instagram} ${instagram.handle}`}
+      <span class="sr-only"> ({t.common.opensInNewTab})</span>
+    </a>
+  </li>
+  {whatsapp && (
+    <li>
+      <a
+        href={`https://wa.me/${whatsapp}`}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-secondary"
+      >
+        {`${c.whatsapp} +${whatsapp}`}
+        <span class="sr-only"> ({t.common.opensInNewTab})</span>
+      </a>
+    </li>
+  )}
+</ul>
+
+<style>
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* A long address must wrap rather than push past a phone's edge. */
+  .channels .btn {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+</style>

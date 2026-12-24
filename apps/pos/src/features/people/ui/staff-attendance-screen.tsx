@@ -175,7 +175,7 @@ export async function StaffAttendanceScreen({
               />
             </div>
           )}
-          <figure className="bg-surface border-line mt-6 border p-4">
+          <figure className="bg-surface border-line mt-6 border rounded-card p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={list.placeholderImage}

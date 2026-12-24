@@ -1,5 +1,16 @@
 # Takar POS — UI plan
 
+> **Revision 2.3, 2026-12-25 — the dark foundation replaces Etalase.** RYDESON's new dark
+> foundation (`packages/design-tokens/tokens.css` and `tailwind.css`, 2026-12-25), the one the
+> company website now uses, replaces the Etalase direction of revision 2.1 in Takar POS.
+> `apps/pos` 0.5.0 builds it. Like 2.1, revision 2.3 changes **no** route, requirement, state
+> list, wording or query: only how the screens look. §5.0 states the direction, its token layer
+> and its contrast figures. Where §5 to §8, §10.4 and §11 describe Etalase — the paper ground,
+> white objects under shadows, the navy pill, the navy slab, round photographs, the pressed
+> edge on Pay, Nunito Sans, heavy 800/900 titles, radii of 14/18/22/24/30 px — read them as
+> superseded by §5.0. The two shells, the board and the tray, the density targets (§7), the
+> one-colour-per-job rule (§8) and every screen specification in §13 still stand.
+>
 > **Revision 2.2, 2026-12-24 — the product page.** `/` stops redirecting and becomes a public
 > page that presents Takar POS before the demo, for its move to `pos.rydeson.tech`. Revision 2.2
 > adds one row to §4 and one screen, §13.30. No other route, requirement, state list or wording
@@ -142,6 +153,72 @@ ini dari sisi pemilik — Ganti peran."
 | Product page `/` (§13.30)                                                                                                                                                                         | Presentation             | Reading width, real screens as the imagery, one interactive moment; the page that explains, not one that operates |
 
 ## 5. Visual direction
+
+### 5.0 The dark foundation (revision 2.3, 2026-12-25)
+
+> **Takar POS is a working tool lit from the inside.** Both rooms stand on the near-black
+> ground of the RYDESON foundation. Everything that holds content — a tile, a card, a sheet,
+> the order tray, a bar — is a panel one step lighter, separated from the ground by a 1 px
+> hairline rather than a shadow, with 10 px corners on a control and 14 px on a panel. **Cyan
+> is the one action colour**: the Pay button, the selected chip and segment, the 3 px bar under
+> the current destination or beside the current menu item, the count badge on a tile that is in
+> the order, and the 3 px focus outline with a 3 px offset that every focusable element shows.
+> Links are a lighter cyan and underlined. **Lilac is for everything simulated** and nothing
+> else. All interface text is Instrument Sans at 400 to 700, amounts in tabular figures;
+> nothing is set in capitals by the stylesheet. The counter room draws each product as a tile
+> with its photograph edge to edge across the top (16:10), the name and price below; the order
+> tray is a panel with a dashed hairline above a large total. The office room keeps the index
+> card at the left and the page's work on one panel; the one amount to say out loud sits on a
+> raised panel. Print is black on white whatever the screen theme. It has **no** gradients, **no**
+> shadows except under an open menu, **no** light surface anywhere on screen, and **no** modal on
+> the sale path.
+
+The direction comes from the foundation's own drawings of the product (the MiniCashier
+artboards and the Takar page of the company site); those artboards draw the cashier in light
+colours inside the dark site, and 0.5.0 follows the foundation's dark surfaces instead, so the
+application and the site read as one system. The public page at `/` follows the site's product
+page: a sticky panel header, a triangle pattern behind the hero on tablet and wider (none on a
+phone), hairline-separated bands, screenshots in frames with a title bar and a lilac marker,
+and a closing band.
+
+**Token layer.** Every `--pos-*` token aliases an `--rds-*` value; the only raw value left in the
+stylesheet is `--pos-print-ink` (black, print only). The two no-photograph SVG files repeat
+`--rds-panel-raised` and `--rds-wire-line` literally, because an image file cannot read a custom
+property (§10.4).
+
+| Token                                                            | Value                                                    | Job                                                                          |
+| ---------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `--pos-ground`                                                   | `--rds-ground`                                           | The ground of both rooms                                                     |
+| `--pos-surface` · `-raised` · `-hover` · `-sunk`                 | `panel` · `panel-raised` · `panel-hover` · `ground-deep` | A panel; a panel inside a panel or an open menu; hover; disabled or sold out |
+| `--pos-edge` · `--pos-edge-strong`                               | 1 px ring in `line` · `line-strong`                      | A panel's hairline; an open menu's edge                                      |
+| `--pos-shade`                                                    | ground colour at 72 %                                    | Under an open menu only                                                      |
+| `--pos-radius-control` · `-group` · `-tile` · `-card` · `-sheet` | `radius-md` (10 px) · `radius-lg` (14 px) for the rest   | Controls; every panel                                                        |
+| `--pos-block-surface` · `-text` · `-label` · `-chip`             | `panel-raised` · `text` · `text-muted` · `panel`         | The figure block                                                             |
+| `--pos-sim`                                                      | `--rds-lilac`                                            | Everything simulated                                                         |
+| `--pos-control-border`                                           | `--rds-line-control`                                     | Every control boundary: fields, outline buttons, keypad keys                 |
+| `--pos-tap`                                                      | `--rds-panel-hover`                                      | Tap feedback, row hover, the selected row                                    |
+| `--pos-stock-low` · `--pos-stock-out`                            | `warning` · `danger`                                     | Stock words                                                                  |
+| `--pos-bar` · `-today` · `-track`                                | `blue-screen` · `accent` · `ground`                      | Day bars                                                                     |
+| `--pos-bar-cost` · `--pos-bar-profit`                            | `blue-screen` · `link`                                   | The two-part cost-and-profit bar                                             |
+| `--pos-photo-frame`                                              | `--rds-panel-raised`                                     | Behind a photograph; the no-photograph tile                                  |
+| `--pos-target` · `--pos-target-office`                           | 3 rem · 2.75 rem                                         | Unchanged from revision 2                                                    |
+| `--pos-print-ink`                                                | `#000000` (raw)                                          | Receipt ink in print                                                         |
+
+**Contrast (computed, WCAG formula of §6.4, from the token values).**
+
+| Foreground                       | Ground | Panel  | Raised panel | Need | Used for                                                        |
+| -------------------------------- | ------ | ------ | ------------ | ---- | --------------------------------------------------------------- |
+| `text`                           | 17.88  | 16.83  | 15.56        | 4.5  | Body, headings, figures (14.72 on hover)                        |
+| `text-muted`                     | 8.14   | 7.66   | 7.09         | 4.5  | Secondary text, labels (6.70 on hover)                          |
+| `link`                           | 11.42  | 10.74  | 9.93         | 4.5  | Links                                                           |
+| `lilac`                          | 9.07   | 8.53   | 7.89         | 4.5  | Simulation wording                                              |
+| `success` · `warning` · `danger` | ≥ 8.99 | ≥ 8.46 | ≥ 7.82       | 4.5  | Status words                                                    |
+| `line-control`                   | 3.71   | 3.49   | 3.22         | 3    | Control boundaries                                              |
+| `accent` (cyan)                  | 9.72   | 9.15   | 8.46         | 3    | Focus outline, current-item bar, selected ring                  |
+| `line`                           | 1.37   | 1.29   | —            | —    | Decorative hairline only, never a boundary that carries meaning |
+
+`text-on-accent` on cyan is 9.50 (11.83 on the hover cyan); on the danger button 8.79. In the
+cost-and-profit bar the two parts are 3.36 apart, and every figure is also a table cell.
 
 > **Takar POS is a shop window you are invited to use.** Both rooms stand on the same cool
 > paper ground, and everything you can touch is a white object lying on it under a soft

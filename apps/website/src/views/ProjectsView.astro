@@ -1,13 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import StatusTag from '../components/StatusTag.astro';
-import CatalogStage from '../components/catalog/CatalogStage.astro';
-import { categories, categoryKeys, projectTypes } from '../data/catalog';
+import PageHeader from '../components/PageHeader.astro';
+import AppBrowser from '../components/catalog/AppBrowser.astro';
+import CatalogLegend from '../components/catalog/CatalogLegend.astro';
+import CatalogList from '../components/catalog/CatalogList.astro';
+import { builtProjects } from '../components/catalog/helpers';
 import { getProjects } from '../lib/content';
-import { projectPath, routes, useTranslations } from '../i18n';
+import { routes, useTranslations } from '../i18n';
 import type { Locale } from '../i18n';
 
+/**
+ * The application catalog: the built applications with their screens, then every entry in one
+ * filterable list, then how to read the labels. Counts come from the content collection.
+ */
 interface Props {
   locale: Locale;
 }
@@ -16,22 +22,8 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const p = t.projects;
 const projects = await getProjects();
-
-const filters = categoryKeys
-  .map((key) => ({
-    key,
-    label: categories[key].label[locale],
-    order: categories[key].order,
-    count: projects.filter((project) => project.data.category === key).length,
-  }))
-  .sort((a, b) => a.order - b.order);
-
-// Count strings for every possible result size, so the script needs no translation logic.
-const countLabels = Array.from({ length: projects.length + 1 }, (_, n) => p.count(n));
-const legends = [
-  { title: p.legendType, items: p.legendTypeItems },
-  { title: p.legendStatus, items: p.legendStatusItems },
-];
+const built = builtProjects(projects);
+const planned = projects.filter((project) => project.data.status === 'planned').length;
 ---
 
 <Base
@@ -41,257 +33,9 @@ const legends = [
   paths={routes.projects}
   section="projects"
 >
-  <!-- The stage: a short statement, centred, then the applications themselves. -->
-  <section class="pt-10 md:pt-16">
-    <div class="shell text-center">
-      <h1 class="title-page mx-auto max-w-4xl">{p.title}</h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg text-ink-muted md:text-xl">
-        {p.stageLead(projects.length)}
-      </p>
-    </div>
-    <CatalogStage locale={locale} projects={projects} />
-  </section>
-
-  <!--
-    The same applications as a table: they share attributes, so they can be compared.
-    Status and demo come first, so a narrow screen shows them before it has to scroll.
-  -->
-  <section
-    class="shell pb-10 pt-20 md:pt-28"
-    data-catalog
-    data-count-labels={JSON.stringify(countLabels)}
-  >
-    <div class="reveal">
-      <h2 class="title-section" id="list-title">
-        {p.listTitle}
-      </h2>
-      <p class="mt-5 max-w-2xl text-lg text-ink-muted">{p.lead}</p>
-    </div>
-
-    <!--
-      Category filter. Without JavaScript every entry is listed and the buttons are hidden,
-      so the catalog is complete either way.
-    -->
-    <div data-filter hidden class="mt-10">
-      <h3 class="label text-ink-muted" id="filter-label">
-        {p.filterLabel}
-      </h3>
-      <div role="group" aria-labelledby="filter-label" class="mt-3 flex flex-wrap gap-2">
-        <button type="button" class="chip" data-filter-value="all" aria-pressed="true">
-          {p.all}
-          <span class="chip-count">{projects.length}</span>
-        </button>
-        {filters.map((filter) => (
-          <button type="button" class="chip" data-filter-value={filter.key} aria-pressed="false">
-            {filter.label}
-            <span class="chip-count">{filter.count}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-
-    <p class="mt-8 font-bold text-ink-muted" data-count aria-live="polite">
-      {p.count(projects.length)}
-    </p>
-
-    <div class="sheet" role="region" aria-labelledby="list-title" tabindex="0">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{p.listApp}</th>
-            <th scope="col">{p.detail.status}</th>
-            <th scope="col">{p.listDemo}</th>
-            <th scope="col">{p.detail.category}</th>
-            <th scope="col">{p.detail.type}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {projects.map((project) => {
-            const { name, category, projectType, status, demoUrl } = project.data;
-            return (
-              <tr data-project data-category={category}>
-                <th scope="row">
-                  <a href={projectPath(project.id, locale)} class="name">
-                    {name}
-                  </a>
-                </th>
-                <td>
-                  <StatusTag status={status} locale={locale} />
-                </td>
-                <td>
-                  {demoUrl ? (
-                    <a href={demoUrl} target="_blank" rel="noopener" class="link-strong">
-                      {t.common.liveDemo}
-                      <span class="sr-only">
-                        : {name} ({t.common.opensInNewTab})
-                      </span>
-                    </a>
-                  ) : (
-                    <span>{t.common.demoUnavailable}</span>
-                  )}
-                </td>
-                <td>{categories[category].label[locale]}</td>
-                <td>{projectTypes[projectType].label[locale]}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p class="px-6 py-8 text-ink-muted" data-empty hidden>
-        {p.empty}
-      </p>
-    </div>
-  </section>
-
-  <!-- How to read the labels used above. -->
-  <section class="shell pb-16 md:pb-24">
-    <div class="rounded-card bg-surface p-7 shadow-rest reveal md:p-10">
-      <h2 class="text-2xl font-extrabold tracking-tight">{p.legendTitle}</h2>
-      <div class="mt-7 grid gap-x-12 gap-y-9 md:grid-cols-2">
-        {legends.map((legend) => (
-          <div>
-            <h3 class="label text-ink-muted">{legend.title}</h3>
-            <dl class="mt-3 border-b border-line">
-              {legend.items.map((item) => (
-                <div class="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-5">
-                  <dt class="font-extrabold sm:col-span-2">{item.term}</dt>
-                  <dd class="text-ink-muted sm:col-span-3">{item.meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
+  <PageHeader title={p.title} lead={p.intro(projects.length, planned)} seed={11} />
+  {built.length > 0 && <AppBrowser locale={locale} projects={built} />}
+  <CatalogList locale={locale} projects={projects} />
+  <CatalogLegend locale={locale} />
   <CtaBand locale={locale} title={p.detail.ctaTitle} body={p.detail.ctaBody} />
 </Base>
-
-<style>
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    background: var(--color-surface);
-    color: var(--color-ink-muted);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: var(--shadow-rest);
-    transition:
-      background-color var(--rds-duration-fast) var(--ease-out),
-      color var(--rds-duration-fast) var(--ease-out);
-  }
-  .chip:hover {
-    color: var(--color-ink);
-  }
-  .chip[aria-pressed='true'] {
-    background: var(--color-navy);
-    color: var(--color-white);
-  }
-  .chip-count {
-    font-variant-numeric: tabular-nums;
-    font-weight: 400;
-  }
-
-  /* The table keeps its shape on narrow screens and scrolls inside its own sheet. */
-  .sheet {
-    /* Positioned, so the visually hidden text inside the cells scrolls with the table. */
-    position: relative;
-    margin-top: 1rem;
-    overflow-x: auto;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-rest);
-  }
-
-  table {
-    width: 100%;
-    min-width: 52rem;
-    border-collapse: collapse;
-  }
-  th,
-  td {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid var(--color-line);
-    text-align: left;
-    vertical-align: middle;
-  }
-  thead th {
-    border-top: 0;
-    font-size: 0.875rem;
-    font-weight: 800;
-    color: var(--color-ink-muted);
-  }
-  td {
-    color: var(--color-ink-muted);
-  }
-  tr[hidden] {
-    display: none;
-  }
-
-  .name {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 800;
-    color: var(--color-ink);
-  }
-  .name:hover {
-    color: var(--color-accent-hover);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-</style>
-
-<script>
-  const catalog = document.querySelector<HTMLElement>('[data-catalog]');
-
-  if (catalog) {
-    const filter = catalog.querySelector<HTMLElement>('[data-filter]')!;
-    const chips = [...catalog.querySelectorAll<HTMLButtonElement>('[data-filter-value]')];
-    const rows = [...catalog.querySelectorAll<HTMLElement>('[data-project]')];
-    const count = catalog.querySelector<HTMLElement>('[data-count]')!;
-    const empty = catalog.querySelector<HTMLElement>('[data-empty]')!;
-    const countLabels: string[] = JSON.parse(catalog.dataset.countLabels ?? '[]');
-    const known = new Set(chips.map((chip) => chip.dataset.filterValue));
-
-    const apply = (value: string) => {
-      let visible = 0;
-      for (const row of rows) {
-        const show = value === 'all' || row.dataset.category === value;
-        row.hidden = !show;
-        if (show) visible += 1;
-      }
-      for (const chip of chips) {
-        chip.setAttribute('aria-pressed', String(chip.dataset.filterValue === value));
-      }
-      count.textContent = countLabels[visible] ?? String(visible);
-      empty.hidden = visible > 0;
-    };
-
-    // The filter lives in the URL so a filtered catalog can be linked and survives reload.
-    const fromUrl = () => {
-      const value = new URLSearchParams(location.search).get('category') ?? 'all';
-      return known.has(value) ? value : 'all';
-    };
-
-    for (const chip of chips) {
-      chip.addEventListener('click', () => {
-        const value = chip.dataset.filterValue ?? 'all';
-        const url = new URL(location.href);
-        if (value === 'all') url.searchParams.delete('category');
-        else url.searchParams.set('category', value);
-        history.replaceState(null, '', url);
-        apply(value);
-      });
-    }
-
-    filter.hidden = false;
-    apply(fromUrl());
-  }
-</script>

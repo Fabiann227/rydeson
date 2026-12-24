@@ -123,7 +123,7 @@ export function AmountBlock({
 }) {
   return (
     <div className="bg-block text-on-block rounded-sheet shadow-block p-5 md:p-7">
-      <p className="text-block-label tracking-label text-xs font-bold uppercase">{label}</p>
+      <p className="text-block-label text-sm font-semibold">{label}</p>
       <p className="pos-num mt-2 text-4xl leading-tight">{amount}</p>
       {note ? (
         <p className="bg-block-chip text-block-label mt-3 inline-block rounded-full px-3 py-1 text-sm">

@@ -1,0 +1,86 @@
+---
+import Prims from './Prims.astro';
+import type { Prim } from './prims';
+
+/**
+ * One drawn example screen. With a `label` it is an image with that accessible name; without
+ * one it is decorative and hidden from assistive technology.
+ *
+ * `narrow` crops the drawing on phones (below 768 px) to the region the mobile artboards show,
+ * in the drawing's own units, so one drawing serves both widths.
+ */
+interface Region {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+interface Props {
+  prims: Prim[];
+  /** The drawing's own box. Defaults to 1120 × 640. */
+  box?: { w: number; h: number };
+  /** Shows only this part of the drawing at every width (the SVG viewBox). */
+  view?: Region;
+  narrow?: Region;
+  wire?: boolean;
+  label?: string;
+  /** How the drawing fills a box of a different shape, as in SVG. */
+  fit?: 'meet' | 'slice';
+  class?: string;
+}
+
+const {
+  prims,
+  box = { w: 1120, h: 640 },
+  view,
+  narrow,
+  wire = false,
+  label,
+  fit = 'meet',
+  class: className,
+} = Astro.props;
+
+const v = view ?? { x: 0, y: 0, w: box.w, h: box.h };
+const crop = narrow
+  ? `--vw:${v.w};--cx:${narrow.x - v.x};--cy:${narrow.y - v.y};--cw:${narrow.w};--ch:${narrow.h}`
+  : undefined;
+---
+
+<div class:list={['drawing', { cropped: narrow }, className]} style={crop}>
+  <svg
+    viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`}
+    preserveAspectRatio={fit === 'slice' ? 'xMinYMin slice' : 'xMidYMid meet'}
+    role={label ? 'img' : undefined}
+    aria-label={label}
+    aria-hidden={label ? undefined : 'true'}
+    focusable="false"
+  >
+    <Prims prims={prims} wire={wire} />
+  </svg>
+</div>
+
+<style>
+  .drawing {
+    position: relative;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    font-family: inherit;
+  }
+  @media (width < 48rem) {
+    .cropped {
+      aspect-ratio: var(--cw) / var(--ch);
+    }
+    .cropped svg {
+      width: calc(var(--vw) / var(--cw) * 100%);
+      max-width: none;
+      margin-left: calc(var(--cx) / var(--cw) * -100%);
+      margin-top: calc(var(--cy) / var(--cw) * -100%);
+    }
+  }
+</style>

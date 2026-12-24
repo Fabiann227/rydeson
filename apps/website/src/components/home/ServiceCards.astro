@@ -1,0 +1,227 @@
+---
+import { Image } from 'astro:assets';
+import { getServices } from '../../lib/content';
+import { projectPath, servicePath, useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+import ScreenPanel from './ScreenPanel.astro';
+import Drawing from './drawings/Drawing.astro';
+import { homeDrawings } from './drawings/content';
+import { flowScreen, roadmapScreen } from './drawings/screens';
+import { findShot } from './shots';
+import type { CatalogShot } from './shots';
+
+/**
+ * "What we do": the four services from the services collection, each with a picture of that
+ * kind of work. Where RYDESON has built the thing, the picture is a real screenshot from the
+ * catalog (Rydesea for digital development, the Takar POS owner dashboard for data); where the
+ * work is a process (automation, consulting), it is a drawing of an example. Both are framed
+ * with the lilac "Fictional data" tag. Wide and narrow cards alternate from 1024 px.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const d = await homeDrawings(locale);
+const services = await getServices();
+
+type Visual =
+  | { kind: 'shot'; found: CatalogShot }
+  | {
+      kind: 'drawing';
+      prims: ReturnType<typeof flowScreen>;
+      view: { x: number; y: number; w: number; h: number };
+    };
+
+const flow: Visual = {
+  kind: 'drawing',
+  prims: flowScreen(d.flow),
+  view: { x: 618, y: 88, w: 484, h: 396 },
+};
+const roadmap: Visual = {
+  kind: 'drawing',
+  prims: roadmapScreen(d.roadmap),
+  view: { x: 20, y: 104, w: 1080, h: 470 },
+};
+
+async function shotOr(slug: string, file: string, fallback: Visual): Promise<Visual> {
+  const found = await findShot(slug, file);
+  return found ? { kind: 'shot', found } : fallback;
+}
+
+const visuals: Record<string, Visual> = {
+  'digital-development': await shotOr('rydesea', 'dokumen-kapal', roadmap),
+  'data-solutions': await shotOr('point-of-sale', 'dasbor', flow),
+  'automation-ai': flow,
+  'it-consulting': roadmap,
+};
+---
+
+<ul class="cards" role="list">
+  {services.map((service, i) => {
+    const title = service.data.title[locale];
+    const visual = visuals[service.id];
+    const wide = i === 0 || i === 3;
+    return (
+      <li class:list={['cell', { wide }]}>
+        <article>
+          <div class="glow" aria-hidden="true" />
+          <div class="text">
+            <h3 class="h-item">{title}</h3>
+            <p class="summary">{service.data.summary[locale]}</p>
+            <a class="link-action" href={servicePath(service.id, locale)}>
+              {t.home.serviceLink(title)}
+            </a>
+          </div>
+          {visual && (
+            <div class="visual">
+              {visual.kind === 'shot' ? (
+                <ScreenPanel
+                  class="frame-top"
+                  label={`${visual.found.project.data.name} · ${visual.found.shot.label?.[locale] ?? title}`}
+                  href={projectPath(visual.found.project.id, locale)}
+                  tag={t.home.fictional}
+                >
+                  <Image
+                    class:list={['shot', { wide }]}
+                    src={visual.found.shot.src}
+                    alt={visual.found.shot.alt[locale]}
+                    widths={[480, 720, 960, 1280]}
+                    sizes="(width >= 75rem) 640px, (width >= 48rem) 50vw, 100vw"
+                  />
+                </ScreenPanel>
+              ) : (
+                <ScreenPanel
+                  class="frame-top"
+                  label={t.home.serviceDrawing(title)}
+                  tag={t.home.fictional}
+                >
+                  <Drawing
+                    class:list={['drawn', { wide }]}
+                    prims={visual.prims}
+                    view={visual.view}
+                    fit="slice"
+                  />
+                </ScreenPanel>
+              )}
+            </div>
+          )}
+        </article>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cell {
+    display: flex;
+  }
+  article {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    background: var(--color-ground-deep);
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      70% 60% at 50% 100%,
+      color-mix(in srgb, var(--color-pattern-pulse) 60%, transparent),
+      transparent
+    );
+    opacity: 0.45;
+    transition: opacity 0.3s;
+  }
+  article:hover .glow,
+  article:focus-within .glow {
+    opacity: 1;
+  }
+  .text {
+    position: relative;
+    padding: 1.5rem 1.25rem 1.375rem;
+  }
+  .summary {
+    max-width: 25rem;
+    margin: 0.625rem 0 0.5rem;
+    color: var(--color-ink-muted);
+  }
+  .visual {
+    position: relative;
+    padding: 0 1.25rem;
+  }
+  .visual :global(.frame-top) {
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+  }
+
+  /*
+   * The screen inside each frame. On phones every screen is cropped from its top-left corner to
+   * a low strip, as in the mobile artboard. From 768 px a screenshot is cropped to the card's
+   * shape, and a drawing shows the region chosen for it, at its own proportions.
+   */
+  .visual :global(.shot),
+  .visual :global(.drawn) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+  }
+  .visual :global(.shot) {
+    height: auto;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .visual :global(.drawn svg) {
+    height: 100%;
+  }
+
+  @media (width >= 48rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .text {
+      padding: 2.125rem 2.125rem 1.875rem;
+    }
+    .visual {
+      padding: 0 2.125rem;
+    }
+    .visual :global(.shot) {
+      aspect-ratio: 6 / 5;
+    }
+    .visual :global(.drawn) {
+      aspect-ratio: auto;
+    }
+    .visual :global(.drawn svg) {
+      height: auto;
+    }
+  }
+  @media (width >= 64rem) {
+    .cards {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .cell {
+      grid-column: span 5;
+    }
+    .cell.wide {
+      grid-column: span 7;
+    }
+    .visual :global(.shot.wide) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

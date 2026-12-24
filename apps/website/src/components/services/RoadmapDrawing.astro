@@ -1,0 +1,146 @@
+---
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * Example screen beside IT Consulting: a six-month technology roadmap for a fictional shop,
+ * each item marked "start here", "next" or "later". `wide` is the desktop drawing
+ * (1120 × 585), `narrow` the phone and tablet one (480 × 400, first four items, months as
+ * text). All text comes from i18n.
+ */
+interface Props {
+  locale: Locale;
+  size: 'wide' | 'narrow';
+}
+
+const { locale, size } = Astro.props;
+const r = useTranslations(locale).services.drawings.roadmap;
+
+type Stage = 'start' | 'next' | 'later';
+const stageFill: Record<Stage, string> = {
+  start: 'fill-screen-blue',
+  next: 'fill-screen-blue-soft',
+  later: 'fill-screen-track',
+};
+const stageText: Record<Stage, string> = {
+  start: 'fill-white',
+  next: 'fill-ink',
+  later: 'fill-ink',
+};
+
+// One bar per item on the six-month grid (128 units per month, from x = 316).
+const bars: { x: number; width: number; stage: Stage }[] = [
+  { x: 320, width: 196.8, stage: 'start' },
+  { x: 486.4, width: 248, stage: 'next' },
+  { x: 652.8, width: 209.6, stage: 'next' },
+  { x: 780.8, width: 196.8, stage: 'later' },
+  { x: 947.2, width: 132.8, stage: 'later' },
+];
+const months = [1, 2, 3, 4, 5, 6];
+
+// The phone drawing names the months instead of drawing the grid.
+const spans: { from: number; to: number; stage: Stage }[] = [
+  { from: 1, to: 2, stage: 'start' },
+  { from: 2, to: 4, stage: 'next' },
+  { from: 3, to: 5, stage: 'next' },
+  { from: 4, to: 6, stage: 'later' },
+];
+---
+
+{size === 'wide' ? (
+  <svg role="img" aria-label={r.label} viewBox="0 0 1120 585" class="drawing">
+    <rect width="1120" height="585" class="fill-screen-panel" />
+    <text x="36" y="56" font-size="28" font-weight="600" class="fill-ink">
+      {r.title}
+    </text>
+    <text x="36" y="86" font-size="17" class="fill-ink-muted">
+      {r.subtitle}
+    </text>
+    {months.map((month, i) => (
+      <g>
+        <text x={330 + i * 128} y="130" font-size="15" font-weight="600" class="fill-ink-muted">
+          {r.month(month)}
+        </text>
+        <rect x={316 + i * 128} y="146" width="1" height="470" class="fill-screen-line" />
+      </g>
+    ))}
+    <rect x="36" y="154" width="1048" height="1" class="fill-screen-line" />
+
+    {r.items.map((item, i) => {
+      const bar = bars[i];
+      const top = i * 88;
+      return (
+        bar && (
+          <g>
+            <text x="36" y={196 + top} font-size="18" font-weight="600" class="fill-ink">
+              {item.title}
+            </text>
+            <text x="36" y={220 + top} font-size="15" class="fill-ink-muted">
+              {item.note}
+            </text>
+            <rect
+              x={bar.x}
+              y={178 + top}
+              width={bar.width}
+              height="44"
+              rx="4"
+              class={stageFill[bar.stage]}
+            />
+            <text
+              x={bar.x + 18}
+              y={206 + top}
+              font-size="16"
+              font-weight="600"
+              class={stageText[bar.stage]}
+            >
+              {r.stages[bar.stage]}
+            </text>
+            {i < bars.length - 1 && (
+              <rect x="36" y={242 + top} width="1048" height="1" class="fill-screen-line" />
+            )}
+          </g>
+        )
+      );
+    })}
+  </svg>
+) : (
+  <svg role="img" aria-label={r.label} viewBox="0 0 480 400" class="drawing">
+    <rect width="480" height="400" class="fill-screen-panel" />
+    <text x="24" y="46" font-size="26" font-weight="600" class="fill-ink">
+      {r.title}
+    </text>
+    {spans.map((span, i) => {
+      const top = i * 78;
+      return (
+        <g>
+          <rect x="24" y={70 + top} width="432" height="1" class="fill-screen-line" />
+          <text x="24" y={106 + top} font-size="19" font-weight="600" class="fill-ink">
+            {r.items[i]?.title}
+          </text>
+          <text x="24" y={131 + top} font-size="16" class="fill-ink-muted">
+            {r.span(span.from, span.to)}
+          </text>
+          <rect x="346" y={92 + top} width="110" height="34" rx="4" class={stageFill[span.stage]} />
+          <text
+            x="401"
+            y={115 + top}
+            font-size="16"
+            font-weight="600"
+            text-anchor="middle"
+            class={stageText[span.stage]}
+          >
+            {r.stages[span.stage]}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+)}
+
+<style>
+  .drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

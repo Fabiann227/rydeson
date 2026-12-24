@@ -18,17 +18,29 @@ export function ProductPhoto({
   sku,
   size,
   className,
+  dense = false,
 }: {
   sku: string;
   size: PhotoSize;
-  /** The displayed box, usually a circle: `pos-photo size-18`, `pos-photo size-12`, `size-55`. */
+  /** The displayed box: `pos-tile-photo` on a product tile, `pos-photo size-10` in a row, `size-55`. */
   className: string;
+  /**
+   * For a `sm` image drawn wider than 72 px — the product tile's photograph runs edge to edge
+   * at about 150 px — a high-density screen takes the 440 px file instead of enlarging the
+   * 144 px one. A 1x screen still loads the small file.
+   */
+  dense?: boolean;
 }) {
   const side = INTRINSIC[size];
+  const srcSet =
+    dense && size === 'sm'
+      ? `${productPhotoSrc(sku, 'sm')} 1x, ${productPhotoSrc(sku, 'lg')} 2x`
+      : undefined;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- next/image needs an inline style.
     <img
       src={productPhotoSrc(sku, size)}
+      srcSet={srcSet}
       width={side}
       height={side}
       alt=""

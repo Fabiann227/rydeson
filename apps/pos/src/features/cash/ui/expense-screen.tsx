@@ -47,7 +47,7 @@ export function ExpenseScreen({
         />
       </div>
 
-      <div className="bg-surface border-line mx-4 mb-4 border p-4">
+      <div className="bg-surface border-line mx-4 mb-4 border rounded-card p-4">
         <h2 className="text-lg font-semibold">{text.formHeading}</h2>
         <div className="mt-3">
           <ExpenseForm

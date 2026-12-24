@@ -1,0 +1,170 @@
+---
+/**
+ * The background pattern of the 2026-12-25 foundation: small right triangles cut at the
+ * 45 degree angle of the logo's fold, in two dark blues, a few of them pulsing.
+ *
+ * - `hero`: gathered in the top-right corner, fading out downward (page heroes).
+ * - `closing`: gathered in both bottom corners, fading out upward (closing bands).
+ *
+ * Desktop and phone get their own drawing (30 px and 20 px cells), as in the artboards. The
+ * triangles are placed by a seeded generator so every build draws the same pattern.
+ * Decorative only: hidden from assistive technology and ignored by the pointer.
+ */
+interface Props {
+  variant?: 'hero' | 'closing';
+  /** Changes the arrangement, so two patterns on one page do not repeat each other. */
+  seed?: number;
+}
+
+const { variant = 'hero', seed = 7 } = Astro.props;
+
+interface Drawing {
+  width: number;
+  height: number;
+  shade1: string;
+  shade2: string;
+  pulses: { d: string; delay: number }[];
+}
+
+function draw(width: number, height: number, cell: number, reach: number, s: number): Drawing {
+  let state = s >>> 0;
+  const random = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+
+  const corners =
+    variant === 'hero'
+      ? [{ x: width, y: 0 }]
+      : [
+          { x: 0, y: height },
+          { x: width, y: height },
+        ];
+
+  const leg = cell - 2;
+  const shade1: string[] = [];
+  const shade2: string[] = [];
+  const pulses: { d: string; delay: number }[] = [];
+
+  for (let row = 0; row * cell < height; row++) {
+    for (let col = 0; col * cell < width; col++) {
+      const cx = col * cell + cell / 2;
+      const cy = row * cell + cell / 2;
+      const distance = Math.min(...corners.map((c) => Math.hypot(c.x - cx, c.y - cy))) / reach;
+      const chance = Math.max(0, 0.62 * (1 - distance));
+      if (random() >= chance) continue;
+
+      const x = col * cell;
+      const y = row * cell;
+      // Two orientations: the lower-right half of the cell, or the upper-left half.
+      const d =
+        random() < 0.5
+          ? `M${x + cell - 1} ${y + cell - 1}h-${leg}l${leg} -${leg}z`
+          : `M${x + 1} ${y + 1}h${leg}l-${leg} ${leg}z`;
+
+      const pick = random();
+      if (pick < 0.1) pulses.push({ d, delay: pulses.length % 8 });
+      else if (pick < 0.55) shade1.push(d);
+      else shade2.push(d);
+    }
+  }
+
+  return { width, height, shade1: shade1.join(''), shade2: shade2.join(''), pulses };
+}
+
+const wide =
+  variant === 'hero' ? draw(1440, 460, 30, 560, seed) : draw(1440, 640, 30, 520, seed + 1);
+const narrow =
+  variant === 'hero' ? draw(390, 360, 20, 300, seed + 2) : draw(390, 520, 20, 260, seed + 3);
+---
+
+<div aria-hidden="true" class:list={['pattern', `pattern-${variant}`]}>
+  {[
+    { drawing: wide, className: 'pattern-wide' },
+    { drawing: narrow, className: 'pattern-narrow' },
+  ].map(({ drawing, className }) => (
+    <svg
+      class={className}
+      viewBox={`0 0 ${drawing.width} ${drawing.height}`}
+      preserveAspectRatio={variant === 'hero' ? 'xMaxYMin slice' : 'xMidYMax slice'}
+      focusable="false"
+    >
+      <path d={drawing.shade1} class="fill-pattern-1" />
+      <path d={drawing.shade2} class="fill-pattern-2" />
+      {drawing.pulses.map((pulse) => (
+        <path d={pulse.d} class={`fill-pattern-pulse anim-pulse delay-${pulse.delay}`} />
+      ))}
+    </svg>
+  ))}
+</div>
+
+<style>
+  .pattern {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .pattern-hero {
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+  .pattern-closing {
+    -webkit-mask-image: linear-gradient(transparent, #000 40%);
+    mask-image: linear-gradient(transparent, #000 40%);
+  }
+  svg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+  .pattern-hero svg {
+    top: 0;
+  }
+  .pattern-closing svg {
+    bottom: 0;
+  }
+  .pattern-wide {
+    display: none;
+    height: 460px;
+  }
+  .pattern-closing .pattern-wide {
+    height: 640px;
+  }
+  .pattern-narrow {
+    height: 360px;
+  }
+  .pattern-closing .pattern-narrow {
+    height: 520px;
+  }
+  @media (width >= 48rem) {
+    .pattern-wide {
+      display: block;
+    }
+    .pattern-narrow {
+      display: none;
+    }
+  }
+  /* Staggered pulses, so the corner breathes instead of blinking. */
+  .delay-1 {
+    animation-delay: -0.6s;
+  }
+  .delay-2 {
+    animation-delay: -1.2s;
+  }
+  .delay-3 {
+    animation-delay: -1.8s;
+  }
+  .delay-4 {
+    animation-delay: -2.4s;
+  }
+  .delay-5 {
+    animation-delay: -3s;
+  }
+  .delay-6 {
+    animation-delay: -3.6s;
+  }
+  .delay-7 {
+    animation-delay: -4.2s;
+  }
+</style>

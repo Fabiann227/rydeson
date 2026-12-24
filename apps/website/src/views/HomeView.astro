@@ -1,14 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import ContactBlock from '../components/home/ContactBlock.astro';
-import EtalaseHero from '../components/home/EtalaseHero.astro';
-import ProjectShelf from '../components/home/ProjectShelf.astro';
-import ServiceBento from '../components/home/ServiceBento.astro';
-import { getProjects, getServices, getShowcaseProject } from '../lib/content';
-import type { Project, Screenshot } from '../lib/content';
-import { path, routes, useTranslations } from '../i18n';
+import CtaBand from '../components/CtaBand.astro';
+import UseCases from '../components/UseCases.astro';
+import BuildConsole from '../components/home/BuildConsole.astro';
+import ChangesTable from '../components/home/ChangesTable.astro';
+import HomeFaq from '../components/home/HomeFaq.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import ProjectSteps from '../components/home/ProjectSteps.astro';
+import SectionHead from '../components/home/SectionHead.astro';
+import ServiceCards from '../components/home/ServiceCards.astro';
+import SystemMarquee from '../components/home/SystemMarquee.astro';
+import { routes, useTranslations } from '../i18n';
 import type { Locale } from '../i18n';
 
+/**
+ * The home page, in both languages (artboards "Home" and "HomeMobile"): what RYDESON builds,
+ * an example followed from plan to result, what changes for the client, the four services,
+ * the industries, how a project runs, common questions, and the closing band.
+ */
 interface Props {
   locale: Locale;
 }
@@ -16,36 +25,6 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const h = t.home;
-const services = await getServices();
-const projects = await getProjects();
-
-// The application put forward, whose miniature cashier is on the shelf.
-const lead = await getShowcaseProject();
-const leadScreens = lead?.data.screenshots ?? [];
-
-/**
- * Applications that exist, at least in development, and have a real screen to show, in catalog
- * order. The first two go in the hero under their first screen; the shelf shows a second screen
- * of each, where the entry has one, so the same picture does not appear twice.
- */
-const builtStatuses = new Set<Project['data']['status']>([
-  'in-development',
-  'demo-available',
-  'live',
-]);
-const built = projects
-  .filter((project) => builtStatuses.has(project.data.status))
-  .flatMap((project) => {
-    const [first, second] = project.data.screenshots;
-    return first ? [{ project, first, second }] : [];
-  });
-const heroWork: { project: Project; screen: Screenshot }[] = built
-  .slice(0, 2)
-  .map(({ project, first }) => ({ project, screen: first }));
-const others = built
-  .filter(({ project }) => project.id !== lead?.id)
-  .map(({ project, second }) => ({ project, screen: second }));
-const planned = projects.filter((project) => project.data.status === 'planned');
 ---
 
 <Base
@@ -55,29 +34,56 @@ const planned = projects.filter((project) => project.data.status === 'planned');
   paths={routes.home}
   section="home"
 >
-  <EtalaseHero locale={locale} work={heroWork} />
+  <HomeHero locale={locale} />
+  <SystemMarquee locale={locale} />
 
-  <section class="shell pt-12 pb-24 md:pt-20 md:pb-32">
-    <h2 class="title-section reveal max-w-2xl">{h.servicesTitle}</h2>
-    <div class="mt-12">
-      <ServiceBento locale={locale} services={services} screen={leadScreens.at(-1)} />
-    </div>
-    <a href={path('services', locale)} class="link-strong mt-6">
-      {t.common.allServices}
-    </a>
-  </section>
-
-  <section class="shell pb-20 md:pb-28">
-    <div class="reveal">
-      <h2 class="title-section max-w-3xl">{h.tryTitle}</h2>
-      <p class="mt-5 max-w-2xl text-lg text-ink-muted">{h.tryLead}</p>
-    </div>
-    <div class="mt-12">
-      <ProjectShelf locale={locale} lead={lead} others={others} planned={planned} />
+  <section class="band" aria-labelledby="home-console">
+    <div class="frame section">
+      <SectionHead id="home-console" title={h.consoleTitle} lead={h.consoleLead} />
+      <BuildConsole locale={locale} />
     </div>
   </section>
 
-  <section class="shell pb-16 md:pb-24">
-    <ContactBlock locale={locale} />
+  <section class="band" aria-labelledby="home-changes">
+    <div class="frame section">
+      <SectionHead id="home-changes" title={h.changesTitle} />
+      <ChangesTable locale={locale} />
+    </div>
   </section>
+
+  <section class="band" aria-labelledby="home-services">
+    <div class="frame section">
+      <SectionHead id="home-services" title={h.servicesTitle} lead={h.servicesLead} />
+      <ServiceCards locale={locale} />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="home-use-cases">
+    <div class="frame section">
+      <SectionHead id="home-use-cases" title={h.useCasesTitle} lead={h.useCasesLead} />
+      <UseCases locale={locale} />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="home-process">
+    <div class="frame section">
+      <SectionHead id="home-process" title={h.processTitle} lead={h.processLead} />
+      <ProjectSteps locale={locale} />
+    </div>
+  </section>
+
+  <HomeFaq locale={locale} />
+
+  <CtaBand locale={locale} title={h.ctaTitle} body={h.ctaBody} />
 </Base>
+
+<style>
+  .section {
+    padding-block: 3rem;
+  }
+  @media (width >= 48rem) {
+    .section {
+      padding-block: 7.5rem;
+    }
+  }
+</style>

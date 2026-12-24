@@ -1,13 +1,17 @@
 ---
-import { Image } from 'astro:assets';
-import mark from '../assets/brand/rydeson-mark.png';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PageHeader from '../components/PageHeader.astro';
-import IsoGrowth from '../components/IsoGrowth.astro';
-import { path, routes, useTranslations } from '../i18n';
+import LogoMeaning from '../components/about/LogoMeaning.astro';
+import PortfolioStatus from '../components/about/PortfolioStatus.astro';
+import { routes, useTranslations } from '../i18n';
 import type { Locale } from '../i18n';
 
+/**
+ * About page (artboards "About" and "AboutMobile"): the philosophy in three statements, vision
+ * and mission, the working principles as a definition list, the meaning of the logo, where the
+ * portfolio stands, and the closing band. Deep and plain grounds alternate between sections.
+ */
 interface Props {
   locale: Locale;
 }
@@ -24,97 +28,204 @@ const a = t.about;
   paths={routes.about}
   section="about"
 >
-  <PageHeader title={a.title} lead={a.lead}>
-    <IsoGrowth slot="aside" />
-  </PageHeader>
+  <PageHeader title={a.title} lead={a.lead} seed={3} />
 
-  <!-- Philosophy: an argument, so it is set as prose. -->
-  <section class="shell grid gap-x-12 gap-y-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-x-16">
-    <div class="reveal lg:col-span-5">
-      <p class="label text-accent-hover">{a.philosophyLabel}</p>
-      <h2 class="title-section mt-3">{a.philosophyTitle}</h2>
-    </div>
-    <div class="prose-rds lg:col-span-7">
-      {a.philosophy.map((paragraph) => (
-        <p>{paragraph}</p>
-      ))}
-    </div>
-  </section>
-
-  <!-- Vision and mission -->
-  <section class="shell">
-    <div class="reveal grid gap-x-12 gap-y-10 rounded-card bg-surface p-7 shadow-rest md:rounded-panel md:p-14 lg:grid-cols-12 lg:gap-x-16">
-      <div class="lg:col-span-5">
-        <h2 class="label text-accent-hover">{a.visionLabel}</h2>
-        <p class="mt-4 text-2xl font-extrabold leading-snug tracking-tight md:text-3xl">
-          {a.vision}
-        </p>
-      </div>
-      <div class="lg:col-span-7">
-        <h2 class="label text-accent-hover">{a.missionLabel}</h2>
-        <ul class="mt-4">
-          {a.mission.map((item) => (
-            <li class="flex gap-4 border-t border-line py-4 last:border-b">
-              <span aria-hidden="true" class="mt-3 size-2 shrink-0 rounded-full bg-accent" />
-              <span class="text-lg">{item}</span>
-            </li>
+  <section class="band deep" aria-labelledby="philosophy-title">
+    <div class="frame section">
+      <div class="split">
+        <h2 id="philosophy-title" class="h-section title">
+          {a.philosophyTitle}
+        </h2>
+        <ul class="statements">
+          {a.philosophy.map((line) => (
+            <li class="statement">{line}</li>
           ))}
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Principles: term and explanation, so a definition list. -->
-  <section class="shell py-16 md:py-24">
-    <div class="reveal">
-      <p class="label text-accent-hover">{a.principlesLabel}</p>
-      <h2 class="title-section mt-3 max-w-3xl">{a.principlesTitle}</h2>
-    </div>
-    <dl class="mt-10 border-b border-line-strong">
-      {a.principles.map((principle) => (
-        <div class="grid gap-x-12 gap-y-2 border-t border-line-strong py-6 md:grid-cols-12">
-          <dt class="text-xl font-extrabold tracking-tight md:col-span-4">{principle.title}</dt>
-          <dd class="max-w-2xl text-ink-muted md:col-span-8">{principle.body}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <!-- Logo meaning, from the brand guide. -->
-  <section class="shell">
-    <div class="on-navy reveal grid gap-x-12 gap-y-10 rounded-card bg-navy p-7 text-white shadow-stage md:rounded-panel md:p-14 lg:grid-cols-12 lg:items-center lg:gap-x-16">
-      <div class="flex justify-center lg:col-span-4 lg:justify-start">
-        <Image src={mark} alt="" width={220} height={220} densities={[1, 2]} />
-      </div>
-      <div class="lg:col-span-8">
-        <p class="label text-cyan">{a.logoLabel}</p>
-        <h2 class="title-section mt-3">{a.logoTitle}</h2>
-        <p class="mt-5 max-w-2xl text-slate-300">{a.logoBody}</p>
-        <dl class="mt-8 grid gap-x-10 sm:grid-cols-2">
-          {a.logoMeanings.map((item) => (
-            <div class="border-t border-navy-700 py-5">
-              <dt class="font-extrabold">{item.term}</dt>
-              <dd class="mt-1 text-slate-300">{item.meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+  <section class="band">
+    <div class="frame section section-tall">
+      <h2 class="label">{a.visionLabel}</h2>
+      <p class="vision">{a.vision}</p>
+      <h2 class="label mission-label">{a.missionLabel}</h2>
+      <ul class="mission">
+        {a.mission.map((item) => (
+          <li class="mission-item">
+            <strong class="mission-title">{item.title}</strong>
+            <span class="mission-body">{item.body}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <!-- Where the company stands — stated plainly rather than padded with claims. -->
-  <section class="shell grid gap-x-12 gap-y-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-x-16">
-    <div class="reveal lg:col-span-5">
-      <p class="label text-accent-hover">{a.statusLabel}</p>
-      <h2 class="title-section mt-3">{a.statusTitle}</h2>
-    </div>
-    <div class="lg:col-span-7">
-      <p class="prose-rds">{a.statusBody}</p>
-      <a href={path('projects', locale)} class="link-strong mt-4">
-        {t.common.allProjects}
-      </a>
+  <section class="band deep" aria-labelledby="principles-title">
+    <div class="frame section">
+      <h2 id="principles-title" class="h-section title principles-title">
+        {a.principlesTitle}
+      </h2>
+      <dl class="principles">
+        {a.principles.map((principle) => (
+          <div class="principle">
+            <dt class="principle-term">{principle.title}</dt>
+            <dd class="principle-body">{principle.body}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
-  <CtaBand locale={locale} title={t.home.ctaTitle} body={t.home.ctaBody} />
+  <LogoMeaning locale={locale} />
+
+  <PortfolioStatus locale={locale} />
+
+  <CtaBand locale={locale} title={t.home.ctaTitle} />
 </Base>
+
+<style>
+  .deep {
+    background: var(--color-ground-deep);
+  }
+  .section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  .section-tall {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+  .split {
+    display: grid;
+    gap: 1.75rem;
+  }
+  /* The about page sets its section headlines a step under the services page (46 / 31 px). */
+  .title {
+    font-size: clamp(var(--text-section-sm), 3.2vw, 2.875rem);
+  }
+
+  .statements {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .statement {
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--color-line);
+    font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .label {
+    margin: 0 0 1rem;
+    font-size: 1.3125rem;
+    line-height: 1.3;
+  }
+  .vision {
+    margin: 0;
+    max-width: 62.5rem;
+    font-size: clamp(1.75rem, 3.35vw, 3rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .mission-label {
+    margin: 3.5rem 0 1.25rem;
+  }
+  .mission {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mission-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .mission-title {
+    font-size: clamp(1.1875rem, 1.55vw, 1.375rem);
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .mission-body {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  .principles-title {
+    max-width: 38.75rem;
+    margin-bottom: 2rem;
+  }
+  .principles {
+    margin: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .principle {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.125rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .principle-term {
+    font-size: clamp(1.5rem, 1.95vw, 1.75rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .principle-body {
+    margin: 0;
+    max-width: 35rem;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    color: var(--color-ink-muted);
+  }
+
+  @media (width >= 48rem) {
+    .section {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+    }
+    .section-tall {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+    .mission-label {
+      margin-top: 6rem;
+    }
+    .mission {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .principles-title {
+      margin-bottom: 3.5rem;
+    }
+    .principle {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 1.5rem;
+      align-items: baseline;
+      padding: 1.5rem 0;
+    }
+  }
+  @media (width >= 64rem) {
+    .split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4.5rem;
+    }
+    .mission {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

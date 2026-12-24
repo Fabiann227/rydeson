@@ -3,7 +3,7 @@ import { blockAmountSize } from './format';
 
 const BLOCK_AMOUNT = { large: 'text-4xl', medium: 'text-3xl', small: 'text-2xl' } as const;
 
-/** Without a navy block the figures share the whole twelve-column row evenly. */
+/** Without a figure block the figures share the whole twelve-column row evenly. */
 const FIGURE_SPAN: Record<number, string> = {
   1: 'md:col-span-12',
   2: 'md:col-span-6',
@@ -17,8 +17,8 @@ const FIGURE_SPAN: Record<number, string> = {
  * primary action at its right, an optional scope line, and the content inside a 1280 px
  * measure.
  *
- * The content sits on one white sheet floating on the cool ground, which is how Etalase
- * separates a page's work from its chrome. A screen that builds its own set of cards —
+ * The content sits on one panel on the dark ground, separated from it by a hairline, which
+ * is how the dark foundation separates a page's work from its chrome. A screen that builds its own set of cards —
  * Dasbor and Laporan, the two the design boards draw — passes `surface="bare"` and lays
  * them out itself.
  */
@@ -95,7 +95,7 @@ export function CounterHeading({
 export type Figure = { label: string; value: string };
 
 /**
- * The answer a screen opens on: the one headline figure on the navy block, and beside it the
+ * The answer a screen opens on: the one headline figure on the figure block, and beside it the
  * figures that qualify it, each on its own tile (design board `Dasbor-B`). Never an icon,
  * never a sparkline — the number is the thing.
  */
@@ -123,9 +123,7 @@ export function FigureBand({
               figures.length > 2 ? 'md:row-span-2' : ''
             }`}
           >
-            <dt className="text-block-label tracking-label text-xs font-bold uppercase">
-              {block.label}
-            </dt>
+            <dt className="text-block-label text-sm font-semibold">{block.label}</dt>
             <dd
               className={`pos-num mt-1 leading-tight ${BLOCK_AMOUNT[blockAmountSize(block.amount)]}`}
             >

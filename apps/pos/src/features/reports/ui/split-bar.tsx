@@ -3,8 +3,9 @@ import { formatMessage, type Messages } from '@/messages';
 
 /**
  * The two-part cost-and-profit bar (04-ui-plan.md, 8.1 series 3). The only second series in
- * the product, so there is no palette: cost in slate, gross profit in blue, both parts named
- * in the bar's accessible name and both figures given in the table in the same section.
+ * the product, so there is no palette: cost in the series blue, gross profit in the link cyan
+ * (dark foundation, 2026-12-25), both parts named in the bar's accessible name and both
+ * figures given in the table in the same section.
  *
  * Server-rendered SVG with presentation attributes — no chart library and no inline style,
  * which the nonce-only CSP forbids.
@@ -40,7 +41,7 @@ export function SplitBar({
     >
       <rect width="100" height="8" className="fill-bar-track" />
       <rect width={costWidth} height="8" className="fill-bar-cost" />
-      <rect x={costWidth} width={profitWidth} height="8" className="fill-bar" />
+      <rect x={costWidth} width={profitWidth} height="8" className="fill-bar-profit" />
     </svg>
   );
 }

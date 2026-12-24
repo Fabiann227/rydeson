@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 
-/** A native radio group drawn as a segmented control: a navy pill marks the choice. */
+/** A native radio group drawn as a segmented control: a cyan fill marks the choice. */
 export function Segmented<T extends string>({
   legend,
   name,

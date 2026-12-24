@@ -12,51 +12,104 @@
 @import './tokens.css';
 
 @theme inline {
-  /* Brand colours and their derived shades */
+  /* Brand colours (logo and brand guide) */
   --color-navy: var(--rds-navy);
-  --color-navy-900: var(--rds-navy-900);
-  --color-navy-800: var(--rds-navy-800);
-  --color-navy-700: var(--rds-navy-700);
   --color-blue: var(--rds-blue);
-  --color-blue-700: var(--rds-blue-700);
-  --color-blue-100: var(--rds-blue-100);
   --color-purple: var(--rds-purple);
   --color-cyan: var(--rds-cyan);
-  --color-cyan-300: var(--rds-cyan-300);
+  --color-white: var(--rds-white);
 
-  /* Neutrals */
-  --color-slate-600: var(--rds-slate-600);
-  --color-slate-500: var(--rds-slate-500);
-  --color-slate-400: var(--rds-slate-400);
-  --color-slate-300: var(--rds-slate-300);
-  --color-slate-200: var(--rds-slate-200);
-  --color-slate-100: var(--rds-slate-100);
-  --color-paper: var(--rds-paper);
+  /* Grounds */
+  --color-ground: var(--rds-ground);
+  --color-ground-deep: var(--rds-ground-deep);
+  --color-panel: var(--rds-panel);
+  --color-panel-raised: var(--rds-panel-raised);
+  --color-panel-hover: var(--rds-panel-hover);
 
-  /* Semantic */
-  --color-surface: var(--rds-surface);
-  --color-surface-muted: var(--rds-surface-muted);
+  /* Lines */
+  --color-line: var(--rds-line);
+  --color-line-strong: var(--rds-line-strong);
+  --color-line-control: var(--rds-line-control);
+
+  /* Text */
   --color-ink: var(--rds-text);
   --color-ink-muted: var(--rds-text-muted);
-  --color-ink-subtle: var(--rds-text-subtle);
-  --color-line: var(--rds-border);
-  --color-line-strong: var(--rds-border-strong);
+  --color-ink-quiet: var(--rds-text-quiet);
+  --color-on-accent: var(--rds-text-on-accent);
+
+  /* Action and links */
   --color-accent: var(--rds-accent);
   --color-accent-hover: var(--rds-accent-hover);
+  --color-link: var(--rds-link);
+  --color-link-hover: var(--rds-link-hover);
+  --color-focus: var(--rds-focus);
+
+  /* Example screens and demonstrations */
+  --color-screen-blue: var(--rds-blue-screen);
+  --color-screen-blue-soft: var(--rds-blue-screen-soft);
+  --color-lilac: var(--rds-lilac);
+  --color-on-lilac: var(--rds-text-on-lilac);
+  --color-screen-ground: var(--rds-screen-ground);
+  --color-screen-panel: var(--rds-screen-panel);
+  --color-screen-line: var(--rds-screen-line);
+  --color-screen-track: var(--rds-screen-track);
+  --color-screen-area: var(--rds-screen-area);
+  --color-wire-line: var(--rds-wire-line);
+  --color-wire-fill: var(--rds-wire-fill);
+  --color-wire-rule: var(--rds-wire-rule);
+
+  /* Status */
   --color-success: var(--rds-success);
   --color-warning: var(--rds-warning);
   --color-danger: var(--rds-danger);
+  --color-archived: var(--rds-archived);
+
+  /* Pattern */
+  --color-pattern-1: var(--rds-pattern-1);
+  --color-pattern-2: var(--rds-pattern-2);
+  --color-pattern-pulse: var(--rds-pattern-pulse);
 
   /* Type */
   --font-sans: var(--rds-font-sans);
+  --font-wordmark: var(--rds-font-wordmark);
   --font-mono: var(--rds-font-mono);
-  --tracking-label: var(--rds-tracking-label);
   --tracking-wordmark: var(--rds-tracking-wordmark);
+  --tracking-display: var(--rds-tracking-display);
+  --tracking-page: var(--rds-tracking-page);
+  --tracking-section: var(--rds-tracking-section);
+  --tracking-item: var(--rds-tracking-item);
+
+  --text-display: var(--rds-text-display);
+  --text-display--line-height: 1.02;
+  --text-display-sm: var(--rds-text-display-sm);
+  --text-display-sm--line-height: 1.05;
+  --text-page: var(--rds-text-page);
+  --text-page--line-height: 1.05;
+  --text-page-sm: var(--rds-text-page-sm);
+  --text-page-sm--line-height: 1.1;
+  --text-section: var(--rds-text-section);
+  --text-section--line-height: 1.1;
+  --text-section-sm: var(--rds-text-section-sm);
+  --text-section-sm--line-height: 1.15;
+  --text-item: var(--rds-text-item);
+  --text-item--line-height: 1.15;
+  --text-item-sm: var(--rds-text-item-sm);
+  --text-item-sm--line-height: 1.2;
+  --text-lead: var(--rds-text-lead);
+  --text-lead--line-height: 1.5;
+  --text-body: var(--rds-text-body);
+  --text-body--line-height: 1.6;
+  --text-small: var(--rds-text-small);
+  --text-small--line-height: 1.45;
+
+  /* Layout */
+  --container-frame: var(--rds-frame);
 
   /* Shape */
   --radius-sm: var(--rds-radius-sm);
   --radius-md: var(--rds-radius-md);
   --radius-lg: var(--rds-radius-lg);
+  --radius-xl: var(--rds-radius-xl);
 
   /* Motion */
   --ease-out: var(--rds-ease-out);

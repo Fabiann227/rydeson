@@ -3,7 +3,7 @@
 Product name: Takar POS
 Shape: full application
 Blueprint: templates/blueprints/pos.md
-Updated: 2026-12-11
+Updated: 2026-12-25
 
 ## Revision 2 — multi-branch (in progress)
 
@@ -22,13 +22,18 @@ explicit instruction before that pass, so its accessibility, print and Web Vital
 still outstanding on the live demo. Verification of the release is in
 `apps/pos/docs/deployment.md`.
 
+**Version 0.5.0 (2026-12-25, not deployed)** restyles every screen, the public page and the
+receipt to the RYDESON dark foundation in `packages/design-tokens`, replacing Etalase
+(04-ui-plan.md revision 2.3, §5.0). No route, wording, query or behaviour changed. It was built
+and tested locally only; the live demo still runs 0.4.0.
+
 | #   | Phase                        | State                                          | Output                               | Notes                                                                                                                                                                                           |
 | --- | ---------------------------- | ---------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Discovery                    | done                                           | docs/products/pos/01-discovery.md    | Still describes revision 1's problem; the problem itself is unchanged                                                                                                                           |
 | 2   | Product planning             | done                                           | docs/products/pos/02-prd.md          | Revision 2, 2026-11-26: 65 FR, 18 NFR, 22 feature areas                                                                                                                                         |
 | 3   | Technical architecture       | done                                           | docs/products/pos/03-architecture.md | Revision 2; ADR 0008-0011 Accepted; seven build slices                                                                                                                                          |
-| 4   | UI/UX planning               | done                                           | docs/products/pos/04-ui-plan.md      | Revision 2.1 (2026-12-11): the Etalase direction, two shells, 29 screens                                                                                                                        |
-| 5   | Implementation               | in progress                                    | apps/pos/                            | Slices 1-6 done and verified, then restyled to Etalase; slice 7 not started                                                                                                                     |
+| 4   | UI/UX planning               | done                                           | docs/products/pos/04-ui-plan.md      | Revision 2.3 (2026-12-25): the dark foundation replaces Etalase (2.1); two shells, 29 screens                                                                                                   |
+| 5   | Implementation               | in progress                                    | apps/pos/                            | Slices 1-6 done and verified; restyled to Etalase (0.3.0), then to the dark foundation (0.5.0, local); slice 7 not started                                                                      |
 | 6   | Quality assurance            | done, slice 1                                  | docs/products/pos/06-qa-report.md    | Rewritten for revision 2 on 2026-11-29: 70 rows, 5 defects fixed, 11 open items                                                                                                                 |
 | 7   | Documentation and deployment | deployed; the slice 7 quality pass not started | apps/pos/docs/                       | 0.3.0 live since 2026-12-11, replacing 0.2.0 at the same URL. Accessibility with a screen reader, A4 and 80 mm print, Web Vitals on the live URL and the dependency audit are still outstanding |
 | 8   | Catalog registration         | done                                           | point-of-sale.yaml                   | Points at 0.3.0; three screenshots recaptured from the live demo on 2026-12-11 and `demoVerifiedOn` updated                                                                                     |

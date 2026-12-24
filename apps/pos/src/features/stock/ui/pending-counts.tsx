@@ -22,7 +22,10 @@ export function PendingCounts({
     return null;
   }
   return (
-    <section aria-labelledby="selisih-menunggu" className="border-line mt-6 border p-4">
+    <section
+      aria-labelledby="selisih-menunggu"
+      className="border-line rounded-card mt-6 border p-4"
+    >
       <h2 id="selisih-menunggu" className="text-lg font-semibold">
         {text.pendingHeading}
       </h2>

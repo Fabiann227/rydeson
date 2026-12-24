@@ -1,0 +1,207 @@
+---
+import { textWidth } from './prims';
+import type { Prim } from './prims';
+
+/**
+ * Renders a list of drawing primitives as SVG, either as the finished screen or as its
+ * wireframe (dashed outlines, bars in place of text, crossed boxes in place of photographs).
+ * Colours are design tokens only; see the class map in the style block.
+ */
+interface Props {
+  prims: Prim[];
+  wire?: boolean;
+}
+
+const { prims, wire = false } = Astro.props;
+
+/** Wireframe bar for a line of text: same start, roughly the same length. */
+function bar(p: Extract<Prim, { k: 'text' }>) {
+  const w = textWidth(p.text, p.size);
+  const h = Math.max(5, Math.round(p.size * 0.43));
+  const x = p.anchor === 'middle' ? p.x - w / 2 : p.anchor === 'end' ? p.x - w : p.x;
+  return { x, y: p.y - Math.round(p.size * 0.62), w, h };
+}
+---
+
+{prims.map((p) => {
+  if (p.k === 'text') {
+    if (wire) {
+      const b = bar(p);
+      return <rect class="w-fill" x={b.x} y={b.y} width={b.w} height={b.h} rx="2" />;
+    }
+    return (
+      <text
+        x={p.x}
+        y={p.y}
+        font-size={p.size}
+        font-weight={p.weight ?? 400}
+        text-anchor={p.anchor ?? 'start'}
+        class={`t-${p.tone ?? 'ink'}`}
+      >
+        {p.text}
+      </text>
+    );
+  }
+  if (p.k === 'rect') {
+    if (wire) {
+      if (p.wire === 'hide') return null;
+      if (p.wire === 'rule' || p.w <= 1 || p.h <= 1) {
+        return <rect class="w-rule" x={p.x} y={p.y} width={p.w} height={p.h} rx={p.rx} />;
+      }
+      return <rect class="w-outline" x={p.x} y={p.y} width={p.w} height={p.h} rx={p.rx} />;
+    }
+    return (
+      <rect
+        x={p.x}
+        y={p.y}
+        width={p.w}
+        height={p.h}
+        rx={p.rx}
+        stroke-width={p.stroke ? (p.sw ?? 1) : undefined}
+        class:list={[p.fill ? `f-${p.fill}` : 'f-none', p.stroke && `s-${p.stroke}`]}
+      />
+    );
+  }
+  if (p.k === 'img') {
+    if (wire) {
+      const { x, y, w, h } = p;
+      return (
+        <>
+          <rect class="w-outline" x={x} y={y} width={w} height={h} />
+          <path class="w-cross" d={`M${x} ${y}L${x + w} ${y + h}M${x + w} ${y}L${x} ${y + h}`} />
+        </>
+      );
+    }
+    return (
+      <image
+        href={p.src}
+        x={p.x}
+        y={p.y}
+        width={p.w}
+        height={p.h}
+        preserveAspectRatio="xMidYMid slice"
+      />
+    );
+  }
+  if (p.k === 'path') {
+    const mode = wire ? (p.wire ?? 'keep') : 'keep';
+    if (mode === 'hide') return null;
+    if (mode === 'outline') return <path class="w-line" d={p.d} />;
+    return (
+      <path
+        d={p.d}
+        stroke-width={p.stroke ? (p.sw ?? 1) : undefined}
+        stroke-linejoin="round"
+        class:list={[
+          p.fill && mode === 'keep' ? `f-${p.fill}` : 'f-none',
+          p.stroke && (mode === 'soft' ? 's-blueSoft' : `s-${p.stroke}`),
+          p.flow && 'anim-flow',
+        ]}
+      />
+    );
+  }
+  if (wire) return null;
+  return <circle cx={p.cx} cy={p.cy} r={p.r} class={`f-${p.fill}`} />;
+})}
+
+<style>
+  /* Surfaces inside a drawn screen */
+  .f-none {
+    fill: none;
+  }
+  .f-ground {
+    fill: var(--color-screen-ground);
+  }
+  .f-panel {
+    fill: var(--color-screen-panel);
+  }
+  .f-line {
+    fill: var(--color-screen-line);
+  }
+  .f-track {
+    fill: var(--color-screen-track);
+  }
+  .f-area {
+    fill: var(--color-screen-area);
+  }
+  .f-blue {
+    fill: var(--color-screen-blue);
+  }
+  .f-blueSoft {
+    fill: var(--color-screen-blue-soft);
+  }
+  .f-accent {
+    fill: var(--color-accent);
+  }
+  .f-lineStrong {
+    fill: var(--color-line-strong);
+  }
+  .f-successBg {
+    fill: color-mix(in srgb, var(--color-success) 14%, var(--color-panel));
+  }
+  .f-warningBg {
+    fill: color-mix(in srgb, var(--color-warning) 14%, var(--color-panel));
+  }
+
+  .s-line {
+    stroke: var(--color-screen-line);
+  }
+  .s-accent {
+    stroke: var(--color-accent);
+  }
+  .s-lineStrong {
+    stroke: var(--color-line-strong);
+  }
+  .s-blueSoft {
+    stroke: var(--color-screen-blue-soft);
+  }
+
+  /* Text inside a drawn screen */
+  .t-ink {
+    fill: var(--color-ink);
+  }
+  .t-muted {
+    fill: var(--color-ink-muted);
+  }
+  .t-quiet {
+    fill: var(--color-ink-quiet);
+  }
+  .t-white {
+    fill: var(--color-white);
+  }
+  .t-accentSoft {
+    fill: var(--color-accent-hover);
+  }
+  .t-link {
+    fill: var(--color-link);
+  }
+  .t-success {
+    fill: var(--color-success);
+  }
+  .t-warning {
+    fill: var(--color-warning);
+  }
+
+  /* Wireframe */
+  .w-fill {
+    fill: var(--color-wire-fill);
+  }
+  .w-rule {
+    fill: var(--color-wire-rule);
+  }
+  .w-outline {
+    fill: none;
+    stroke: var(--color-wire-line);
+    stroke-width: 1.5;
+    stroke-dasharray: 7 6;
+  }
+  .w-cross {
+    fill: none;
+    stroke: var(--color-wire-rule);
+    stroke-width: 1.5;
+  }
+  .w-line {
+    fill: none;
+    stroke: var(--color-wire-line);
+  }
+</style>

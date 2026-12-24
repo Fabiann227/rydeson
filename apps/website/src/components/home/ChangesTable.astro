@@ -1,0 +1,115 @@
+---
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * "What changes for you": four pairs of today and after. A list rather than a table, so each
+ * pair reads as one item; the column heads are visual only, and each half carries its own
+ * hidden prefix for assistive technology. Two columns from 768 px, stacked pairs below.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const h = useTranslations(locale).home;
+---
+
+<div class="changes">
+  <div class="heads" aria-hidden="true">
+    <div class="before">{h.changesBefore}</div>
+    <div class="after">{h.changesAfter}</div>
+  </div>
+  <ul class="rows" role="list">
+    {h.changes.map((change) => (
+      <li class="row">
+        <p class="before">
+          <span class="sr-only">{h.changesBefore}: </span>
+          {change.before}
+        </p>
+        <p class="after">
+          <span class="sr-only">{h.changesAfter}: </span>
+          {change.after}
+        </p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .heads {
+    display: none;
+  }
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .row {
+    border-top: 1px solid var(--color-line);
+  }
+  .row p {
+    margin: 0;
+  }
+  .row .before {
+    padding: 1.125rem 0 0.375rem;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--color-ink-muted);
+  }
+  .row .after {
+    padding: 0 0 1.125rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+  }
+
+  @media (width >= 48rem) {
+    .changes {
+      overflow: hidden;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-xl);
+    }
+    .heads,
+    .row {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+    }
+    .heads {
+      border-bottom: 1px solid var(--color-line);
+      font-size: 1rem;
+    }
+    .heads > div {
+      padding: 1.125rem 1.75rem;
+    }
+    .heads .before {
+      color: var(--color-ink-muted);
+    }
+    .heads .after {
+      color: var(--color-accent);
+    }
+    .rows {
+      border-bottom: 0;
+    }
+    .row:first-child {
+      border-top: 0;
+    }
+    .heads .after,
+    .row .after {
+      border-left: 1px solid var(--color-line);
+      background: color-mix(in srgb, var(--color-accent) 7%, var(--color-ground-deep));
+    }
+    .row .before,
+    .row .after {
+      padding: 1.875rem 1.75rem;
+    }
+    .row .before {
+      font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    }
+    .row .after {
+      font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+    }
+  }
+</style>

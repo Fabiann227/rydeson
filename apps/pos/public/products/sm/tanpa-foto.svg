@@ -3,16 +3,18 @@
   Takar POS — the tile shown where a product has no photograph.
   Specified in docs/products/pos/04-ui-plan.md, section 10.4.
 
-  The two colours are the literal values of the pos-photo-frame token (rds-blue-100) and of
-  the mark it carries (rds-blue-700). A file served through an img element cannot read a
-  custom property from the page, so they cannot be tokens here; if those tokens change,
-  change this file in the same commit. (XML comments may not contain a double hyphen, which
-  is why the token names are written without their prefix.)
+  The two colours are the literal values of the pos-photo-frame token (rds-panel-raised) and
+  of the mark it carries (rds-wire-line, the dashed line of the foundation's wireframes), as
+  revised for the dark foundation on 2026-12-25. A file served through an img element cannot
+  read a custom property from the page, so they cannot be tokens here; if those tokens
+  change, change this file in the same commit. (XML comments may not contain a double
+  hyphen, which is why the token names are written without their prefix.)
 
   This is the 144 px copy. Its 45° mark is drawn at stroke-width 8 so that it still reads
-  once the product tile clips it to a 72 px circle.
+  at the 40 px circle of a product row; a product tile on a high-density screen takes the
+  440 px file instead.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="presentation">
-  <rect width="440" height="440" fill="#E3E9F5" />
-  <line x1="0" y1="440" x2="440" y2="0" stroke="#33508C" stroke-width="8" />
+  <rect width="440" height="440" fill="#111C31" />
+  <line x1="0" y1="440" x2="440" y2="0" stroke="#3E5F96" stroke-width="8" />
 </svg>

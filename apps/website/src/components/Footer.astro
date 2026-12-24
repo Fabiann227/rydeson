@@ -5,6 +5,7 @@ import { site } from '../config/site';
 import { path, servicePath, useTranslations } from '../i18n';
 import type { Locale, RouteKey } from '../i18n';
 
+/** Site footer (artboards "Footer, desktop" and "Footer, mobile"). */
 interface Props {
   locale: Locale;
 }
@@ -25,122 +26,211 @@ const { email, whatsapp } = site.contact;
 const year = new Date().getFullYear();
 ---
 
-<footer class="shell pb-10">
-  <div class="grid gap-10 rounded-panel bg-surface p-8 shadow-rest md:grid-cols-12 md:p-12">
-    <div class="md:col-span-4">
-      <Logo size={40} />
-      <p class="mt-5 max-w-sm text-ink-muted">{t.footer.description}</p>
-      <p class="mt-5 font-extrabold">{site.tagline}</p>
+<footer class="site-footer">
+  <div class="frame inner">
+    <div class="columns">
+      <div class="about">
+        <Logo size={44} wordmark={24} />
+        <p class="description">{t.footer.description}</p>
+        <p lang="en" class="tagline">
+          {site.tagline}
+        </p>
+      </div>
+
+      <nav aria-labelledby="footer-pages">
+        <h2 id="footer-pages" class="heading">
+          {t.footer.sitemap}
+        </h2>
+        <ul>
+          {pages.map((page) => (
+            <li>
+              <a href={path(page.key, locale)} class="entry link-plain">
+                {page.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="heading">{t.footer.services}</h2>
+        <ul>
+          {services.map((service) => (
+            <li>
+              <a href={servicePath(service.id, locale)} class="entry link-plain">
+                {service.data.title[locale]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="heading">{t.footer.connect}</h2>
+        <ul>
+          <li>
+            <a
+              href={site.social.instagram.url}
+              target="_blank"
+              rel="noopener"
+              class="entry link-plain"
+            >
+              {`Instagram ${site.social.instagram.handle}`}
+              <span class="sr-only"> ({t.common.opensInNewTab})</span>
+            </a>
+          </li>
+          {email && (
+            <li>
+              <a href={`mailto:${email}`} class="entry link-plain">
+                {email}
+              </a>
+            </li>
+          )}
+          {whatsapp && (
+            <li>
+              <a
+                href={`https://wa.me/${whatsapp}`}
+                target="_blank"
+                rel="noopener"
+                class="entry link-plain"
+              >
+                WhatsApp
+                <span class="sr-only"> ({t.common.opensInNewTab})</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
     </div>
 
-    <nav aria-label={t.nav.footerLabel} class="md:col-span-2">
-      <h2 class="label text-ink-subtle">{t.footer.sitemap}</h2>
-      <ul class="mt-3">
-        {pages.map((page) => (
-          <li>
-            <a href={path(page.key, locale)} class="entry">
-              {page.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    <div class="md:col-span-3">
-      <h2 class="label text-ink-subtle">{t.footer.services}</h2>
-      <ul class="mt-3">
-        {services.map((service) => (
-          <li>
-            <a href={servicePath(service.id, locale)} class="entry">
-              {service.data.title[locale]}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <div class="legal">
+      <span class="copyright">{`© ${year} ${site.fullName}. ${t.footer.rights}`}</span>
+      <!-- Shown by the script below; without JavaScript nothing on the site needs pausing. -->
+      <button
+        type="button"
+        class="control"
+        data-motion-toggle
+        data-label-pause={t.footer.pauseMotion}
+        data-label-play={t.footer.playMotion}
+        aria-pressed="false"
+        hidden
+      >
+        {t.footer.pauseMotion}
+      </button>
+      <a href="#top" class="control link-plain">
+        {t.footer.backToTop}
+      </a>
     </div>
-
-    <div class="md:col-span-3">
-      <h2 class="label text-ink-subtle">{t.footer.connect}</h2>
-      <ul class="mt-3">
-        <li>
-          <a href={site.social.instagram.url} rel="noopener" class="entry">
-            {`Instagram ${site.social.instagram.handle}`}
-          </a>
-        </li>
-        {email && (
-          <li>
-            <a href={`mailto:${email}`} class="entry">
-              {email}
-            </a>
-          </li>
-        )}
-        {whatsapp && (
-          <li>
-            <a href={`https://wa.me/${whatsapp}`} rel="noopener" class="entry">
-              WhatsApp
-            </a>
-          </li>
-        )}
-      </ul>
-    </div>
-  </div>
-
-  <div class="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-2 text-sm">
-    <p class="text-ink-muted">{`© ${year} ${site.fullName}. ${t.footer.rights}`}</p>
-    <!-- Shown by the script below; without JavaScript nothing on the site needs pausing by hand. -->
-    <button type="button" class="motion" data-motion-toggle aria-pressed="false" hidden>
-      <span aria-hidden="true" class="motion-mark"></span>
-      {t.footer.pauseMotion}
-    </button>
   </div>
 </footer>
 
 <style>
+  .site-footer {
+    position: relative;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-ground-deep);
+    color: var(--color-white);
+  }
+
+  .inner {
+    padding-top: 3.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .columns {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .description {
+    margin: 0;
+    max-width: 21.25rem;
+    font-size: 1rem;
+    color: var(--color-ink-quiet);
+  }
+  .tagline {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .heading {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
   .entry {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    color: var(--color-ink-muted);
-    transition: color var(--rds-duration-fast) var(--ease-out);
-  }
-  .entry:hover {
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+    font-size: 1rem;
+    color: var(--color-white);
+    overflow-wrap: anywhere;
   }
 
-  .motion {
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 2rem;
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: var(--text-small);
+    color: var(--color-ink-quiet);
+  }
+  .copyright {
+    flex-basis: 100%;
+  }
+  .control {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
     min-height: 2.75rem;
-    padding-inline: 1rem;
-    border-radius: 9999px;
-    background: var(--color-surface);
-    font-weight: 700;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
     cursor: pointer;
-    box-shadow: var(--shadow-rest);
   }
-  .motion[hidden] {
+  .control[hidden] {
     display: none;
   }
-  .motion[aria-pressed='true'] {
-    background: var(--color-navy);
-    color: var(--color-white);
-  }
 
-  /* Two bars while motion runs, a triangle once it is paused. */
-  .motion-mark {
-    width: 0.625rem;
-    height: 0.75rem;
-    border-inline: 0.1875rem solid currentColor;
+  @media (width >= 48rem) {
+    .inner {
+      padding-top: 4.5rem;
+    }
+    .columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .about {
+      grid-column: 1 / -1;
+    }
+    .copyright {
+      flex-basis: auto;
+      margin-right: auto;
+    }
   }
-  .motion[aria-pressed='true'] .motion-mark {
-    width: 0;
-    height: 0;
-    border-block: 0.375rem solid transparent;
-    border-inline: 0.625rem solid currentColor;
-    border-inline-end-width: 0;
+  @media (width >= 64rem) {
+    .columns {
+      grid-template-columns: minmax(0, 4.4fr) minmax(0, 2fr) minmax(0, 2.4fr) minmax(0, 2.6fr);
+    }
+    .about {
+      grid-column: auto;
+    }
   }
 </style>
 
@@ -149,14 +239,18 @@ const year = new Date().getFullYear();
   const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
   if (toggle) {
     const root = document.documentElement;
-    const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.motion === 'off'));
+    const sync = () => {
+      const paused = root.dataset.motion === 'off';
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.textContent = (paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? '';
+    };
 
     toggle.addEventListener('click', () => {
-      const paused = root.dataset.motion !== 'off';
-      if (paused) root.dataset.motion = 'off';
+      const pause = root.dataset.motion !== 'off';
+      if (pause) root.dataset.motion = 'off';
       else delete root.dataset.motion;
       try {
-        if (paused) localStorage.setItem('rydeson:motion', 'off');
+        if (pause) localStorage.setItem('rydeson:motion', 'off');
         else localStorage.removeItem('rydeson:motion');
       } catch {
         // Storage can be blocked; the choice then lasts for this page only.

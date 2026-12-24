@@ -5,17 +5,19 @@
     The seeded attendance placeholder (FR-54, architecture 10.4 item 2). It is deliberately
     not a portrait, a silhouette or a camera glyph: a screenshot of the attendance screen must
     not be mistakable for a photograph of a person, so the artwork says what it is instead.
-    Colours are the RYDESON navy and cyan from packages/design-tokens.
+    Colours are the literal values of rds-panel, rds-lilac (everything simulated) and rds-text
+    from packages/design-tokens, as revised for the dark foundation on 2026-12-25; an image
+    file cannot read a custom property, so change this file if those tokens change.
   -->
-  <rect width="240" height="240" fill="#0B1424" />
-  <g fill="none" stroke="#40C5EE" stroke-width="3">
+  <rect width="240" height="240" fill="#0C1424" />
+  <g fill="none" stroke="#D99AE8" stroke-width="3">
     <rect x="16" y="16" width="208" height="208" rx="8" stroke-dasharray="12 8" />
     <path d="M60 180 L120 96 L180 180" stroke-linecap="round" stroke-linejoin="round" />
   </g>
-  <g fill="#40C5EE" font-family="Nunito Sans, system-ui, sans-serif" text-anchor="middle">
+  <g fill="#D99AE8" font-family="Instrument Sans, system-ui, sans-serif" text-anchor="middle">
     <text x="120" y="64" font-size="22" font-weight="700" letter-spacing="1.5">FOTO</text>
     <text x="120" y="92" font-size="22" font-weight="700" letter-spacing="1.5">SIMULASI</text>
   </g>
-  <text x="120" y="212" fill="#FFFFFF" font-family="Nunito Sans, system-ui, sans-serif"
+  <text x="120" y="212" fill="#F1F5FC" font-family="Instrument Sans, system-ui, sans-serif"
         font-size="13" text-anchor="middle">Tidak ada gambar yang disimpan</text>
 </svg>

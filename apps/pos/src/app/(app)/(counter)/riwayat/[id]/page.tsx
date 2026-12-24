@@ -45,7 +45,7 @@ export default async function HistoryDetailPage({
   return (
     <>
       <CounterHeading screen={messages.sales.historyTitle} branchName={actor.branchName} />
-      <div className="bg-surface border-line m-4 mt-0 max-w-xl border p-4">
+      <div className="bg-surface border-line m-4 mt-0 max-w-xl border rounded-card p-4">
         <p className="mb-3 print:hidden">
           <Link href={backHref} className="pos-link inline-flex min-h-12 items-center">
             {messages.sales.backToList}

@@ -100,7 +100,7 @@ export function ReportView({
       {/* Block 6 of 12, the figures that make it up 6 of 12 beside it (plan 13.10 item 4). */}
       <div className="grid gap-6 md:grid-cols-12">
         <div className="bg-block text-on-block rounded-sheet shadow-block p-5 md:col-span-6 md:p-7">
-          <p className="text-block-label tracking-label text-xs font-bold uppercase">{text.net}</p>
+          <p className="text-block-label text-sm font-semibold">{text.net}</p>
           <p className="pos-num mt-2 text-4xl leading-tight">{money(totals.netSalesAmount)}</p>
           <p className="bg-block-chip text-block-label mt-3 inline-block rounded-full px-3 py-1 text-sm">
             {rangeText}

@@ -1,0 +1,489 @@
+---
+import StatusTag from '../StatusTag.astro';
+import FilterGroup from './FilterGroup.astro';
+import {
+  categories,
+  categoryKeys,
+  projectTypeKeys,
+  projectTypes,
+  statusKeys,
+  statuses,
+} from '../../data/catalog';
+import type { Project } from '../../lib/content';
+import { projectPath, useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * Every entry of the catalog, as a table from 768 px and as a list of short records below it.
+ * Filters by category, project type and status narrow both; the result count above them is a
+ * live region, and the filters are kept in the URL (`?category=&type=&status=`).
+ *
+ * Without scripting the filters stay hidden and every entry is listed.
+ */
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const t = useTranslations(locale);
+const p = t.projects;
+const total = projects.length;
+const count = (test: (project: Project) => boolean) => projects.filter(test).length;
+
+// Every category is offered, as the catalog is organised by them; a type or status is
+// offered only once an entry has it, so no filter can only ever lead to an empty list.
+const groups = [
+  {
+    name: 'category',
+    legend: p.filterCategory,
+    options: [...categoryKeys]
+      .sort((a, b) => categories[a].order - categories[b].order)
+      .map((key) => ({
+        value: key,
+        label: p.categoryShort[key],
+        count: count((project) => project.data.category === key),
+      })),
+  },
+  {
+    name: 'type',
+    legend: p.filterType,
+    options: projectTypeKeys
+      .map((key) => ({
+        value: key,
+        label: projectTypes[key].label[locale],
+        count: count((project) => project.data.projectType === key),
+      }))
+      .filter((option) => option.count > 0),
+  },
+  {
+    name: 'status',
+    legend: p.filterStatus,
+    options: statusKeys
+      .map((key) => ({
+        value: key,
+        label: statuses[key].label[locale],
+        count: count((project) => project.data.status === key),
+      }))
+      .filter((option) => option.count > 0),
+  },
+];
+
+// Count strings for every possible result size, so the script needs no translation logic.
+const countLabels = Array.from({ length: total + 1 }, (_, n) => p.count(n));
+---
+
+<section
+  class="catalog"
+  aria-labelledby="list-title"
+  data-catalog
+  data-count-labels={JSON.stringify(countLabels)}
+>
+  <div class="frame inner">
+    <div class="intro">
+      <h2 class="h-section" id="list-title">
+        {p.listTitle}
+      </h2>
+      <p class="intro-lead">{p.lead}</p>
+    </div>
+
+    <div class="filters" data-filters hidden>
+      <FilterGroup
+        name={groups[0]!.name}
+        legend={groups[0]!.legend}
+        all={p.all}
+        total={total}
+        options={groups[0]!.options}
+      />
+      <div class="filters-row">
+        {groups.slice(1).map((group) => (
+          <FilterGroup
+            name={group.name}
+            legend={group.legend}
+            all={p.all}
+            total={total}
+            options={group.options}
+          />
+        ))}
+      </div>
+    </div>
+
+    <p class="count" role="status" data-count>
+      {p.count(total)}
+    </p>
+
+    <div class="table-wrap" role="region" aria-labelledby="list-title" tabindex="0">
+      <table>
+        <caption class="sr-only">{p.listLabel}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-app">
+              {p.listApp}
+            </th>
+            <th scope="col" class="col-status">
+              {p.detail.status}
+            </th>
+            <th scope="col" class="col-demo">
+              {p.listDemo}
+            </th>
+            <th scope="col" class="col-category">
+              {p.detail.category}
+            </th>
+            <th scope="col" class="col-type">
+              {p.detail.type}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {projects.map((project) => {
+            const { name, category, projectType, status, demoUrl } = project.data;
+            return (
+              <tr data-entry data-category={category} data-type={projectType} data-status={status}>
+                <th scope="row">
+                  <a href={projectPath(project.id, locale)} class="link-plain name">
+                    {name}
+                  </a>
+                </th>
+                <td>
+                  <StatusTag status={status} locale={locale} />
+                </td>
+                <td>
+                  {demoUrl ? (
+                    <a href={demoUrl} target="_blank" rel="noopener" class="demo">
+                      {t.common.liveDemo}
+                      <span class="sr-only">{`${p.forApp(name)} (${t.common.opensInNewTab})`}</span>
+                    </a>
+                  ) : (
+                    <span class="no-demo">{t.common.demoUnavailable}</span>
+                  )}
+                </td>
+                <td>{categories[category].label[locale]}</td>
+                <td>{projectTypes[projectType].label[locale]}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="records" aria-label={p.listLabel}>
+      {projects.map((project) => {
+        const { name, category, projectType, status, demoUrl } = project.data;
+        return (
+          <li data-entry data-category={category} data-type={projectType} data-status={status}>
+            <a href={projectPath(project.id, locale)} class="link-plain name">
+              {name}
+            </a>
+            <dl>
+              <div>
+                <dt>{p.detail.status}</dt>
+                <dd>
+                  <StatusTag status={status} locale={locale} />
+                </dd>
+              </div>
+              <div>
+                <dt>{p.listDemo}</dt>
+                <dd>
+                  {demoUrl ? (
+                    <a href={demoUrl} target="_blank" rel="noopener" class="demo">
+                      {t.common.liveDemo}
+                      <span class="sr-only">{`${p.forApp(name)} (${t.common.opensInNewTab})`}</span>
+                    </a>
+                  ) : (
+                    <span class="no-demo">{t.common.demoUnavailable}</span>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>{p.detail.category}</dt>
+                <dd>{categories[category].label[locale]}</dd>
+              </div>
+              <div>
+                <dt>{p.detail.type}</dt>
+                <dd>{projectTypes[projectType].label[locale]}</dd>
+              </div>
+            </dl>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="empty" data-empty hidden>
+      <p class="empty-title">{p.empty}</p>
+      <p class="empty-hint">{p.emptyHint}</p>
+      <button type="button" class="btn btn-secondary" data-reset>
+        {p.reset(total)}
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .intro {
+    display: grid;
+    gap: 1rem;
+  }
+  .intro-lead {
+    margin: 0;
+    max-width: 37.5rem;
+    color: var(--color-ink-muted);
+  }
+
+  .filters {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  .filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+  }
+
+  .count {
+    margin: 1.5rem 0 1rem;
+    font-weight: 600;
+  }
+
+  /* Rows and records the filters have set aside; with none left, the empty state stands alone. */
+  [data-entry][hidden],
+  [data-none] .table-wrap,
+  [data-none] .records {
+    display: none;
+  }
+
+  .name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  .demo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .no-demo {
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+
+  /* Phones: one short record per application. */
+  .table-wrap {
+    display: none;
+  }
+  .records {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .records li {
+    padding: 0.875rem 0 1rem;
+    border-top: 1px solid var(--color-line-strong);
+  }
+  .records dl {
+    margin: 0.25rem 0 0;
+  }
+  .records dl div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 2rem;
+  }
+  .records dt {
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+  .records dd {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .empty {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--color-line-strong);
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+  .empty[hidden] {
+    display: none;
+  }
+  .empty-title {
+    margin: 0;
+    max-width: 35rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .empty-hint {
+    margin: 0.75rem 0 1.5rem;
+    color: var(--color-ink-muted);
+  }
+
+  @media (width >= 48rem) {
+    .inner {
+      padding-top: 7rem;
+      padding-bottom: 6rem;
+    }
+    .intro {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4rem;
+    }
+    .intro-lead {
+      align-self: end;
+    }
+    .filters {
+      margin-top: 3.5rem;
+    }
+    .count {
+      margin-top: 2rem;
+    }
+
+    .records {
+      display: none;
+    }
+    .table-wrap {
+      display: block;
+      position: relative;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      min-width: 40rem;
+    }
+    thead th {
+      padding: 0 1.25rem 0.75rem 0;
+      font-size: var(--text-small);
+      font-weight: 600;
+      color: var(--color-ink-muted);
+      text-align: left;
+    }
+    .col-app {
+      width: 30%;
+    }
+    .col-status {
+      width: 16%;
+    }
+    .col-demo {
+      width: 18%;
+    }
+    .col-category {
+      width: 23%;
+    }
+    .col-type {
+      width: 13%;
+    }
+    tbody th,
+    tbody td {
+      padding: 1.125rem 1.25rem 1.125rem 0;
+      border-top: 1px solid var(--color-line);
+      vertical-align: middle;
+      line-height: 1.4;
+      text-align: left;
+      font-weight: 400;
+      font-size: 1rem;
+    }
+    tbody th .name {
+      font-size: 1.1875rem;
+    }
+
+    .empty {
+      padding: 4rem 0;
+    }
+    .empty-title {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<script>
+  for (const catalog of document.querySelectorAll<HTMLElement>('[data-catalog]')) {
+    const groups = [...catalog.querySelectorAll<HTMLElement>('[data-filter-group]')];
+    const entries = [...catalog.querySelectorAll<HTMLElement>('[data-entry]')];
+    const count = catalog.querySelector<HTMLElement>('[data-count]')!;
+    const empty = catalog.querySelector<HTMLElement>('[data-empty]')!;
+    const reset = catalog.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const countLabels: string[] = JSON.parse(catalog.dataset.countLabels ?? '[]');
+
+    // One current value per group, read from and written to the URL.
+    const params = new URLSearchParams(location.search);
+    const chosen = new Map<string, string>();
+    for (const group of groups) {
+      const name = group.dataset.filterGroup!;
+      const offered = [...group.querySelectorAll<HTMLButtonElement>('[data-value]')].map(
+        (button) => button.dataset.value,
+      );
+      const value = params.get(name) ?? 'all';
+      chosen.set(name, offered.includes(value) ? value : 'all');
+    }
+
+    const apply = () => {
+      let visible = 0;
+      for (const entry of entries) {
+        const show = [...chosen].every(
+          ([name, value]) => value === 'all' || entry.dataset[name] === value,
+        );
+        entry.hidden = !show;
+        // Table rows and records describe the same entries; count each entry once.
+        if (show && entry.tagName === 'LI') visible += 1;
+      }
+      for (const group of groups) {
+        const value = chosen.get(group.dataset.filterGroup!);
+        for (const button of group.querySelectorAll<HTMLButtonElement>('[data-value]')) {
+          button.setAttribute('aria-pressed', String(button.dataset.value === value));
+        }
+      }
+      count.textContent = countLabels[visible] ?? String(visible);
+      empty.hidden = visible > 0;
+      catalog.toggleAttribute('data-none', visible === 0);
+
+      const url = new URL(location.href);
+      for (const [name, value] of chosen) {
+        if (value === 'all') url.searchParams.delete(name);
+        else url.searchParams.set(name, value);
+      }
+      history.replaceState(null, '', url);
+    };
+
+    for (const group of groups) {
+      const name = group.dataset.filterGroup!;
+      for (const button of group.querySelectorAll<HTMLButtonElement>('[data-value]')) {
+        button.addEventListener('click', () => {
+          chosen.set(name, button.dataset.value ?? 'all');
+          apply();
+        });
+      }
+    }
+
+    // The reset button disappears with the empty state, so focus moves to the first filter.
+    reset.addEventListener('click', () => {
+      for (const name of chosen.keys()) chosen.set(name, 'all');
+      apply();
+      catalog.querySelector<HTMLButtonElement>('[data-value="all"]')?.focus();
+    });
+
+    catalog.querySelector<HTMLElement>('[data-filters]')!.hidden = false;
+    apply();
+  }
+</script>

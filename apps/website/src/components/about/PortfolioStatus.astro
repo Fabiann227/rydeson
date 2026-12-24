@@ -1,0 +1,108 @@
+---
+import StatusTag from '../StatusTag.astro';
+import { getProjects } from '../../lib/content';
+import { path, projectPath, useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * Where the company stands, stated plainly: a short note beside every catalog entry with its
+ * real status, straight from the projects collection. Each name links to its detail page.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const a = t.about;
+const projects = await getProjects();
+---
+
+<section class="band" aria-labelledby="status-title">
+  <div class="frame inner">
+    <div class="split">
+      <div>
+        <h2 id="status-title" class="h-section title">
+          {a.statusTitle}
+        </h2>
+        <p class="body">{a.statusBody}</p>
+        <a href={path('projects', locale)} class="link-action catalog">
+          {t.common.allProjects}
+        </a>
+      </div>
+      {projects.length > 0 && (
+        <ul class="list" aria-label={a.statusListLabel}>
+          {projects.map((project) => (
+            <li class="row">
+              <a href={projectPath(project.id, locale)} class="name">
+                {project.data.name}
+              </a>
+              <StatusTag status={project.data.status} locale={locale} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner {
+    padding-top: 4.5rem;
+    padding-bottom: 4rem;
+  }
+  .split {
+    display: grid;
+    gap: 2rem;
+  }
+  .title {
+    font-size: clamp(var(--text-section-sm), 3.2vw, 2.875rem);
+  }
+  .body {
+    margin: 1.25rem 0 0.75rem;
+    max-width: 30rem;
+    color: var(--color-ink-muted);
+  }
+  .catalog {
+    font-size: 1.0625rem;
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.125rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .name:hover {
+    color: var(--color-link);
+  }
+
+  @media (width >= 48rem) {
+    .inner {
+      padding-top: 8rem;
+      padding-bottom: 7rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4.5rem;
+    }
+  }
+</style>

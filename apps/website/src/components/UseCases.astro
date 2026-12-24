@@ -1,0 +1,356 @@
+---
+import { Image } from 'astro:assets';
+import { projectPath, useTranslations } from '../i18n';
+import type { Locale } from '../i18n';
+import ScreenPanel from './home/ScreenPanel.astro';
+import Drawing from './home/drawings/Drawing.astro';
+import { useCaseDrawings } from './home/drawings/content';
+import { appScreen } from './home/drawings/screens';
+import { findShot } from './home/shots';
+import type { CatalogShot } from './home/shots';
+
+/**
+ * The industries block (artboards "UseCases" and "UseCasesMobile"): four kinds of business, each
+ * with its situation, what RYDESON builds for it, the aim, and a screen. Shared by the home page
+ * and the services page; it brings no heading or section of its own, so it fits under any h2.
+ *
+ * Screens: real catalog screenshots where RYDESON has built that kind of system (Takar POS for
+ * retail, Rydesea for logistics), drawings of an example otherwise. Every one is framed with
+ * the lilac "Fictional data" tag.
+ *
+ * Without JavaScript all four panels show one after another, each under its own heading, and
+ * the tab buttons stay hidden. With it, the buttons switch one panel at a time.
+ */
+interface Props {
+  locale: Locale;
+  /** Prefix for element ids, if the block appears twice on one page. */
+  id?: string;
+}
+
+const { locale, id = 'use-cases' } = Astro.props;
+const u = useTranslations(locale).home.useCases;
+const drawn = useCaseDrawings(locale);
+
+type Visual =
+  { kind: 'shot'; found: CatalogShot } | { kind: 'drawing'; prims: ReturnType<typeof appScreen> };
+
+const clinic: Visual = {
+  kind: 'drawing',
+  prims: appScreen(drawn.clinic.copy, drawn.clinic.columns),
+};
+const professional: Visual = {
+  kind: 'drawing',
+  prims: appScreen(drawn.professional.copy, drawn.professional.columns),
+};
+
+async function shotOr(slug: string, file: string, fallback: Visual): Promise<Visual> {
+  const found = await findShot(slug, file);
+  return found ? { kind: 'shot', found } : fallback;
+}
+
+// Same order as `u.items`.
+const visuals: Visual[] = [
+  await shotOr('point-of-sale', 'kasir', clinic),
+  clinic,
+  await shotOr('rydesea', 'dasbor', professional),
+  professional,
+];
+const items = u.items.map((item, i) => ({ ...item, visual: visuals[i]!, index: i }));
+---
+
+<div class="use-cases" data-use-cases>
+  <div class="tabs" role="group" aria-label={u.label} data-tabs hidden>
+    {items.map((item) => (
+      <button
+        type="button"
+        class="tab"
+        data-tab={item.index}
+        aria-pressed={item.index === 0 ? 'true' : 'false'}
+        aria-controls={`${id}-${item.index}`}
+      >
+        {item.name}
+      </button>
+    ))}
+  </div>
+
+  {items.map((item) => (
+    <div class="panel" id={`${id}-${item.index}`} data-panel={item.index}>
+      <div class="copy">
+        <h3 class="name" data-name>
+          {item.name}
+        </h3>
+        <dl>
+          <div>
+            <dt>{u.situation}</dt>
+            <dd class="situation">{item.situation}</dd>
+          </div>
+          <div>
+            <dt>{u.build}</dt>
+            <dd>
+              <ul class="builds" role="list">
+                {item.build.map((thing) => (
+                  <li>
+                    <svg aria-hidden="true" width="16" height="13" viewBox="0 0 16 13">
+                      <path d="M2 7l4 4 8-9" />
+                    </svg>
+                    <span>{thing}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>{u.aim}</dt>
+            <dd class="aim">{item.aim}</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="visual">
+        {item.visual.kind === 'shot' ? (
+          <ScreenPanel
+            class="bleed"
+            label={`${item.visual.found.project.data.name} · ${item.visual.found.shot.label?.[locale] ?? item.name}`}
+            href={projectPath(item.visual.found.project.id, locale)}
+            tag={u.fictional}
+          >
+            <Image
+              class="shot"
+              src={item.visual.found.shot.src}
+              alt={item.visual.found.shot.alt[locale]}
+              widths={[480, 720, 960, 1280]}
+              sizes="(width >= 75rem) 740px, (width >= 64rem) 62vw, 100vw"
+            />
+          </ScreenPanel>
+        ) : (
+          <ScreenPanel class="bleed" label={u.drawing} tag={u.fictional}>
+            <Drawing
+              class="drawn"
+              prims={item.visual.prims}
+              narrow={{ x: 205, y: 10, w: 600, h: 450 }}
+              label={item.screen}
+            />
+          </ScreenPanel>
+        )}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.375rem;
+  }
+  .tabs[hidden] {
+    display: none;
+  }
+  .tab {
+    min-height: 44px;
+    padding: 0 0.875rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-ink-muted);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+  .tab:hover {
+    color: var(--color-ink);
+  }
+  .tab[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-panel-raised);
+    color: var(--color-ink);
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  /* On phones the screen comes first once the tabs work, as in the mobile artboard. */
+  .enhanced .panel {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  /* Without JavaScript the panels follow one another. */
+  .panel + .panel {
+    margin-top: 2.5rem;
+  }
+  .enhanced .panel + .panel {
+    margin-top: 0;
+  }
+  .name {
+    margin: 0 0 1rem;
+    font-size: var(--text-item-sm);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: var(--tracking-item);
+  }
+  .enhanced .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+  }
+  dt {
+    font-size: 0.9375rem;
+    color: var(--color-ink-muted);
+  }
+  dd {
+    margin: 0.375rem 0 0;
+  }
+  .situation {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .aim {
+    line-height: 1.4;
+  }
+  .builds {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .builds li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .builds svg {
+    flex: none;
+  }
+  .builds path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.2;
+  }
+
+  .visual :global(.shot) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  @media (width >= 64rem) {
+    .use-cases {
+      overflow: hidden;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-xl);
+    }
+    .tabs {
+      flex-wrap: nowrap;
+      gap: 0;
+      margin: 0;
+    }
+    .tab {
+      flex: 1;
+      min-height: 4.75rem;
+      padding: 0 1.5rem;
+      border: 0;
+      border-bottom: 2px solid var(--color-line);
+      border-radius: 0;
+      font-size: 1.1875rem;
+      font-weight: 600;
+    }
+    .tab + .tab {
+      border-left: 1px solid var(--color-line);
+    }
+    /* The block clips its corners, so the focus ring goes inside the tab. */
+    .tab:focus-visible {
+      outline-offset: -3px;
+    }
+    .tab[aria-pressed='true'] {
+      border-bottom-color: var(--color-accent);
+    }
+    .panel {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 0;
+    }
+    .panel + .panel {
+      margin-top: 0;
+      border-top: 1px solid var(--color-line);
+    }
+    .enhanced .panel + .panel {
+      border-top: 0;
+    }
+    .copy {
+      padding: 2.75rem 1.5rem;
+    }
+    dl {
+      gap: 2rem;
+    }
+    .situation {
+      font-size: 1.625rem;
+    }
+    .visual {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.75rem 0 0 1.5rem;
+      border-left: 1px solid var(--color-line);
+      background: var(--color-ground-deep);
+    }
+    .visual :global(.bleed) {
+      border-right: 0;
+      border-bottom: 0;
+      border-radius: 14px 0 0 0;
+    }
+    .visual :global(.shot) {
+      aspect-ratio: 1120 / 640;
+    }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-use-cases]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const group = root.querySelector<HTMLElement>('[data-tabs]');
+    if (!group || tabs.length === 0) continue;
+
+    const show = (active: number, fade: boolean) => {
+      for (const tab of tabs) {
+        tab.setAttribute('aria-pressed', String(Number(tab.dataset.tab) === active));
+      }
+      for (const panel of panels) {
+        const on = Number(panel.dataset.panel) === active;
+        panel.hidden = !on;
+        if (on && fade) {
+          panel.classList.remove('anim-fade');
+          void panel.offsetWidth;
+          panel.classList.add('anim-fade');
+        }
+      }
+    };
+
+    for (const tab of tabs)
+      tab.addEventListener('click', () => show(Number(tab.dataset.tab), true));
+    root.classList.add('enhanced');
+    group.hidden = false;
+    show(0, false);
+  }
+</script>

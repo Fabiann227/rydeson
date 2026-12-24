@@ -7,8 +7,8 @@ import { LOCALES, type Locale } from '@/messages';
 import { useLocale, useMessages } from './locale-provider';
 
 /**
- * The visible language switch: two toggle buttons on one white pill, the chosen one marked
- * by a navy pill. The choice is stored in a cookie by the server and the page is rendered
+ * The visible language switch: two toggle buttons in one group, the chosen one filled with
+ * the action cyan (dark foundation, 2026-12-25). The choice is stored in a cookie by the server and the page is rendered
  * again in that language. `size` is `lg` in the counter room, where every control is 48 px.
  */
 export function LocaleSwitch({ size = 'md' }: { size?: 'lg' | 'md' }) {

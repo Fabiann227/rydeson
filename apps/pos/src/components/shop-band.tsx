@@ -14,12 +14,12 @@ import { DestinationList } from './destination-list';
 /**
  * The counter shell's band (04-ui-plan.md, 11.1): the shop naming itself, the language
  * switch and the account disclosure in one row, and from 768 px the seven staff
- * destinations in a second row, set on one white pill with a navy pill under the current
- * one (design board `Kasir-B`). Every control in it is at least 48 px tall, the wordmark
- * included, which is what closes QA finding 3.
+ * destinations in a second row, set in one group with a 3 px cyan bar under the current
+ * one. Every control in it is at least 48 px tall, the wordmark included, which is what
+ * closes QA finding 3.
  *
- * The band stands on the ground rather than on a colour of its own: in Etalase the objects
- * float and the ground runs behind them.
+ * The band is a panel with a hairline under it (dark foundation, 2026-12-25), the same as
+ * the office app bar.
  */
 export function ShopBand({
   role,
@@ -51,13 +51,13 @@ export function ShopBand({
 
   return (
     <header
-      className="pos-shop-band relative shrink-0 px-3 pt-2 print:hidden"
+      className="pos-shop-band relative shrink-0 px-3 py-2 print:hidden"
       onKeyDown={onKeyDown}
     >
       <div className="flex min-h-14 flex-wrap items-center gap-x-2 gap-y-1">
         <Link
           href={home}
-          className="focus-inset rounded-control flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-3 px-2 text-lg font-extrabold md:justify-start"
+          className="focus-inset rounded-control flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-3 px-2 text-lg font-semibold md:justify-start"
         >
           {/* A plain <img>: next/image adds an inline style, which the CSP forbids. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,7 +84,7 @@ export function ShopBand({
               type="button"
               aria-expanded={menuOpen}
               aria-controls={menuId}
-              className="btn btn-outline btn-lg shadow-lift md:hidden"
+              className="btn btn-outline btn-lg md:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {messages.shell.menu}
@@ -119,7 +119,7 @@ export function ShopBand({
       <div
         id={menuId}
         hidden={!menuOpen}
-        className="pos-card text-ink absolute inset-x-3 top-full z-40 overflow-hidden md:hidden"
+        className="pos-card pos-popover text-ink absolute inset-x-3 top-full z-40 mt-2 overflow-hidden md:hidden"
       >
         <nav aria-label={messages.counter.navigation}>
           <DestinationList destinations={COUNTER_DESTINATIONS} itemClass="min-h-12" />

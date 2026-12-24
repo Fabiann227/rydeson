@@ -7,8 +7,8 @@ import { isCurrentPath, OFFICE_GROUPS } from './navigation';
 
 /**
  * The owner's index of sixteen menus in six groups (04-ui-plan.md, 11.2): large rounded
- * buttons on the rail's white card, with a navy pill and its soft navy shadow under the
- * current one (design board `Dasbor-B`). No icons, and the groups keep their headings, so
+ * buttons on the rail's panel, the current one raised with a 3 px cyan bar at its left edge
+ * (dark foundation, 2026-12-25). No icons, and the groups keep their headings, so
  * the position of a menu is learnable.
  *
  * The same list is the content of the "Menu" disclosure below 1024 px, where items are 48 px

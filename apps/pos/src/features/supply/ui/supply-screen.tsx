@@ -197,7 +197,7 @@ export async function BranchSupplySection({ rows }: { rows: SupplyBalanceView[] 
   return (
     <section
       aria-labelledby="stok-bahan-cabang"
-      className="bg-surface border-line m-4 mt-0 border p-4"
+      className="bg-surface border-line m-4 mt-0 border rounded-card p-4"
     >
       <h2 id="stok-bahan-cabang" className="text-lg font-semibold">
         {text.branchHeading}

@@ -42,7 +42,7 @@ export function PayButton({
       aria-disabled={!available || undefined}
       aria-describedby={available ? undefined : reasonId}
       onClick={onActivate}
-      className="btn btn-primary btn-lg rounded-tile relative min-w-32 shrink-0 md:mt-3 md:h-16 md:w-full md:text-xl"
+      className="btn btn-primary btn-lg relative min-w-32 shrink-0 md:mt-3 md:h-16 md:w-full md:text-xl"
     >
       {shortLabel ? (
         <>
@@ -54,7 +54,7 @@ export function PayButton({
       )}
       {/* Both conditions in one variant chain: `fine:block` alone outranks `max-md:hidden`,
           and on the narrow bar the hint would then sit on top of the label. */}
-      <kbd className="md:fine:block absolute right-5 hidden rounded-lg px-2 py-1 font-sans text-xs">
+      <kbd className="md:fine:block absolute right-5 hidden rounded-sm px-2 py-1 font-sans text-xs">
         {keyHint}
       </kbd>
     </button>
@@ -64,7 +64,7 @@ export function PayButton({
 /**
  * The foot of the order tray (design board `Kasir-B`): a dashed rule, the one figure that
  * matters set large and tabular, and under it the one button that takes the next step. It
- * is part of the tray's white card from 768 px, and a fixed bottom bar of its own on a
+ * is part of the tray's panel from 768 px, and a fixed bottom bar of its own on a
  * phone, where the left part can be a button that opens the order.
  */
 export function TrayFoot({

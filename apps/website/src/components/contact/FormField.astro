@@ -1,0 +1,47 @@
+---
+/**
+ * One labelled field of the inquiry form: label with its "(required)" or "(optional)" marker,
+ * an optional hint, the control (default slot), and the slot for the inline error the script
+ * fills in. Ids follow `inquiry-<name>`, `-hint` and `-error`; the control must use the same id
+ * and point `aria-describedby` at the hint when there is one (the script adds the error id).
+ */
+interface Props {
+  name: string;
+  label: string;
+  /** "required" or "optional", already translated. */
+  marker: string;
+  hint?: string;
+  /** Span both columns of the form grid. */
+  wide?: boolean;
+}
+
+const { name, label, marker, hint, wide = false } = Astro.props;
+const id = `inquiry-${name}`;
+---
+
+<div class:list={['field', { wide }]}>
+  <label for={id} class="field-label">
+    {label} <span class="field-optional">({marker})</span>
+  </label>
+  {hint && (
+    <p id={`${id}-hint`} class="field-hint hint">
+      {hint}
+    </p>
+  )}
+  <slot />
+  <p id={`${id}-error`} class="field-error error" data-error-for={name} hidden></p>
+</div>
+
+<style>
+  .field {
+    min-width: 0;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .hint,
+  .error {
+    margin: 0;
+    line-height: 1.4;
+  }
+</style>

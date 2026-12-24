@@ -130,7 +130,7 @@ export function ProductBoard({
               onKeyDown={handleSearchKey}
             />
             {query === '' ? (
-              <kbd className="text-ink-muted bg-ground md:fine:block my-3 mr-3 hidden self-center rounded-lg px-2 py-1 font-sans text-xs font-bold">
+              <kbd className="pos-kbd text-ink-muted md:fine:block my-3 mr-3 hidden self-center px-2 py-1 font-sans text-xs font-bold">
                 F2
               </kbd>
             ) : (

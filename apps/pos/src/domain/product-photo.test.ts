@@ -15,9 +15,12 @@ const PLACEHOLDERS = [
   path.join(process.cwd(), 'public', 'products', 'sm', 'tanpa-foto.svg'),
 ];
 
-/** The two values of UI plan §10.4, which the file has to repeat literally. */
-const FRAME = '#E3E9F5';
-const MARK = '#33508C';
+/**
+ * The two values of UI plan §10.4, which the file has to repeat literally: `--rds-panel-raised`
+ * and `--rds-wire-line` since the dark foundation of 2026-12-25.
+ */
+const FRAME = '#111C31';
+const MARK = '#3E5F96';
 
 describe('the no-photograph tile (04-ui-plan.md 10.4)', () => {
   it.each(PLACEHOLDERS)('%s is well-formed XML with no double hyphen in a comment', (file) => {

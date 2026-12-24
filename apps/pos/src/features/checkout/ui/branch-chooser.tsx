@@ -22,7 +22,7 @@ export function BranchChooser({
 }) {
   return (
     <section aria-labelledby="pilih-cabang" className="p-4 pt-0">
-      <div className="border-line bg-surface max-w-2xl border">
+      <div className="border-line bg-surface max-w-2xl border rounded-card overflow-hidden">
         <h2 id="pilih-cabang" className="border-line border-b px-4 py-3 text-xl font-semibold">
           {messages.checkout.chooseBranch}
         </h2>

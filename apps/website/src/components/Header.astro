@@ -4,7 +4,11 @@ import { site } from '../config/site';
 import { htmlLang, otherLocale, path, useTranslations } from '../i18n';
 import type { Locale, Localized, RouteKey } from '../i18n';
 
-/** Site navigation: a frosted pill that floats over the page and stays in reach while scrolling. */
+/**
+ * Site header (artboards "Header, desktop", "Header, mobile, closed", "Mobile menu, open").
+ * Desktop: a panel bar inside the frame; the current page carries a cyan bar under it.
+ * Below 64rem: the logo and a native disclosure, so the menu works without JavaScript.
+ */
 interface Props {
   locale: Locale;
   paths: Localized;
@@ -21,174 +25,223 @@ const items: { key: RouteKey; label: string }[] = [
   { key: 'projects', label: t.nav.projects },
   { key: 'contact', label: t.nav.contact },
 ];
+const homeLabel = `${site.fullName}, ${t.nav.home}`;
 ---
 
-<header class="sticky top-0 z-40 px-3 pt-3 md:px-5 md:pt-4">
-  <div class="bar">
-    <a href={path('home', locale)} class="brand" aria-label={`${site.fullName}, ${t.nav.home}`}>
-      <Logo size={32} />
+<header class="site-header">
+  <div class="frame bar">
+    <a href={path('home', locale)} class="brand link-plain" aria-label={homeLabel}>
+      <Logo size={34} wordmark={20} class="logo-wide" />
+      <Logo size={30} wordmark={18} class="logo-narrow" />
     </a>
 
-    <nav aria-label={t.nav.primaryLabel} class="hidden lg:block">
-      <ul class="flex items-center gap-1">
-        {items.map((item) => (
-          <li>
+    <nav aria-label={t.nav.primaryLabel} class="desktop-nav">
+      {items.map((item) => (
+        <a
+          href={path(item.key, locale)}
+          aria-current={section === item.key ? 'page' : undefined}
+          class="nav-item link-plain"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href={paths[alternate]}
+      hreflang={htmlLang[alternate]}
+      lang={htmlLang[alternate]}
+      class="link-action desktop-only"
+    >
+      {t.nav.switchTo}
+    </a>
+    <a href={path('contact', locale)} class="btn btn-primary btn-sm desktop-only">
+      {t.nav.cta}
+    </a>
+
+    <details class="mobile-menu" data-mobile-menu>
+      <summary class="toggle">
+        <span class="when-closed">{t.nav.menu}</span>
+        <span class="when-open">{t.nav.close}</span>
+      </summary>
+      <div class="sheet">
+        <nav aria-label={t.nav.primaryLabel}>
+          {items.map((item) => (
             <a
               href={path(item.key, locale)}
               aria-current={section === item.key ? 'page' : undefined}
-              class="item"
+              class="sheet-item link-plain"
             >
               {item.label}
+              <span aria-hidden="true" class="sheet-mark" />
             </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    <div class="hidden items-center gap-1 lg:flex">
-      <a
-        href={paths[alternate]}
-        hreflang={htmlLang[alternate]}
-        lang={htmlLang[alternate]}
-        class="item"
-      >
-        {t.nav.switchTo}
-      </a>
-      <a href={path('contact', locale)} class="btn btn-primary ml-2">
-        {t.nav.cta}
-      </a>
-    </div>
-
-    <!-- Small screens: a native disclosure, so the menu works without JavaScript. -->
-    <details class="group lg:hidden" data-mobile-menu>
-      <summary class="toggle">
-        <span class="group-open:hidden">{t.nav.openMenu}</span>
-        <span class="hidden group-open:inline">{t.nav.closeMenu}</span>
-      </summary>
-      <nav aria-label={t.nav.primaryLabel} class="sheet">
-        <ul>
-          {items.map((item) => (
-            <li>
-              <a
-                href={path(item.key, locale)}
-                aria-current={section === item.key ? 'page' : undefined}
-                class="row"
-              >
-                {item.label}
-              </a>
-            </li>
           ))}
-          <li>
-            <a
-              href={paths[alternate]}
-              hreflang={htmlLang[alternate]}
-              lang={htmlLang[alternate]}
-              class="row"
-            >
-              {t.nav.switchTo}
-            </a>
-          </li>
-        </ul>
-        <a href={path('contact', locale)} class="btn btn-primary mt-3 w-full">
+        </nav>
+        <a
+          href={paths[alternate]}
+          hreflang={htmlLang[alternate]}
+          lang={htmlLang[alternate]}
+          class="sheet-lang"
+        >
+          {t.nav.switchTo}
+        </a>
+        <a href={path('contact', locale)} class="btn btn-primary sheet-cta">
           {t.nav.cta}
         </a>
-      </nav>
+      </div>
     </details>
   </div>
 </header>
 
 <style>
-  .bar {
+  .site-header {
     position: relative;
+    z-index: 40;
+    background: var(--color-panel);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-inline: auto;
-    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
-    border: 1px solid var(--color-white);
-    border-radius: 9999px;
-    background: var(--color-glass);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    box-shadow: var(--shadow-rest);
+    gap: 2.5rem;
+    height: 3.4375rem;
   }
 
   .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    margin-right: 0.75rem;
-    border-radius: 9999px;
+    margin-right: auto;
+  }
+  .brand :global(.logo-wide) {
+    display: none;
   }
 
-  .item,
+  .desktop-nav,
+  .desktop-only {
+    display: none;
+  }
+
+  .nav-item {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 4.5rem;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .nav-item[aria-current='page'] {
+    font-weight: 600;
+    border-bottom-color: var(--color-accent);
+  }
+
+  /* ── Phone and tablet: disclosure menu ── */
   .toggle {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    padding-inline: 1rem;
-    border-radius: 9999px;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    transition: background-color var(--rds-duration-base) var(--ease-out);
-  }
-  .item:hover,
-  .item[aria-current='page'],
-  .toggle:hover {
-    background: var(--color-white);
-  }
-  .item[aria-current='page'] {
-    box-shadow: var(--shadow-rest);
-  }
-
-  .toggle {
-    cursor: pointer;
-    list-style: none;
-    background: var(--color-navy);
-    color: var(--color-white);
+    padding: 0 0.75rem;
+    margin-right: -0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .toggle:hover {
-    background: var(--color-navy-800);
+    color: var(--color-link-hover);
   }
-  .toggle::-webkit-details-marker {
+  .when-open,
+  .mobile-menu[open] .when-closed {
     display: none;
   }
+  .mobile-menu[open] .when-open {
+    display: inline;
+  }
 
-  /* The open menu hangs under the pill as its own sheet. */
   .sheet {
     position: absolute;
-    inset-inline: 0;
-    top: calc(100% + 0.5rem);
-    padding: 0.75rem;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-raised);
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: 0.5rem 1.25rem 1.5rem;
+    background: var(--color-panel);
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line-strong);
   }
 
-  .row {
+  .sheet-item {
     display: flex;
     align-items: center;
-    min-height: 3rem;
-    padding-inline: 1rem;
-    border-radius: var(--radius-control);
-    font-size: 1.0625rem;
-    font-weight: 700;
+    justify-content: space-between;
+    min-height: 4rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
-  .row:hover,
-  .row[aria-current='page'] {
-    background: var(--color-surface-muted);
+  .sheet-item[aria-current='page'] {
+    font-weight: 600;
+  }
+  .sheet-mark {
+    width: 1.75rem;
+    height: 4px;
+  }
+  .sheet-item[aria-current='page'] .sheet-mark {
+    background: var(--color-accent);
+  }
+
+  .sheet-lang {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .sheet-cta {
+    display: flex;
+    width: 100%;
+    min-height: 3.25rem;
+    font-size: 1.0625rem;
+  }
+
+  @media (width >= 48rem) {
+    .sheet {
+      padding-inline: 2.5rem;
+    }
   }
 
   @media (width >= 64rem) {
     .bar {
-      width: fit-content;
+      height: 4.4375rem;
+    }
+    .brand :global(.logo-wide) {
+      display: inline-flex;
+    }
+    .brand :global(.logo-narrow) {
+      display: none;
+    }
+    .desktop-nav {
+      display: flex;
+      gap: 2rem;
+      align-self: stretch;
+      margin-block: -1px;
+    }
+    .desktop-only {
+      display: inline-flex;
+    }
+    .mobile-menu {
+      display: none;
     }
   }
 </style>
 
 <script>
-  // Close the mobile menu with Escape, returning focus to its toggle.
+  // Close the menu with Escape and return focus to its toggle.
   const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
   menu?.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.open) {

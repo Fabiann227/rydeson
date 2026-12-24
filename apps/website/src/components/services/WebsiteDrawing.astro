@@ -1,0 +1,114 @@
+---
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * Example screen beside Digital Development: the home page of a fictional coffee shop.
+ * `wide` is the desktop drawing (1120 × 625), `narrow` the phone and tablet one (480 × 400).
+ * The design's photographs are drawn as flat blocks with a cup seen from above, so the
+ * drawing shows no stock imagery. All text comes from i18n.
+ */
+interface Props {
+  locale: Locale;
+  size: 'wide' | 'narrow';
+}
+
+const { locale, size } = Astro.props;
+const w = useTranslations(locale).services.drawings.website;
+const tiles = [48, 310, 572, 834];
+---
+
+{size === 'wide' ? (
+  <svg role="img" aria-label={w.label} viewBox="0 0 1120 625" class="drawing">
+    <rect width="1120" height="625" class="fill-screen-panel" />
+    <text x="48" y="48" font-size="21" font-weight="600" class="fill-ink">
+      {w.brand}
+    </text>
+    <text x="620" y="47" font-size="16" font-weight="500" class="fill-ink-muted">
+      {w.nav.map((item, i) => (
+        <tspan dx={i === 0 ? 0 : 28}>{item}</tspan>
+      ))}
+    </text>
+    <rect x="930" y="22" width="142" height="42" rx="4" class="fill-screen-blue" />
+    <text x="1001" y="49" font-size="16" font-weight="600" text-anchor="middle" class="fill-white">
+      {w.order}
+    </text>
+
+    <text x="48" y="176" font-size="60" font-weight="600" class="fill-ink">
+      {w.headline[0]}
+    </text>
+    <text x="48" y="242" font-size="60" font-weight="600" class="fill-ink">
+      {w.headline[1]}
+    </text>
+    <text x="48" y="290" font-size="18" class="fill-ink-muted">
+      {w.body[0]}
+    </text>
+    <text x="48" y="316" font-size="18" class="fill-ink-muted">
+      {w.body[1]}
+    </text>
+    <rect x="48" y="346" width="150" height="48" rx="4" class="fill-screen-blue" />
+    <text x="123" y="376" font-size="16" font-weight="600" text-anchor="middle" class="fill-white">
+      {w.action}
+    </text>
+
+    <rect x="600" y="88" width="472" height="320" rx="4" class="fill-screen-area" />
+    <circle cx="836" cy="248" r="112" class="fill-wire-rule" />
+    <circle cx="836" cy="248" r="74" class="fill-wire-fill" />
+    <circle cx="836" cy="248" r="58" class="fill-screen-blue-soft" />
+    <rect x="904" y="236" width="44" height="24" rx="12" class="fill-wire-fill" />
+
+    {w.products.map((product, i) => (
+      <g>
+        <rect x={tiles[i]} y="440" width="238" height="130" rx="4" class="fill-screen-area" />
+        <circle cx={tiles[i] + 119} cy="505" r="38" class="fill-wire-rule" />
+        <circle cx={tiles[i] + 119} cy="505" r="24" class="fill-wire-fill" />
+        <text x={tiles[i]} y="598" font-size="17" font-weight="600" class="fill-ink">
+          {product.name}
+        </text>
+        <text
+          x={tiles[i] + 238}
+          y="598"
+          font-size="16"
+          font-weight="500"
+          text-anchor="end"
+          class="fill-ink-muted"
+        >
+          {product.price}
+        </text>
+      </g>
+    ))}
+  </svg>
+) : (
+  <svg role="img" aria-label={w.label} viewBox="0 0 480 400" class="drawing">
+    <rect width="480" height="400" class="fill-screen-panel" />
+    <text x="24" y="42" font-size="21" font-weight="600" class="fill-ink">
+      {w.brand}
+    </text>
+    <text x="456" y="41" font-size="17" font-weight="500" text-anchor="end" class="fill-ink-muted">
+      {w.nav[0]}
+    </text>
+    <text x="24" y="112" font-size="44" font-weight="600" class="fill-ink">
+      {w.headline[0]}
+    </text>
+    <text x="24" y="162" font-size="44" font-weight="600" class="fill-ink">
+      {w.headline[1]}
+    </text>
+    <rect x="24" y="186" width="154" height="46" rx="4" class="fill-screen-blue" />
+    <text x="101" y="215" font-size="17" font-weight="600" text-anchor="middle" class="fill-white">
+      {w.action}
+    </text>
+    <rect x="24" y="256" width="432" height="144" class="fill-screen-area" />
+    <circle cx="240" cy="352" r="88" class="fill-wire-rule" />
+    <circle cx="240" cy="352" r="58" class="fill-wire-fill" />
+    <circle cx="240" cy="352" r="45" class="fill-screen-blue-soft" />
+    <rect x="292" y="342" width="36" height="20" rx="10" class="fill-wire-fill" />
+  </svg>
+)}
+
+<style>
+  .drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -13,14 +13,16 @@ Full reasoning: `docs/design-system/principles.md`. Brand facts: `docs/brand/bra
 
 - Palette: navy `#0B1424`, blue `#4164AD`, purple `#803392`, cyan `#40C5EE`, white. These five
   values are written only in `packages/design-tokens/tokens.css`.
-- Typeface: Nunito Sans.
+- Typefaces: Instrument Sans for every interface (since 2026-12-25); Nunito Sans at weight 300
+  only in the wordmark.
 - Logo: use the supplied artwork from `docs/brand/assets/`. Do not redraw, recolour, stretch,
   rotate, or add effects. Keep clear space of at least half the mark's width on every side.
 - The lime, hot-pink and gold seen in early Instagram posts are not brand colours. Do not use them.
 
 ## Using tokens
 
-- Reference semantic tokens (`surface`, `ink`, `ink-muted`, `line`, `accent`) in components.
+- Reference semantic tokens (`ground`, `panel`, `ink`, `ink-muted`, `line`, `accent`, `link`) in
+  components.
   Reach for a brand primitive only for a deliberate brand moment.
 - Changing or adding a token is a design-system change: update `tokens.css`, the Tailwind
   mapping, and `docs/design-system/tokens.md` together.
@@ -30,27 +32,27 @@ Full reasoning: `docs/design-system/principles.md`. Brand facts: `docs/brand/bra
 
 ## Direction
 
-- `apps/website` carries two related directions, both set out in
-  `docs/design-system/principles.md`. **Panggung** (owner's choice, 2026-11-30) holds everywhere
-  except the home page: real screens as imagery, soft white surfaces with large radii and
-  navy-tinted shadows on a light ground, heavy tight titles, the brand gradient in a few named
-  moments, round pill buttons, and motion that can always be stopped. **Etalase** (owner's
-  choice, 2026-12-03) is the home page only: the same brand and typography, but the visitor is
-  handed something to use — a working miniature of a built application in a tablet frame on a
-  navy slab — and the page is built from solid blocks rather than a gradient stage. Buttons sit
-  on a solid bottom edge and press down; corners are softened rectangles rather than pills;
-  colour is flat navy and blue, with cyan reserved for the navy blocks.
-- Which to reach for: a new home-page block is Etalase; anything on another page is Panggung.
-  The earlier hairline look is retired on both.
-- Website-only values (pastel washes, deepened stops, shadows, large radii, the button edge and
-  the dashed outline) are `--web-*` tokens in `apps/website/src/styles/global.css`, derived from
-  brand tokens with `color-mix()`. They are not shared tokens.
-- Each portfolio app keeps the direction in its own `04-ui-plan.md`. The shared radii (2, 4,
-  8 px) and motion durations in the token package still serve those apps.
-- Cyan is for dark surfaces. On white it fails contrast for text; use blue, or the deepened
-  cyan where the website sets text on a gradient.
-- Every animation honours `prefers-reduced-motion`. On the website it also stops with the pause
-  control in the footer, and content never depends on it.
+- Since 2026-12-25 one dark foundation carries `apps/website`, Takar POS and the Rydesea landing
+  page. It replaces the light directions "Panggung" and "Etalase"; do not restore them. The
+  reference is the Claude Design canvas "RYDESON website redesign", and the reasoning is in
+  `docs/design-system/principles.md`.
+- Near-black navy grounds (`ground`, `ground-deep`) with panels one step lighter, hairlines for
+  structure, and content in a 1200 px frame between two hairline edges. Cyan (`accent`) is the
+  only action colour: primary buttons, the bar under the current page, the focus ring.
+- Lilac marks fictional data and nothing else: every screen that shows demo content carries
+  the lilac "Fictional data" tag.
+- The background pattern is right triangles at the 45 degree angle of the logo's fold
+  (`Pattern.astro` on the website). It gathers in a corner of a hero or closing band and never
+  sits behind text that must be read.
+- Where a design colour has no token, mix tokens with `color-mix()` in the component's own
+  style. Do not add raw hex, and do not add a shared token without updating
+  `docs/design-system/tokens.md`.
+- Each portfolio app keeps its direction in its own `04-ui-plan.md`. Takar POS follows this
+  foundation through its `--pos-*` tokens; Rydesea's dashboard keeps its own palette.
+- Cyan is for dark surfaces. On white it fails contrast for text; light surfaces inside a page
+  (the website's miniature cashier, printed receipts) use navy for text and focus.
+- Every animation honours `prefers-reduced-motion`. On the website and the Rydesea landing
+  page it also stops with "Pause animation" in the footer, and content never depends on it.
 - Icons label an action or clarify a category. If removing the icon loses nothing, remove it.
 
 ## Before calling an interface done

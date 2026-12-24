@@ -36,7 +36,7 @@ export async function ClaimPromoScreen({
     <div className="flex min-h-0 flex-1 flex-col">
       <CounterHeading screen={messages.nav.claimPromo} branchName={sheet.branch.name} />
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
-        <div className="bg-surface border-line max-w-3xl border">
+        <div className="bg-surface border-line max-w-3xl border rounded-card overflow-hidden">
           {sheet.promos.length === 0 ? (
             <div className="space-y-3 p-4">
               <p>{text.empty}</p>

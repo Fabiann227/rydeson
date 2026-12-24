@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import type { Screenshot } from '../../lib/content';
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * One real screenshot in a panel frame. A bar across the top names the screen and carries the
+ * lilac "Fictional data" tag: every screenshot in the catalog shows demo content.
+ *
+ * On phones the image is cropped from its top-left corner to 5:4, as in the artboards, so the
+ * part of the screen that explains it stays legible. From 768 px the whole screen shows: at its
+ * own proportions, or letterboxed in a fixed 16:10 box (`fixed`) where screens of different
+ * shapes take turns in one place.
+ */
+interface Props extends HTMLAttributes<'figure'> {
+  shot: Screenshot;
+  locale: Locale;
+  /** The name in the bar, used when the screenshot has no label of its own. */
+  name: string;
+  /** Show the label and caption under the frame. */
+  caption?: boolean;
+  fixed?: boolean;
+  sizes: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const {
+  shot,
+  locale,
+  name,
+  caption = false,
+  fixed = false,
+  sizes,
+  loading = 'lazy',
+  class: className,
+  ...attributes
+} = Astro.props;
+const t = useTranslations(locale).projects.detail;
+const label = shot.label?.[locale] ?? name;
+const text = caption ? shot.caption?.[locale] : undefined;
+---
+
+<figure class:list={['shot', { letterbox: fixed }, className]} {...attributes}>
+  <div class="screen">
+    <p class="bar">
+      {/* The caption below repeats the label for assistive technology. */}
+      <strong aria-hidden={text ? 'true' : undefined}>{label}</strong>
+      <span class="tag">
+        <span class="tag-mark" aria-hidden="true"></span>
+        {t.fictional}
+      </span>
+    </p>
+    <Image
+      src={shot.src}
+      alt={shot.alt[locale]}
+      widths={[640, 960, 1280, 1600]}
+      sizes={sizes}
+      loading={loading}
+    />
+  </div>
+  {text && (
+    <figcaption>
+      <strong>{label}.</strong> {text}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .shot {
+    margin: 0;
+  }
+  .shot[hidden] {
+    display: none;
+  }
+
+  .screen {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-panel);
+  }
+  .letterbox .screen {
+    border-color: var(--color-line-strong);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0 0.875rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+  .bar strong {
+    font-weight: 600;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    color: var(--color-lilac);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag-mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-lilac);
+  }
+
+  .screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: left top;
+    background: var(--color-ground-deep);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: var(--color-ink-muted);
+  }
+  figcaption strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  @media (width >= 48rem) {
+    .screen :global(img) {
+      aspect-ratio: auto;
+      object-fit: fill;
+    }
+    .letterbox .screen :global(img) {
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+    }
+  }
+</style>

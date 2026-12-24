@@ -31,6 +31,7 @@ export const routes = {
   projects: { en: '/projects/', id: '/id/proyek/' },
   contact: { en: '/contact/', id: '/id/kontak/' },
   contactSent: { en: '/contact/sent/', id: '/id/kontak/terkirim/' },
+  contactNotSent: { en: '/contact/not-sent/', id: '/id/kontak/tidak-terkirim/' },
 } as const satisfies Record<string, Localized>;
 
 export type RouteKey = keyof typeof routes;

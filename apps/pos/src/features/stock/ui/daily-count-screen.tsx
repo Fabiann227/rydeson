@@ -34,7 +34,7 @@ export function DailyCountScreen({
     <>
       <CounterHeading screen={text.title} branchName={sheet.branch.name} note={text.intro} />
 
-      <div className="bg-surface border-line m-4 mt-0 border p-4">
+      <div className="bg-surface border-line m-4 mt-0 border rounded-card p-4">
         {settled !== null && settled.rejectedCount > 0 ? (
           <Notice kind="warning">
             {formatMessage(text.rejectedNotice, {
@@ -104,7 +104,7 @@ export function DailyCountScreen({
       {settled !== null && settled.varianceCount > 0 ? (
         <section
           aria-labelledby="hitungan-terakhir"
-          className="bg-surface border-line m-4 mt-0 border p-4"
+          className="bg-surface border-line m-4 mt-0 border rounded-card p-4"
         >
           <h2 id="hitungan-terakhir" className="text-lg font-semibold">
             {formatMessage(text.decisionTitle, { branch: settled.branchName })}

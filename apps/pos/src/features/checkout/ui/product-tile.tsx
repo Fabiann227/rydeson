@@ -60,12 +60,13 @@ function accessibleName(product: Product, inOrder: number, messages: Messages): 
 }
 
 /**
- * One product tile: a round photograph under a soft drop, the name, the price and the stock
- * wording, on a white tile that floats on the cool ground (design board `Kasir-B`). One
- * anatomy at every width — the tile is square-ish enough for two to a phone row.
+ * One product tile, drawn as the foundation's cashier draws it (MiniCashier): the photograph
+ * edge to edge across the top, then the name, the price and the stock wording on the panel.
+ * One anatomy at every width — two to a phone row, as many as fit beside the tray above that.
  *
- * It scales down 4% while pressed. A tile in the order carries a blue ring and the count;
- * the tap itself is confirmed for 120 ms by a navy ring, so the two states never read alike.
+ * It scales down 3% while pressed. A tile in the order carries a cyan ring and the count in
+ * its top-left corner; the tap itself is confirmed for 120 ms by a ring in the text colour, so
+ * the two states never read alike.
  */
 export function ProductTile({
   product,
@@ -96,7 +97,7 @@ export function ProductTile({
       aria-label={accessibleName(product, inOrder, messages)}
       onClick={onActivate}
       onFocus={onFocus}
-      className={`pos-tile pos-press relative flex min-h-36 flex-col items-center p-3 text-center ${
+      className={`pos-tile pos-press relative flex flex-col text-left ${
         soldOut
           ? 'pos-tile-off text-ink-muted cursor-not-allowed'
           : flashing
@@ -106,19 +107,21 @@ export function ProductTile({
               : ''
       }`}
     >
-      <ProductPhoto sku={product.sku} size="sm" className="pos-photo size-18 shrink-0" />
-      <span className="mt-2 line-clamp-2 leading-5 font-bold">{product.name}</span>
+      <ProductPhoto sku={product.sku} size="sm" dense className="pos-tile-photo shrink-0" />
+      <span className="flex flex-1 flex-col px-3 pt-2 pb-3">
+        <span className="line-clamp-2 leading-5 font-semibold">{product.name}</span>
+        <span className="mt-auto flex flex-col pt-1">
+          <span className="pos-num text-sm whitespace-nowrap">{money(product.priceAmount)}</span>
+          {stock ? (
+            <span className={`text-sm whitespace-nowrap ${stock.tone}`}>{stock.word}</span>
+          ) : null}
+        </span>
+      </span>
       {inOrder > 0 ? (
-        <span className="bg-accent absolute top-2 right-2 min-w-7 rounded-full px-2 py-0.5 text-sm font-bold text-white">
+        <span className="pos-count-badge text-sm">
           {formatMessage(text.inOrderTag, { qty: inOrder })}
         </span>
       ) : null}
-      <span className="mt-auto flex w-full flex-col items-center pt-1">
-        <span className="pos-num text-sm whitespace-nowrap">{money(product.priceAmount)}</span>
-        {stock ? (
-          <span className={`text-sm whitespace-nowrap ${stock.tone}`}>{stock.word}</span>
-        ) : null}
-      </span>
     </button>
   );
 }

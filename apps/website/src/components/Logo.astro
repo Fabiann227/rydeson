@@ -1,32 +1,58 @@
 ---
 import { Image } from 'astro:assets';
-import mark from '../assets/brand/rydeson-mark.png';
+import mark from '../assets/brand/rydeson-mark-upright.png';
 
 /**
- * Mark from the supplied artwork plus the wordmark as live text (Nunito Sans, light, wide
- * tracking), following the brand guide. See docs/brand/brand-guidelines.md.
+ * The supplied mark (upright crop, from docs/brand/assets/rydeson-mark.png) plus the wordmark
+ * as live text: lowercase "rydeson" in Nunito Sans 300 with 0.22em tracking. Sizes from the
+ * artboards: header 34/20, phone header 30/18, footer 44/24.
  */
 interface Props {
-  /** Rendered height of the mark in CSS pixels. */
+  /** Height of the mark in CSS pixels. */
   size?: number;
+  /** Font size of the wordmark in CSS pixels. */
+  wordmark?: number;
   /** Hide the wordmark and show the mark only. */
   markOnly?: boolean;
+  class?: string;
 }
 
-const { size = 36, markOnly = false } = Astro.props;
+const { size = 34, wordmark = 20, markOnly = false, class: className } = Astro.props;
+const width = Math.round((size * mark.width) / mark.height);
 ---
 
-<span class="inline-flex items-center gap-3">
+<span class:list={['logo', className]}>
   <Image
     src={mark}
     alt=""
-    width={size}
+    width={width}
     height={size}
     densities={[1, 2, 3]}
     loading="eager"
-    class="shrink-0"
+    class="logo-mark"
   />
   {!markOnly && (
-    <span class="text-xl font-light lowercase leading-none tracking-wordmark">rydeson</span>
+    <span class="logo-word" style={`font-size:${wordmark}px`}>
+      rydeson
+    </span>
   )}
 </span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .logo-mark {
+    display: block;
+    flex: none;
+  }
+  .logo-word {
+    font-family: var(--font-wordmark);
+    font-weight: 300;
+    letter-spacing: var(--tracking-wordmark);
+    line-height: 1;
+    color: var(--color-ink);
+  }
+</style>

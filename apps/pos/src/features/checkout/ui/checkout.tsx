@@ -190,7 +190,7 @@ export function Checkout({
           {messages.common.back}
         </button>
       ) : null}
-      <h2 className="min-w-0 flex-1 truncate text-xl font-extrabold">
+      <h2 className="min-w-0 flex-1 truncate text-xl font-semibold">
         <span>{text.order}</span>{' '}
         <span className="text-ink-muted text-sm font-semibold">· {itemCountText}</span>
       </h2>
@@ -377,7 +377,7 @@ export function Checkout({
               <>
                 {savedRow('md:hidden print:hidden')}
                 <div className="border-line flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4 print:hidden">
-                  <h2 className="text-xl font-extrabold">{messages.receipt.heading}</h2>
+                  <h2 className="text-xl font-semibold">{messages.receipt.heading}</h2>
                   <PrintButton />
                 </div>
                 <div className="min-h-0 flex-1 p-4 md:overflow-y-auto">

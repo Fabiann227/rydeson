@@ -1,0 +1,171 @@
+---
+/**
+ * The floor behind the home hero (artboards "Home" and "HomeMobile"): a lattice drawn on the
+ * same isometric plane as the system stack, a few of its cells pulsing, gathered around the
+ * stack and fading out. Desktop and phone get their own drawing. Decorative only.
+ */
+
+interface Lattice {
+  width: number;
+  height: number;
+  d: string;
+  pulses: [string, number][];
+}
+
+/** Two families of parallel lines on the stack's plane, as in the artboards. */
+function lattice(ox: number, oy: number, dx: number, dy: number, reach: number, drop: number) {
+  const parts: string[] = [];
+  for (let k = 0; k < 45; k++) {
+    const y = (oy + dy * k).toFixed(1);
+    const y2 = (oy + drop + dy * k).toFixed(1);
+    parts.push(`M${ox + dx * k} ${y}L${ox - reach + dx * k} ${y2}`);
+    parts.push(`M${ox - dx * k} ${y}L${ox + reach - dx * k} ${y2}`);
+  }
+  return parts.join('');
+}
+
+// Pulsing cells: [path, delay step]. Copied from the artboards, limited to the visible area.
+const wide: Lattice = {
+  width: 1440,
+  height: 860,
+  d: lattice(1010, -578, 44, 1138 / 44, 1936, 1138),
+  pulses: [
+    ['M1186 818.6L1230 844.5L1186 870.4Z', 3],
+    ['M658 249.6L658 301.4L614 275.5Z', 6],
+    ['M790 379.0L834 404.8L790 430.7L746 404.8Z', 7],
+    ['M1318 68.6L1362 94.5L1318 120.3L1274 94.5Z', 0],
+    ['M702 379.0L702 430.7L658 404.8Z', 1],
+    ['M1318 327.2L1362 353.1L1318 379.0Z', 3],
+    ['M1230 741.0L1274 766.9L1230 792.8Z', 5],
+    ['M1054 172.1L1098 197.9L1054 223.8L1010 197.9Z', 2],
+    ['M966 379.0L1010 404.8L966 430.7Z', 0],
+    ['M746 353.1L746 404.8L702 379.0Z', 3],
+    ['M1362 353.1L1406 379.0L1362 404.8Z', 5],
+    ['M1274 146.2L1274 197.9L1230 172.1Z', 6],
+    ['M1054 844.5L1098 870.4L1054 896.2Z', 8],
+    ['M1362 197.9L1362 249.6L1318 223.8Z', 1],
+    ['M746 508.3L790 534.1L746 560.0L702 534.1Z', 3],
+    ['M1230 275.5L1230 327.2L1186 301.4Z', 4],
+    ['M702 844.5L746 870.4L702 896.2Z', 5],
+    ['M702 120.3L746 146.2L702 172.1Z', 6],
+    ['M746 663.5L790 689.3L746 715.2Z', 1],
+    ['M1142 120.3L1186 146.2L1142 172.1Z', 4],
+    ['M1230 585.9L1274 611.7L1230 637.6L1186 611.7Z', 6],
+    ['M834 94.5L834 146.2L790 120.3Z', 2],
+    ['M878 792.8L878 844.5L834 818.6Z', 3],
+    ['M746 249.6L746 301.4L702 275.5Z', 4],
+    ['M1054 379.0L1098 404.8L1054 430.7Z', 7],
+    ['M1230 637.6L1274 663.5L1230 689.3Z', 4],
+  ],
+};
+
+const narrow: Lattice = {
+  width: 390,
+  height: 1000,
+  d: lattice(195, -15.9, 30, 775.9 / 44, 1320, 775.9),
+  pulses: [
+    ['M315 936.3L345 954.0L315 971.6Z', 3],
+    ['M345 883.4L375 901.1L345 918.7Z', 6],
+    ['M315 583.7L345 601.3L315 618.9L285 601.3Z', 2],
+    ['M15 618.9L15 654.2L-15 636.6Z', 5],
+  ],
+};
+---
+
+<div class="lattice" aria-hidden="true">
+  {[
+    { drawing: wide, className: 'wide' },
+    { drawing: narrow, className: 'narrow' },
+  ].map(({ drawing, className }) => (
+    <svg
+      class={className}
+      viewBox={`0 0 ${drawing.width} ${drawing.height}`}
+      preserveAspectRatio="xMidYMin slice"
+      focusable="false"
+    >
+      <path class="lines" d={drawing.d} />
+      {drawing.pulses.map(([d, delay]) => (
+        <path class={`cell anim-pulse d${delay}`} d={d} />
+      ))}
+    </svg>
+  ))}
+</div>
+
+<style>
+  .lattice {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+      90% 40% at 50% 72%,
+      color-mix(in srgb, var(--color-pattern-pulse) 40%, transparent),
+      transparent
+    );
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  .narrow {
+    height: 1000px;
+    -webkit-mask-image: radial-gradient(90% 45% at 50% 72%, var(--color-ground) 20%, transparent);
+    mask-image: radial-gradient(90% 45% at 50% 72%, var(--color-ground) 20%, transparent);
+  }
+  .wide {
+    display: none;
+    height: 860px;
+    -webkit-mask-image: radial-gradient(62% 78% at 70% 62%, var(--color-ground) 20%, transparent);
+    mask-image: radial-gradient(62% 78% at 70% 62%, var(--color-ground) 20%, transparent);
+  }
+  .lines {
+    fill: none;
+    stroke: var(--color-pattern-pulse);
+    stroke-opacity: 0.75;
+  }
+  .cell {
+    fill: var(--color-pattern-pulse);
+  }
+  .d1 {
+    animation-delay: -0.6s;
+  }
+  .d2 {
+    animation-delay: -1.2s;
+  }
+  .d3 {
+    animation-delay: -1.8s;
+  }
+  .d4 {
+    animation-delay: -2.4s;
+  }
+  .d5 {
+    animation-delay: -3s;
+  }
+  .d6 {
+    animation-delay: -3.6s;
+  }
+  .d7 {
+    animation-delay: -4.2s;
+  }
+  .d8 {
+    animation-delay: -4.8s;
+  }
+
+  @media (width >= 75rem) {
+    .lattice {
+      background: radial-gradient(
+        48% 62% at 70% 62%,
+        color-mix(in srgb, var(--color-pattern-pulse) 40%, transparent),
+        transparent
+      );
+    }
+    .narrow {
+      display: none;
+    }
+    .wide {
+      display: block;
+    }
+  }
+</style>

@@ -12,9 +12,9 @@ const PAY_HINT_ID = 'simulasi-bayar-petunjuk';
 const BRANCH_LABEL_ID = 'simulasi-cabang';
 
 /**
- * The left half of the simulation: Kasir in miniature. The board of round-photograph tiles
- * lies on the ground; the order sits in its own white tray with the total over a dashed rule
- * and the blue Pay button on its solid edge, as on the real sale screen (04-ui-plan.md, 5).
+ * The left half of the simulation: Kasir in miniature. The board of tiles, each with its
+ * photograph edge to edge across the top; the order on its own panel with the total over a
+ * dashed rule and the cyan Pay button, as on the real sale screen (04-ui-plan.md, 5).
  */
 export function SimulatedTill({
   className,
@@ -68,7 +68,7 @@ export function SimulatedTill({
           </div>
           <p className="text-ink-muted mt-2 text-sm">{messages.simTaxHint}</p>
         </div>
-        <h3 className="text-xl font-extrabold tracking-tight">
+        <h3 className="text-xl font-semibold tracking-tight">
           {formatMessage(messages.simTill, { branch: branch.name })}
         </h3>
         <ul aria-label={messages.simProducts} className="grid grid-cols-2 gap-3">
@@ -80,36 +80,33 @@ export function SimulatedTill({
                 <button
                   type="button"
                   onClick={() => onAdd(product.sku)}
-                  className={`pos-tile pos-press flex min-h-36 w-full flex-col items-center gap-2 p-3 text-center ${quantity > 0 ? 'pos-tile-in' : ''}`}
+                  className={`pos-tile pos-press relative flex min-h-full w-full flex-col text-left ${quantity > 0 ? 'pos-tile-in' : ''}`}
                 >
-                  <span className="relative">
-                    {/* A plain <img>: next/image adds an inline style, which the CSP forbids. */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={photo.src}
-                      width={photo.width}
-                      height={photo.height}
-                      alt=""
-                      decoding="async"
-                      className="pos-photo bg-photo-frame size-18"
-                    />
-                    {quantity > 0 ? (
-                      <span
-                        aria-hidden="true"
-                        className="bg-accent pos-num absolute -top-1 -right-3 rounded-full px-2 text-sm text-white"
-                      >
-                        ×{quantity}
-                      </span>
-                    ) : null}
-                  </span>
-                  <span className="leading-tight font-bold">{product.name}</span>
-                  <span className="pos-num text-ink-muted text-sm">
-                    {money(product.priceAmount)}
+                  {/* A plain <img>: next/image adds an inline style, which the CSP forbids. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photo.src}
+                    width={photo.width}
+                    height={photo.height}
+                    alt=""
+                    decoding="async"
+                    className="pos-tile-photo"
+                  />
+                  <span className="flex flex-1 flex-col gap-0.5 px-3 pt-2 pb-3">
+                    <span className="leading-tight font-semibold">{product.name}</span>
+                    <span className="pos-num text-ink-muted mt-auto text-sm">
+                      {money(product.priceAmount)}
+                    </span>
                   </span>
                   {quantity > 0 ? (
-                    <span className="sr-only">
-                      {formatMessage(messages.simInOrder, { n: quantity })}
-                    </span>
+                    <>
+                      <span aria-hidden="true" className="pos-count-badge text-sm">
+                        ×{quantity}
+                      </span>
+                      <span className="sr-only">
+                        {formatMessage(messages.simInOrder, { n: quantity })}
+                      </span>
+                    </>
                   ) : null}
                 </button>
               </li>
@@ -120,7 +117,7 @@ export function SimulatedTill({
 
       <div className="pos-sheet landing-tray p-4 md:p-5">
         <div className="flex min-h-11 items-center justify-between gap-2">
-          <h4 className="text-lg font-extrabold">{messages.simOrder}</h4>
+          <h4 className="text-lg font-semibold">{messages.simOrder}</h4>
           {isEmpty ? null : (
             <button type="button" onClick={onClear} className="btn btn-text">
               {messages.simClear}
@@ -168,7 +165,7 @@ export function SimulatedTill({
             </div>
           )}
         </dl>
-        <div className="border-line-strong mt-3 flex items-baseline justify-between gap-3 border-t-2 border-dashed pt-3">
+        <div className="border-line-strong mt-3 flex items-baseline justify-between gap-3 border-t border-dashed pt-3">
           <span className="pos-label">{messages.simTotal}</span>
           <span className="pos-total">{money(totals.totalAmount)}</span>
         </div>

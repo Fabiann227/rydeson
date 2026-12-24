@@ -1,0 +1,105 @@
+---
+import { path, useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+import HeroLattice from './HeroLattice.astro';
+import SystemStack from './SystemStack.astro';
+
+/**
+ * The first screen of the home page: what RYDESON builds, the two ways onward, and the system
+ * stack beside it on a lattice floor. Two columns from 1200 px; below that the stack follows
+ * the text.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="hero" aria-labelledby="home-title">
+  <HeroLattice />
+  <div class="frame inner">
+    <div class="grid">
+      <div class="text">
+        <h1 class="h-display title" id="home-title">
+          {t.home.heroTitle} <span class="accent">{t.home.heroTitleAccent}</span>
+        </h1>
+        <p class="lead hero-lead">{t.home.heroLead}</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href={path('contact', locale)}>
+            {t.common.discuss}
+          </a>
+          <a class="btn btn-secondary btn-lg" href={path('services', locale)}>
+            {t.home.heroServices}
+          </a>
+        </div>
+      </div>
+      <SystemStack locale={locale} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .inner {
+    position: relative;
+    padding-block: 2.75rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.875rem;
+    align-items: center;
+    justify-items: center;
+  }
+  .text {
+    justify-self: stretch;
+  }
+  /* The artboard sets the headline at 74 px beside the stack; the display size would not fit. */
+  .title {
+    font-size: clamp(var(--text-display-sm), 6vw, 4.625rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .accent {
+    color: var(--color-accent-hover);
+  }
+  .hero-lead {
+    max-width: 27.5rem;
+    margin: 1.125rem 0 1.5rem;
+    color: var(--color-ink-quiet);
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .actions .btn {
+    width: 100%;
+  }
+  @media (width >= 30rem) {
+    .actions .btn {
+      width: auto;
+    }
+  }
+  @media (width >= 48rem) {
+    .inner {
+      padding-block: 4rem 4.5rem;
+    }
+    .hero-lead {
+      margin: 1.75rem 0 2.25rem;
+      font-size: 1.25rem;
+    }
+  }
+  @media (width >= 75rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) 690px;
+      gap: 2rem;
+    }
+  }
+</style>

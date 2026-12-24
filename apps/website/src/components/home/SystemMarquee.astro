@@ -1,0 +1,114 @@
+---
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * A slow line of the kinds of system RYDESON builds. The list is rendered twice so the loop
+ * joins up; the copy is hidden from assistive technology. When motion is off (system setting
+ * or the footer's pause control) the line stops and wraps, so every item stays visible.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const h = useTranslations(locale).home;
+---
+
+<section class="band marquee" aria-label={h.marqueeLabel}>
+  <div class="track anim-marquee">
+    {[false, true].map((copy) => (
+      <ul class:list={['items', { copy }]} aria-hidden={copy ? 'true' : undefined} role="list">
+        {h.marquee.map((item) => (
+          <li>
+            <svg class="mark" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+              <path d="M0 0h12L0 12z" />
+            </svg>
+            {item}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: 1.375rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .track {
+    display: flex;
+    width: max-content;
+  }
+  .items {
+    display: flex;
+    gap: 1.375rem;
+    margin: 0;
+    padding: 0 1.375rem 0 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1.375rem;
+    white-space: nowrap;
+  }
+  .mark {
+    flex: none;
+    fill: var(--color-accent);
+  }
+
+  @media (width >= 48rem) {
+    .marquee {
+      padding-block: 2.125rem;
+      font-size: 1.5rem;
+    }
+    .items,
+    li {
+      gap: 2.5rem;
+    }
+    .items {
+      padding-right: 2.5rem;
+    }
+  }
+
+  /* Motion off: no loop, so show the whole list once, wrapped inside the frame. */
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      width: auto;
+      max-width: var(--container-frame);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+    .items {
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+    }
+    li {
+      gap: 0.75rem;
+    }
+    .copy {
+      display: none;
+    }
+  }
+  :global(html[data-motion='off']) .track {
+    width: auto;
+    max-width: var(--container-frame);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  :global(html[data-motion='off']) .items {
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+  :global(html[data-motion='off']) li {
+    gap: 0.75rem;
+  }
+  :global(html[data-motion='off']) .copy {
+    display: none;
+  }
+</style>

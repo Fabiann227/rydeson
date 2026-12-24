@@ -4,6 +4,12 @@ Source: the brand guide "rydeson 2.0" (Adobe Illustrator PDF, five pages) suppli
 kept unmodified at `temp/rydeson 2.0.pdf`. Everything in "Confirmed" below is read directly from
 that file. "Derived" items are RYDESON engineering decisions built on top of it.
 
+> **Foundation revision, 2026-12-25 (owner's decision).** The owner replaced the interface
+> foundation with the one in the Claude Design canvas "RYDESON website redesign": dark grounds,
+> cyan as the single action colour, and Instrument Sans for interface text. The logo, the five
+> brand colours and the Nunito Sans wordmark are unchanged. The section "Interface foundation"
+> below records what changed; where it differs from an older rule in this file, it wins.
+
 ## Confirmed
 
 ### Colour palette (guide, page 2)
@@ -21,6 +27,9 @@ that file. "Derived" items are RYDESON engineering decisions built on top of it.
 Nunito Sans (embedded in the guide; used for all its text). The wordmark is lowercase "rydeson"
 in a light weight with wide letter-spacing, a thin rule beneath, and "AGENCY" in small, widely
 spaced capitals.
+
+Since 2026-12-25 Nunito Sans is kept for the wordmark only; interface text uses Instrument Sans
+(see "Interface foundation").
 
 ### Logo
 
@@ -69,25 +78,61 @@ source for colour or copy.
   shadows or glows.
 - Clear space on every side: at least half the width of the mark.
 - Minimum size: 24 px tall for the mark on screen.
-- Preferred background: navy. Also allowed: white or a very light neutral. Never on
-  photographs, gradients, or mid-tone colours where the fold loses contrast.
-- On the web, the wordmark beside the mark is set as live text in Nunito Sans (light weight,
-  wide tracking, lowercase) so it stays sharp and accessible. This follows the guide's wordmark
+- Preferred background: navy or the interface grounds (`#070C17`, `#0A1120`, `#0C1424`). Also
+  allowed: white or a very light neutral. Never on photographs, gradients, or mid-tone colours
+  where the fold loses contrast.
+- On the web, the wordmark beside the mark is set as live text in Nunito Sans, weight 300,
+  0.22em tracking, lowercase, so it stays sharp and accessible. This follows the guide's wordmark
   but is not the original outline; replace it with the vector wordmark once available.
+- Interface sizes (mark height / wordmark size): header 34 / 20 px, phone header 30 / 18 px,
+  footer 44 / 24 px.
 
 ### Colour usage
 
-Interface neutrals, hover shades and status colours extend the palette and are defined in
-[../design-system/tokens.md](../design-system/tokens.md). Contrast pairs that pass WCAG AA for
-body text:
+Interface grounds, lines, text shades and status colours extend the palette and are defined in
+[../design-system/tokens.md](../design-system/tokens.md). Measured contrast (WCAG 2.x) of the
+pairs the interface uses:
 
-- Navy on white (18.4:1), white on navy.
-- Blue on white (5.8:1), white on blue. Purple on white (7.5:1).
-- Cyan on navy (9.2:1). Cyan on white fails (2.0:1) — never use cyan for text or thin lines on
-  light surfaces.
-- Blue on navy is 3.2:1 — acceptable for large text and UI boundaries only, not body text.
+| Pair                                                           | Ratio            | Use                                                     |
+| -------------------------------------------------------------- | ---------------- | ------------------------------------------------------- |
+| Text `#F1F5FC` on ground `#070C17` / panel `#0C1424`           | 17.9 / 16.8      | Body text, headlines                                    |
+| Muted `#9AA8C1` on ground / panel / raised `#111C31`           | 8.1 / 7.7 / 7.1  | Leads, descriptions                                     |
+| Quiet `#A9B5CB` on footer `#0A1120`                            | 9.1              | Footer description                                      |
+| Cyan `#40C5EE` on ground                                       | 9.7              | Current-page bar, status dot, accents                   |
+| `#05101E` on cyan / on cyan hover `#7DD8F4`                    | 9.5 / 11.8       | Text on the primary button                              |
+| Link `#6BD3F5` on ground / panel                               | 11.4 / 10.7      | Inline links                                            |
+| Error `#FF9188`, success `#5FD39A`, warning `#F0B95A` on panel | 8.5 / 9.9 / 10.3 | Status text                                             |
+| Archived `#8D97AB` on panel                                    | 6.3              | Archived status                                         |
+| Lilac `#D99AE8` on panel; `#1B0A22` on lilac                   | 8.5 / 8.7        | Fictional-data marker                                   |
+| Control line `#5B6C8E` on panel                                | 3.5              | Field borders (non-text, ≥ 3:1)                         |
+| Blue `#4164AD` on ground                                       | 3.4              | Inside example screens and the pattern only, never text |
+
+Lines `#1D2A44` and `#33456A` are dividers; they carry no meaning on their own. On white, cyan
+still fails for text (2.0:1), so printed and light surfaces keep navy text.
 
 ### Gradient
 
 The cyan → blue → purple gradient belongs to the logo. In interfaces it may appear as a single
 thin accent rule per view, and nowhere else.
+
+## Interface foundation (2026-12-25)
+
+Source: the Claude Design canvas "RYDESON website redesign", pages "foundation" (style tile,
+focus states) and "chrome" (header, footer, menus). Tokens are in `packages/design-tokens/`.
+
+| Area            | Rule                                                                                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Grounds         | Page `#070C17`; footer and deep bands `#0A1120`; panels `#0C1424`; raised `#111C31`; hover `#142138`. `color-scheme: dark`.                                                                      |
+| Lines           | `#1D2A44` hairlines; `#33456A` strong (secondary button, menu edge); `#5B6C8E` form controls.                                                                                                    |
+| Text            | `#F1F5FC` text, `#9AA8C1` muted, `#A9B5CB` footer description.                                                                                                                                   |
+| Action          | Cyan `#40C5EE` is the only action colour: primary buttons, the current-page bar, the focus ring. Links `#6BD3F5`.                                                                                |
+| Example screens | Built-work screens and drawings use blue `#4164AD` and the screen shades in the tokens.                                                                                                          |
+| Fictional data  | Lilac `#D99AE8` marks a "Fictional data" tag on any screen that shows demo content.                                                                                                              |
+| Type            | Instrument Sans 400 to 700 for all interface text; the wordmark stays Nunito Sans 300. Scale: 86 / 64 / 58 / 30 px headlines (43 / 38 / 31 / 25 on phones), 20 px lead, 17 px body, 15 px small. |
+| Shape           | Buttons 48 px high with 10 px corners; panels 14 px; large frames 18 px.                                                                                                                         |
+| Frame           | Content sits in a 1200 px column between 1px `#1D2A44` side edges; sections open with a hairline.                                                                                                |
+| Pattern         | Right triangles at the 45 degree angle of the logo's fold, in `#111E37` and `#15253F`, a few pulsing in `#1F4D86`, fading out. Decorative only.                                                  |
+| Focus           | 3 px solid cyan outline, 3 px offset, on every interactive element.                                                                                                                              |
+| Motion          | Every loop stops under reduced motion and under the footer's "Pause animation" control.                                                                                                          |
+
+The gradient rule above is unchanged: the cyan → blue → purple gradient stays on the logo.

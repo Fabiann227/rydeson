@@ -1,0 +1,21 @@
+---
+import MessageView from '../../views/MessageView.astro';
+import ContactChannels from '../../components/contact/ContactChannels.astro';
+import { path, routes, useTranslations } from '../../i18n';
+
+const t = useTranslations('en');
+const n = t.contact.notSent;
+---
+
+<MessageView
+  locale="en"
+  metaTitle={n.metaTitle}
+  metaDescription={n.metaDescription}
+  paths={routes.contactNotSent}
+  title={t.contact.form.errorTitle}
+  body={n.body}
+  action={{ href: path('contact', 'en'), label: n.back }}
+  seed={5}
+>
+  <ContactChannels locale="en" />
+</MessageView>

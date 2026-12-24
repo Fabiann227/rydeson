@@ -1,0 +1,432 @@
+---
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+import Drawing from './drawings/Drawing.astro';
+import { homeDrawings } from './drawings/content';
+import {
+  appScreen,
+  dashboardScreenCompact,
+  flowScreen,
+  websiteScreenCompact,
+} from './drawings/screens';
+
+/**
+ * The drawing beside the home headline (artboards "Stack" and "StackMobile"): one system as
+ * four layers, from the website a customer sees down to the data the owner reads. One layer is
+ * lit at a time; the buttons choose it, and the line under the drawing says what happens there.
+ *
+ * Without JavaScript it shows the top layer with its line, and the buttons stay disabled, as a
+ * legend for the drawing. With it, the layers step through on their own every few seconds
+ * unless motion is off (system setting or the footer's pause control); the stepping pauses
+ * under the pointer or keyboard focus and stops for good once a button is used. Below 600 px of
+ * width the buttons move under the drawing, as in the mobile artboard.
+ */
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const stack = useTranslations(locale).home.stack;
+const d = await homeDrawings(locale);
+
+const screens = [
+  { prims: websiteScreenCompact(d.website.copy, d.website.photos), box: { w: 480, h: 400 } },
+  { prims: appScreen(d.webApp), view: { x: 205, y: 10, w: 600, h: 500 } },
+  { prims: flowScreen(d.flow, false), view: { x: 618, y: 88, w: 484, h: 403 } },
+  { prims: dashboardScreenCompact(d.dashboard), box: { w: 480, h: 400 } },
+];
+const layers = stack.layers.map((layer, i) => ({ ...layer, ...screens[i]!, index: i }));
+---
+
+<div class="stack" data-stack>
+  <div class="body" data-stack-body>
+    <div class="scene">
+      <svg class="floor wide" viewBox="0 0 690 640" aria-hidden="true" focusable="false">
+        <path class="ground" d="M-23 476L297 288L563 444L243 632Z"></path>
+        {layers.map((layer) => (
+          <path
+            class:list={['tick', { on: layer.index === 0 }]}
+            data-tick={layer.index}
+            d={`M536 ${188 + layer.index * 82}H558`}
+          />
+        ))}
+      </svg>
+      <svg class="floor narrow" viewBox="0 0 350 408" aria-hidden="true" focusable="false">
+        <path class="ground" d="M-6 307L192 191L356 287L158 404Z"></path>
+      </svg>
+
+      {[...layers].reverse().map((layer) => (
+        <div
+          class:list={['layer', { on: layer.index === 0 }]}
+          data-layer={layer.index}
+          style={`--i:${layer.index}`}
+        >
+          <div class="face">
+            <Drawing prims={layer.prims} box={layer.box} view={layer.view} />
+          </div>
+        </div>
+      ))}
+
+      <svg class="rail wide" viewBox="0 0 690 640" aria-hidden="true" focusable="false">
+        <path class="anim-flow" d="M246 356V602"></path>
+      </svg>
+      <svg class="rail narrow" viewBox="0 0 350 408" aria-hidden="true" focusable="false">
+        <path class="anim-flow" d="M160 222V384"></path>
+      </svg>
+      <span class="dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="tabs" role="group" aria-label={stack.label}>
+      {layers.map((layer) => (
+        <button
+          type="button"
+          class="tab"
+          data-layer={layer.index}
+          aria-pressed={layer.index === 0 ? 'true' : 'false'}
+          style={`--i:${layer.index}`}
+          disabled
+        >
+          <span class="tab-name">{layer.name}</span>
+          <span class="tab-note">{layer.note}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <p class="say" data-say>
+    {layers[0]!.say}
+  </p>
+  <template data-says>
+    {layers.map((layer) => (
+      <span>{layer.say}</span>
+    ))}
+  </template>
+</div>
+
+<style>
+  .stack {
+    container: stack / inline-size;
+    width: 100%;
+    max-width: 690px;
+  }
+
+  /*
+   * Every position below is in the artboard's own pixels, multiplied by --u so the drawing
+   * scales with its column. Phone geometry first (artboard "StackMobile", 350 wide), then the
+   * desktop geometry (artboard "Stack", 690 wide) once the column has room for it.
+   */
+  .body {
+    --u: calc(100cqw / 350);
+    --a: 0;
+    --left: 50;
+    --top: 23;
+    --step: 54;
+    --w: 250;
+    --h: 208;
+    --lift: -24;
+    --rail: 222;
+    --dot-x: 153;
+    --dot-y: 215;
+    --scene: 408;
+    --on-edge: color-mix(in srgb, var(--color-accent) 38%, var(--color-panel));
+    position: relative;
+  }
+  @container stack (width >= 600px) {
+    .body {
+      --u: calc(100cqw / 690);
+      --left: 68;
+      --top: 33;
+      --step: 82;
+      --w: 404;
+      --h: 337;
+      --lift: -40;
+      --rail: 356;
+      --dot-x: 239;
+      --dot-y: 349;
+      --scene: 640;
+    }
+  }
+
+  .scene {
+    position: relative;
+    height: calc(var(--scene) * var(--u));
+  }
+  .floor,
+  .rail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .wide {
+    display: none;
+  }
+  @container stack (width >= 600px) {
+    .wide {
+      display: block;
+    }
+    .narrow {
+      display: none;
+    }
+  }
+  .ground {
+    fill: color-mix(in srgb, var(--color-pattern-pulse) 18%, var(--color-ground));
+    stroke: color-mix(in srgb, var(--color-pattern-pulse) 60%, var(--color-ground));
+  }
+  .tick {
+    stroke: var(--color-line-strong);
+    stroke-width: 2;
+    transition: stroke 0.3s;
+  }
+  .tick.on {
+    stroke: var(--color-accent);
+  }
+
+  /* A layer: a screen laid flat on the plane, with a thin extruded edge. */
+  .layer {
+    --edge: var(--color-panel-hover);
+    position: absolute;
+    left: calc(var(--left) * var(--u));
+    top: calc((var(--top) + var(--i) * var(--step)) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    transform: translateY(0) rotateX(54deg) rotateZ(-45deg);
+    filter: brightness(0.62);
+    cursor: pointer;
+    transition:
+      transform 0.55s cubic-bezier(0.3, 0.8, 0.3, 1),
+      opacity 0.4s,
+      filter 0.4s;
+  }
+  .layer.on {
+    --edge: var(--on-edge);
+    filter: none;
+  }
+  .layer.past {
+    opacity: 0.1;
+    filter: none;
+    transform: translateY(calc(var(--lift) * var(--u))) rotateX(54deg) rotateZ(-45deg);
+  }
+  .face {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-screen-panel);
+    box-shadow:
+      -1px 1px 0 var(--edge),
+      -2px 2px 0 var(--edge),
+      -3px 3px 0 var(--edge),
+      -4px 4px 0 var(--edge),
+      -5px 5px 0 var(--edge),
+      -6px 6px 0 var(--edge),
+      -7px 7px 0 var(--edge),
+      -8px 8px 0 var(--edge);
+    transition: border-color 0.3s;
+  }
+  .layer.on .face {
+    border-color: var(--color-accent);
+  }
+  @container stack (width >= 600px) {
+    .face {
+      border-radius: var(--radius-lg);
+      box-shadow:
+        -1px 1px 0 var(--edge),
+        -2px 2px 0 var(--edge),
+        -3px 3px 0 var(--edge),
+        -4px 4px 0 var(--edge),
+        -5px 5px 0 var(--edge),
+        -6px 6px 0 var(--edge),
+        -7px 7px 0 var(--edge),
+        -8px 8px 0 var(--edge),
+        -9px 9px 0 var(--edge),
+        -10px 10px 0 var(--edge),
+        -11px 11px 0 var(--edge),
+        -12px 12px 0 var(--edge);
+    }
+  }
+
+  /* The line that runs down from the lit layer, and the dot that marks it. */
+  .rail {
+    clip-path: inset(calc((var(--rail) + var(--a) * var(--step)) * var(--u)) 0 0 0);
+    transition: clip-path 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .rail path {
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    opacity: 0.7;
+  }
+  .dot {
+    position: absolute;
+    left: calc(var(--dot-x) * var(--u));
+    top: calc(var(--dot-y) * var(--u));
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 22%, transparent);
+    transform: translateY(calc(var(--a) * var(--step) * var(--u)));
+    transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  /* Layer buttons: a row under the drawing on phones, a column beside it on desktop. */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    margin-top: 0.625rem;
+  }
+  .tab {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 0;
+    border-bottom: 2px solid var(--color-line-strong);
+    background: transparent;
+    color: var(--color-ink-quiet);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .tab:disabled {
+    cursor: default;
+  }
+  .tab:hover,
+  .tab[aria-pressed='true'] {
+    color: var(--color-ink);
+  }
+  .tab[aria-pressed='true'] {
+    border-bottom-color: var(--color-accent);
+  }
+  .tab-name {
+    display: block;
+  }
+  .tab-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @container stack (width >= 600px) {
+    .tabs {
+      display: block;
+      margin: 0;
+    }
+    .tab {
+      position: absolute;
+      left: calc(562 * var(--u));
+      top: calc((160 + var(--i) * 82) * var(--u));
+      min-height: 56px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 8px;
+    }
+    .tab-name {
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+    .tab-note {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--color-ink-muted);
+    }
+  }
+
+  .say {
+    min-height: 1.4em;
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+  @container stack (width >= 600px) {
+    .say {
+      width: calc(540 * var(--u));
+      margin-top: 0.875rem;
+      font-size: 1.125rem;
+    }
+  }
+</style>
+
+<script>
+  function still() {
+    return (
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.dataset.motion === 'off'
+    );
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-stack]')) {
+    const body = root.querySelector<HTMLElement>('[data-stack-body]');
+    const say = root.querySelector<HTMLElement>('[data-say]');
+    const says = [
+      ...(root.querySelector<HTMLTemplateElement>('[data-says]')?.content.children ?? []),
+    ].map((node) => node.textContent ?? '');
+    const layers = [...root.querySelectorAll<HTMLElement>('.layer')];
+    const ticks = [...root.querySelectorAll<SVGElement>('[data-tick]')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.tab')];
+    if (!body || !say || tabs.length === 0) continue;
+
+    let active = 0;
+    let held = false;
+    let timer: number | undefined;
+
+    const show = (next: number) => {
+      active = next;
+      body.style.setProperty('--a', String(next));
+      for (const layer of layers) {
+        const i = Number(layer.dataset.layer);
+        layer.classList.toggle('on', i === next);
+        layer.classList.toggle('past', i < next);
+      }
+      for (const tick of ticks) tick.classList.toggle('on', Number(tick.dataset.tick) === next);
+      for (const tab of tabs) {
+        tab.setAttribute('aria-pressed', String(Number(tab.dataset.layer) === next));
+      }
+      say.textContent = says[next] ?? '';
+    };
+
+    const choose = (next: number) => {
+      window.clearInterval(timer);
+      say.setAttribute('aria-live', 'polite');
+      show(next);
+    };
+
+    for (const tab of tabs) {
+      tab.disabled = false;
+      tab.addEventListener('click', () => choose(Number(tab.dataset.layer)));
+    }
+    for (const layer of layers) {
+      layer.addEventListener('click', () => choose(Number(layer.dataset.layer)));
+    }
+
+    const hold = (on: boolean) => () => {
+      held = on || root.matches(':hover') || root.contains(document.activeElement);
+    };
+    root.addEventListener('pointerenter', hold(true));
+    root.addEventListener('pointerleave', hold(false));
+    root.addEventListener('focusin', hold(true));
+    root.addEventListener('focusout', () => window.setTimeout(hold(false)));
+
+    timer = window.setInterval(() => {
+      if (held || document.hidden || still()) return;
+      show((active + 1) % tabs.length);
+    }, 3200);
+  }
+</script>

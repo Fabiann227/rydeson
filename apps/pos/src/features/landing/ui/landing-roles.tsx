@@ -26,41 +26,43 @@ export function LandingRoles({ messages }: { messages: Messages }) {
     <section
       id={SECTION_IDS.roles}
       aria-labelledby={`${SECTION_IDS.roles}-judul`}
-      className="mx-auto mt-24 max-w-6xl px-4 md:mt-32 md:px-8"
+      className="landing-band"
     >
-      <h2 id={`${SECTION_IDS.roles}-judul`} className="landing-h2">
-        {copy.rolesTitle}
-      </h2>
-      <p className="mt-3 max-w-2xl text-lg">{copy.rolesIntro}</p>
+      <div className="landing-frame py-14 md:py-20">
+        <h2 id={`${SECTION_IDS.roles}-judul`} className="landing-h2">
+          {copy.rolesTitle}
+        </h2>
+        <p className="landing-lead mt-4 max-w-2xl">{copy.rolesIntro}</p>
 
-      <div className="pos-sheet mt-8 p-3 md:p-6">
-        <table className="data-table">
-          <caption className="sr-only">{copy.rolesCaption}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{copy.rolesColumnTask}</th>
-              <th scope="col">{messages.roles.staff}</th>
-              <th scope="col">{messages.roles.owner}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {order.map((row) => (
-              <tr key={row.task}>
-                <th scope="row">{row.task}</th>
-                <td>{row.staff}</td>
-                <td>{row.owner}</td>
+        <div className="mt-10">
+          <table className="data-table landing-roles-table">
+            <caption className="sr-only">{copy.rolesCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{copy.rolesColumnTask}</th>
+                <th scope="col">{messages.roles.staff}</th>
+                <th scope="col">{messages.roles.owner}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {order.map((row) => (
+                <tr key={row.task}>
+                  <th scope="row">{row.task}</th>
+                  <td>{row.staff}</td>
+                  <td>{row.owner}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-      <p className="mt-6 max-w-2xl">
-        {copy.rolesAccounts}{' '}
-        <a href={SIGN_IN_PATH} className="pos-link">
-          {copy.journeyAction}
-        </a>
-      </p>
+        <p className="mt-8 max-w-2xl">
+          {copy.rolesAccounts}{' '}
+          <a href={SIGN_IN_PATH} className="pos-link">
+            {copy.journeyAction}
+          </a>
+        </p>
+      </div>
     </section>
   );
 }

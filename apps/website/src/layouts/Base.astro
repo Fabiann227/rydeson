@@ -1,9 +1,7 @@
 ---
 import '../styles/global.css';
-import Backdrop from '../components/Backdrop.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import FloatingActions from '../components/FloatingActions.astro';
 import { site } from '../config/site';
 import { htmlLang, ogLocale, otherLocale, useTranslations } from '../i18n';
 import type { Locale, Localized } from '../i18n';
@@ -45,7 +43,8 @@ const isPreview = new URL(site.url).hostname !== site.productionHost;
     <link rel="alternate" hreflang="x-default" href={new URL(paths.en, site.url).href} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/icon-192.png" />
-    <meta name="theme-color" content="#0b1424" />
+    <meta name="theme-color" content="#070c17" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.fullName} />
     <meta property="og:title" content={title} />
@@ -65,12 +64,8 @@ const isPreview = new URL(site.url).hostname !== site.productionHost;
       }
     </script>
   </head>
-  <body class="relative isolate">
-    <Backdrop />
-    <a
-      href="#main"
-      class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-full focus-visible:bg-white focus-visible:px-5 focus-visible:py-3 focus-visible:font-bold focus-visible:text-navy focus-visible:shadow-raised"
-    >
+  <body id="top">
+    <a href="#main" class="skip-link btn btn-primary">
       {t.nav.skip}
     </a>
     <Header locale={locale} paths={paths} section={section} />
@@ -78,6 +73,17 @@ const isPreview = new URL(site.url).hostname !== site.productionHost;
       <slot />
     </main>
     <Footer locale={locale} />
-    <FloatingActions locale={locale} />
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -5rem;
+    z-index: 50;
+  }
+  .skip-link:focus {
+    top: 0.5rem;
+  }
+</style>

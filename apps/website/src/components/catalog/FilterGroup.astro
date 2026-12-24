@@ -1,0 +1,83 @@
+---
+/**
+ * One filter of the catalog list: a fieldset of toggle buttons, "All" first, each with the
+ * number of entries it matches. Exactly one button is pressed; CatalogList's script handles the
+ * choice. Rendered inside a container that stays hidden until that script runs.
+ */
+interface Props {
+  /** The URL parameter and the `data-*` attribute of the entries this group filters on. */
+  name: string;
+  legend: string;
+  /** Label of the button that lifts this filter. */
+  all: string;
+  total: number;
+  options: { value: string; label: string; count: number }[];
+}
+
+const { name, legend, all, total, options } = Astro.props;
+const buttons = [{ value: 'all', label: all, count: total }, ...options];
+---
+
+<fieldset data-filter-group={name}>
+  <legend>{legend}</legend>
+  <div class="options">
+    {buttons.map((button) => (
+      <button
+        type="button"
+        class="option"
+        aria-pressed={button.value === 'all' ? 'true' : 'false'}
+        data-value={button.value}
+      >
+        {button.label} <span class="number">{button.count}</span>
+      </button>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-weight: 600;
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .option {
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--rds-duration-fast) var(--ease-out);
+  }
+  .option:hover {
+    background: var(--color-panel-hover);
+  }
+  .option[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .number {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-muted);
+  }
+  .option[aria-pressed='true'] .number {
+    color: var(--color-on-accent);
+  }
+</style>

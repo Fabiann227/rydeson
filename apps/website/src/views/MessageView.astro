@@ -1,28 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import { path } from '../i18n';
+import PageHeader from '../components/PageHeader.astro';
 import type { Locale, Localized } from '../i18n';
 
-/** A single short statement with a way back: confirmation and not-found pages. */
+/**
+ * A single short statement with one way forward (artboards "MessageSent", "SendError",
+ * "NotFound" and their mobile versions): the page header's pattern, headline and lead, then
+ * the primary action.
+ *
+ * - default slot: shown between the lead and the action (the other channels after a failed send).
+ * - `secondary` slot: shown beside the primary action (the 404's link to the other home).
+ */
 interface Props {
   locale: Locale;
   metaTitle: string;
   metaDescription: string;
+  /** This page's path in each language. */
   paths: Localized;
   title: string;
   body: string;
-  back: string;
+  action: { href: string; label: string };
+  /** Changes the pattern's arrangement. */
+  seed?: number;
 }
 
-const { locale, metaTitle, metaDescription, paths, title, body, back } = Astro.props;
+const { locale, metaTitle, metaDescription, paths, title, body, action, seed } = Astro.props;
 ---
 
 <Base locale={locale} title={metaTitle} description={metaDescription} paths={paths} noindex>
-  <section class="shell py-20 md:py-32">
-    <h1 class="title-page max-w-3xl">{title}</h1>
-    <p class="mt-6 max-w-xl text-lg text-ink-muted">{body}</p>
-    <a href={path('home', locale)} class="btn btn-primary btn-lg mt-10">
-      {back}
-    </a>
-  </section>
+  <PageHeader title={title} lead={body} seed={seed}>
+    {Astro.slots.has('default') && (
+      <div class="extra">
+        <slot />
+      </div>
+    )}
+    <div class="actions">
+      <a href={action.href} class="btn btn-primary">
+        {action.label}
+      </a>
+      <slot name="secondary" />
+    </div>
+  </PageHeader>
 </Base>
+
+<style>
+  .extra {
+    margin-top: 1.5rem;
+  }
+  /* On phones the action spans the column; the page ends with room before the footer. */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem 1.75rem;
+    margin-top: 1.625rem;
+    padding-bottom: 2.5rem;
+  }
+  @media (width >= 48rem) {
+    .actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 2.25rem;
+      padding-bottom: 6rem;
+    }
+  }
+</style>

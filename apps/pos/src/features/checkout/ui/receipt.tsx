@@ -49,7 +49,7 @@ export function Receipt({
       </dl>
 
       {sale.void ? (
-        <p className="border-danger text-danger mt-3 border p-2 font-bold">
+        <p className="border-danger text-danger rounded-sm mt-3 border p-2 font-bold">
           {formatMessage(text.voided, {
             reason: messages.voidReasons[sale.void.reason],
             time: dateTime(sale.void.at, locale),
@@ -117,7 +117,9 @@ export function Receipt({
         </div>
       </dl>
 
-      <p className="border-sim text-sim mt-3 border p-2 font-bold">{text.simulationNotice}</p>
+      <p className="border-sim text-sim rounded-sm mt-3 border p-2 font-bold">
+        {text.simulationNotice}
+      </p>
     </div>
   );
 }

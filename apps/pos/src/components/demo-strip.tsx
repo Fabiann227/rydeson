@@ -27,7 +27,7 @@ export function DemoStrip({ nowIso }: { nowIso: string }) {
   const isSoon = minutesLeft <= SOON_MINUTES;
 
   return (
-    <p className="pos-demo-strip bg-ground text-ink-muted flex h-6 shrink-0 items-center gap-1 px-4 text-xs whitespace-nowrap md:h-8 print:hidden">
+    <p className="pos-demo-strip text-ink-muted flex h-6 shrink-0 items-center gap-1 px-4 text-xs whitespace-nowrap md:h-8 print:hidden">
       <strong className="text-sim font-bold">{messages.demo.marker}</strong>
       <span aria-hidden="true">·</span>
       {isSoon ? (

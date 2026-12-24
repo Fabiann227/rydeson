@@ -79,7 +79,7 @@ export function AttendanceScreen({
           <h2 id="absensi-hari-ini" className="pos-label border-line border-b pb-2">
             {text.todayHeading}
           </h2>
-          <dl className="bg-surface border-line border p-4">
+          <dl className="bg-surface border-line border rounded-card p-4">
             <div className="border-line flex flex-wrap items-baseline justify-between gap-x-4 border-b py-2">
               <dt>{text.labelClockIn}</dt>
               <dd className="pos-num">
@@ -104,7 +104,7 @@ export function AttendanceScreen({
           </dl>
 
           {today.clockIn !== null || today.clockOut !== null ? (
-            <figure className="bg-surface border-line border p-4">
+            <figure className="bg-surface border-line border rounded-card p-4">
               {/* A plain <img>: next/image adds an inline style, which the CSP forbids. The
                   artwork itself says "foto simulasi", so a screenshot cannot pass for a
                   photograph (FR-54). */}

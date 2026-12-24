@@ -1,0 +1,195 @@
+---
+import { useTranslations } from '../../i18n';
+import type { Locale } from '../../i18n';
+
+/**
+ * Example screen beside Data Solutions: a sales dashboard for a fictional shop with four
+ * branches. `wide` is the desktop drawing (1120 × 626), `narrow` the phone and tablet one
+ * (480 × 400). All text comes from i18n; the curve and bars are fixed shapes.
+ */
+interface Props {
+  locale: Locale;
+  size: 'wide' | 'narrow';
+}
+
+const { locale, size } = Astro.props;
+const d = useTranslations(locale).services.drawings.dashboard;
+
+const curve =
+  'M56 518 L84 501 L112 508 L141 490 L169 473 L197 493 L225 482 L253 462 L282 468 L310 445 L338 455 L366 437 L394 448 L423 417 L451 406 L479 423 L507 398 L535 378 L564 391 L592 364 L620 370 L648 347 L676 357 L705 325';
+const curveNarrow =
+  'M40 345 L57 337 L75 340 L92 331 L110 322 L127 332 L144 326 L162 316 L179 319 L197 308 L214 313 L231 303 L249 309 L266 293 L284 288 L301 296 L318 283 L336 273 L353 280 L371 266 L388 269 L405 257 L423 262 L440 246';
+const figureX = [36, 302, 568, 834];
+const gridY = [310, 376, 442, 508, 574];
+const axis = [
+  { x: 56, anchor: 'start' },
+  { x: 272, anchor: 'start' },
+  { x: 488, anchor: 'start' },
+  { x: 704, anchor: 'end' },
+];
+// Bar length per branch, out of 302: the first branch is the largest.
+const bars = [302, 247.64, 193.28, 141.94];
+---
+
+{size === 'wide' ? (
+  <svg role="img" aria-label={d.label} viewBox="0 0 1120 626" class="drawing">
+    <rect width="1120" height="626" class="fill-screen-ground" />
+    <text x="36" y="56" font-size="28" font-weight="600" class="fill-ink">
+      {d.title}
+    </text>
+    <rect
+      x="910"
+      y="26"
+      width="174"
+      height="42"
+      rx="4"
+      class="fill-screen-panel stroke-screen-line"
+    />
+    <text x="997" y="53" font-size="16" font-weight="500" text-anchor="middle" class="fill-ink">
+      {d.range}
+    </text>
+
+    {d.figures.map((figure, i) => (
+      <g>
+        <rect
+          x={figureX[i]}
+          y="92"
+          width="250"
+          height="126"
+          rx="8"
+          class="fill-screen-panel stroke-screen-line"
+        />
+        <text x={figureX[i] + 20} y="124" font-size="16" font-weight="500" class="fill-ink-muted">
+          {figure.label}
+        </text>
+        <text x={figureX[i] + 20} y="166" font-size="32" font-weight="600" class="fill-ink">
+          {figure.value}
+        </text>
+        <text x={figureX[i] + 20} y="196" font-size="14" class="fill-ink-muted">
+          {figure.before}
+        </text>
+      </g>
+    ))}
+
+    <rect
+      x="36"
+      y="236"
+      width="690"
+      height="376"
+      rx="8"
+      class="fill-screen-panel stroke-screen-line"
+    />
+    <text x="56" y="270" font-size="17" font-weight="600" class="fill-ink">
+      {d.chartTitle}
+    </text>
+    {gridY.map((y) => (
+      <rect x="56" y={y} width="650" height="1" class="fill-screen-line" />
+    ))}
+    <path d={`${curve} L706 574 L56 574Z`} class="fill-screen-area" />
+    <path d={curve} fill="none" stroke-width="3" stroke-linejoin="round" class="stroke-accent" />
+    {d.axis.map((label, i) => (
+      <text
+        x={axis[i]?.x}
+        y="600"
+        font-size="14"
+        text-anchor={axis[i]?.anchor}
+        class="fill-ink-muted"
+      >
+        {label}
+      </text>
+    ))}
+
+    <rect
+      x="742"
+      y="236"
+      width="342"
+      height="376"
+      rx="8"
+      class="fill-screen-panel stroke-screen-line"
+    />
+    <text x="762" y="270" font-size="17" font-weight="600" class="fill-ink">
+      {d.branchesTitle}
+    </text>
+    {d.branches.map((branch, i) => (
+      <g>
+        <text x="762" y={316 + i * 72} font-size="16" font-weight="500" class="fill-ink">
+          {branch.name}
+        </text>
+        <text
+          x="1064"
+          y={316 + i * 72}
+          font-size="16"
+          font-weight="600"
+          text-anchor="end"
+          class="fill-ink"
+        >
+          {branch.value}
+        </text>
+        <rect x="762" y={330 + i * 72} width="302" height="10" rx="2" class="fill-screen-track" />
+        <rect
+          x="762"
+          y={330 + i * 72}
+          width={bars[i]}
+          height="10"
+          rx="2"
+          class={i === 0 ? 'fill-screen-blue' : 'fill-screen-blue-soft'}
+        />
+      </g>
+    ))}
+  </svg>
+) : (
+  <svg role="img" aria-label={d.label} viewBox="0 0 480 400" class="drawing">
+    <rect width="480" height="400" class="fill-screen-ground" />
+    <text x="24" y="46" font-size="26" font-weight="600" class="fill-ink">
+      {d.title}
+    </text>
+    {d.figures.slice(0, 2).map((figure, i) => (
+      <g>
+        <rect
+          x={24 + i * 222}
+          y="66"
+          width="210"
+          height="112"
+          rx="8"
+          class="fill-screen-panel stroke-screen-line"
+        />
+        <text x={40 + i * 222} y="95" font-size="17" font-weight="500" class="fill-ink-muted">
+          {figure.label}
+        </text>
+        <text x={40 + i * 222} y="132" font-size="30" font-weight="600" class="fill-ink">
+          {figure.value}
+        </text>
+        <text x={40 + i * 222} y="160" font-size="15" class="fill-ink-muted">
+          {figure.before}
+        </text>
+      </g>
+    ))}
+    <rect
+      x="24"
+      y="190"
+      width="432"
+      height="196"
+      rx="8"
+      class="fill-screen-panel stroke-screen-line"
+    />
+    <text x="40" y="220" font-size="17" font-weight="600" class="fill-ink">
+      {d.chartTitle}
+    </text>
+    <path d={`${curveNarrow} L440 374 L40 374Z`} class="fill-screen-area" />
+    <path
+      d={curveNarrow}
+      fill="none"
+      stroke-width="3"
+      stroke-linejoin="round"
+      class="stroke-accent"
+    />
+  </svg>
+)}
+
+<style>
+  .drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

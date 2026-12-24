@@ -1,9 +1,11 @@
 ---
 import MessageView from '../views/MessageView.astro';
-import { routes, useTranslations } from '../i18n';
+import { path, routes, useTranslations } from '../i18n';
 
-// One static 404 for the whole site, in the default language with a link to both homes.
+// One static 404 for the whole site, in the default language, with a way to both homes: the
+// main action in English and, beside it, the Indonesian home in Indonesian.
 const t = useTranslations('en');
+const id = useTranslations('id');
 ---
 
 <MessageView
@@ -13,5 +15,10 @@ const t = useTranslations('en');
   paths={routes.home}
   title={t.notFound.title}
   body={t.notFound.body}
-  back={t.notFound.back}
-/>
+  action={{ href: path('home', 'en'), label: t.notFound.back }}
+  seed={3}
+>
+  <a slot="secondary" href={path('home', 'id')} hreflang="id" lang="id" class="link-action">
+    {id.notFound.back}
+  </a>
+</MessageView>

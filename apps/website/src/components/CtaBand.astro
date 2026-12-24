@@ -1,13 +1,18 @@
 ---
+import Pattern from './Pattern.astro';
 import { site } from '../config/site';
 import { path, useTranslations } from '../i18n';
 import type { Locale } from '../i18n';
 
-/** Closing invitation to get in touch: one dark panel whose colours move slowly. */
+/**
+ * Closing band of the content pages: centred question, the main action, and the two direct
+ * channels. The pattern gathers in both bottom corners and fades out upward.
+ */
 interface Props {
   locale: Locale;
   title: string;
-  body: string;
+  /** Optional line under the title. */
+  body?: string;
 }
 
 const { locale, title, body } = Astro.props;
@@ -15,63 +20,77 @@ const t = useTranslations(locale);
 const { email } = site.contact;
 ---
 
-<section class="shell pb-16 pt-6 md:pb-24">
-  <div class="band on-navy reveal">
-    <div>
-      <h2 class="title-section max-w-xl">{title}</h2>
-      <p class="mt-4 max-w-xl text-lg text-slate-100">{body}</p>
-    </div>
-    <div class="grid justify-items-start gap-2">
-      <a href={path('contact', locale)} class="btn btn-inverse btn-lg">
-        {t.common.discuss}
-      </a>
-      <a href={site.social.instagram.url} rel="noopener" class="link-strong">
-        {`Instagram ${site.social.instagram.handle}`}
-      </a>
-      {email && (
-        <a href={`mailto:${email}`} class="link-strong">
-          {email}
+<section class="band closing">
+  <Pattern variant="closing" />
+  <div class="frame inner">
+    <div class="content">
+      <h2 class="title">{title}</h2>
+      {body && <p class="lead body">{body}</p>}
+      <div class="actions">
+        <a href={path('contact', locale)} class="btn btn-primary btn-lg">
+          {t.common.discuss}
         </a>
-      )}
+        <div class="channels">
+          <a href={site.social.instagram.url} target="_blank" rel="noopener" class="link-action">
+            {`Instagram ${site.social.instagram.handle}`}
+            <span class="sr-only"> ({t.common.opensInNewTab})</span>
+          </a>
+          {email && (
+            <a href={`mailto:${email}`} class="link-action">
+              {email}
+            </a>
+          )}
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .band {
-    display: grid;
-    gap: 2rem;
-    padding: 2.75rem 1.75rem;
-    border-radius: var(--radius-card);
-    color: var(--color-white);
-    background: var(--web-gradient-band);
-    background-size: 300% 100%;
-    box-shadow: var(--shadow-stage);
-    animation: band-pan 14s ease-in-out infinite alternate;
+  .closing {
+    overflow: hidden;
   }
-
-  @keyframes band-pan {
-    from {
-      background-position: 0% 50%;
-    }
-    to {
-      background-position: 100% 50%;
-    }
+  .inner {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
   }
-
-  @media (width >= 64rem) {
-    .band {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 3rem;
-      padding: 5rem 4.5rem;
-      border-radius: var(--radius-panel);
-    }
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.625rem;
+    text-align: center;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .band {
-      animation: none;
+  .title {
+    margin: 0;
+    max-width: 51.25rem;
+    font-size: clamp(2.375rem, 4.7vw, 4.25rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: var(--tracking-page);
+  }
+  .body {
+    margin: 0;
+    max-width: 37.5rem;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.75rem;
+  }
+  @media (width >= 48rem) {
+    .inner {
+      padding-top: 9.5rem;
+      padding-bottom: 9.5rem;
     }
   }
 </style>

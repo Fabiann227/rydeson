@@ -51,7 +51,7 @@ export function AccountMenu({
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        className={`btn btn-outline shadow-lift whitespace-nowrap ${size === 'lg' ? 'btn-lg' : ''}`}
+        className={`btn btn-outline whitespace-nowrap ${size === 'lg' ? 'btn-lg' : ''}`}
         onClick={() => setOpen(!open)}
       >
         {messages.shell.account}
@@ -60,7 +60,7 @@ export function AccountMenu({
       <div
         id={panelId}
         hidden={!open}
-        className="pos-card text-ink shadow-raised absolute top-full right-0 z-40 mt-2 w-72 p-4"
+        className="pos-card pos-popover text-ink absolute top-full right-0 z-40 mt-2 w-72 p-4"
       >
         <p className="font-semibold">{displayName}</p>
         <p className="text-ink-muted text-sm">{messages.roles[role]}</p>

@@ -51,8 +51,14 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
 
   const locale: Locale = raw.locale === 'id' ? 'id' : 'en';
   const t = useTranslations(locale);
-  const respond = (status: number, code: InquiryErrorCode, fields?: InquiryField[]) =>
-    wantsJson ? fail(status, code, fields) : plainPage(status, locale, t.contact.form.errors[code]);
+  // Without JavaScript: a field problem gets the plain page (the browser's own checks make it
+  // rare); anything else (rate limit, no delivery channel, delivery failure) goes to the
+  // "message not sent" page, which offers the other channels.
+  const respond = (status: number, code: InquiryErrorCode, fields?: InquiryField[]) => {
+    if (wantsJson) return fail(status, code, fields);
+    if (code === 'validation') return plainPage(status, locale, t.contact.form.errors[code]);
+    return redirect(path('contactNotSent', locale), 303);
+  };
 
   // Honeypot: a filled hidden field means a bot. Answer as if it worked and discard.
   if (typeof raw.website === 'string' && raw.website.trim() !== '') {

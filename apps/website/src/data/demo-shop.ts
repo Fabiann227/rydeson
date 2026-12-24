@@ -10,8 +10,10 @@ import croissant from '../assets/shop/rti-001.webp';
 
 /**
  * Simulated data for "Kopi Sudut Pagi", a fictional coffee shop. It feeds the miniature
- * cashier and the sales chart on the home page, and nothing else. None of it describes a real
- * shop, a real client, or real revenue — every place it appears in the interface says so.
+ * cashier on the Takar POS project page (components/cashier/) and the example screens drawn on
+ * the home and services pages (components/home/drawings/), and nothing else. None of it
+ * describes a real shop, a real client, or real revenue; every place it appears in the
+ * interface says so.
  *
  * Menu items and prices mirror the demo catalogue of Takar POS
  * (https://pos.rydeson.tech), so the miniature agrees with the full demo it points at.
@@ -42,39 +44,6 @@ export const demoProducts: DemoProduct[] = [
  * before — or without — its script. One of each of the first two items.
  */
 export const demoOpeningOrder: Record<string, number> = { 'KOP-002': 1, 'KOP-004': 1 };
-
-/** The two photographs that overlap the tablet frame. Decorative. */
-export const demoCups = [cappuccino, matcha] as const;
-
-/** Net sales for one simulated week. The last day is still in progress. */
-export interface DemoSalesDay {
-  /** 0 = Monday … 6 = Sunday. */
-  weekday: number;
-  /** Net sales in rupiah. */
-  amount: number;
-  /** True for the day that has not finished, so its bar is drawn as incomplete. */
-  inProgress?: boolean;
-}
-
-export const demoSalesWeek: DemoSalesDay[] = [
-  { weekday: 0, amount: 2_310_000 },
-  { weekday: 1, amount: 2_610_000 },
-  { weekday: 2, amount: 2_250_000 },
-  { weekday: 3, amount: 2_250_000 },
-  { weekday: 4, amount: 2_790_000 },
-  { weekday: 5, amount: 3_000_000 },
-  { weekday: 6, amount: 1_380_000, inProgress: true },
-];
-
-/** A Monday, used only to name weekdays in the reader's language. */
-const referenceMonday = Date.UTC(2026, 0, 5);
-
-export function weekdayName(weekday: number, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-GB', {
-    weekday: 'short',
-    timeZone: 'UTC',
-  }).format(new Date(referenceMonday + weekday * 86_400_000));
-}
 
 /**
  * Rupiah, grouped for the reader's language. `narrowSymbol` keeps the "Rp" the shop itself

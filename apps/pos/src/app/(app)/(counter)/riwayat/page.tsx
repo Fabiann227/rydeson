@@ -39,7 +39,7 @@ export default async function HistoryPage({
   return (
     <>
       <CounterHeading screen={messages.sales.historyTitle} branchName={actor.branchName} />
-      <div className="bg-surface border-line m-4 mt-0 border p-4">
+      <div className="bg-surface border-line m-4 mt-0 border rounded-card p-4">
         <SalesLedger
           path="/riwayat"
           list={result.ok ? result.list : null}

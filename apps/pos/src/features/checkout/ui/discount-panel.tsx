@@ -69,7 +69,7 @@ export function DiscountPanel({
       className="pos-sheet mx-4 mb-4 flex min-h-0 flex-1 flex-col overflow-hidden"
     >
       <div className="border-line flex min-h-14 shrink-0 items-center justify-between gap-2 border-b px-4">
-        <h2 id="kasir-diskon-judul" className="text-xl font-extrabold">
+        <h2 id="kasir-diskon-judul" className="text-xl font-semibold">
           {text.discountHeading}
         </h2>
         <button type="button" className="btn btn-text btn-lg" onClick={onBack}>

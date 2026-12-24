@@ -94,7 +94,7 @@ export function DashboardView({
 
       <div className="mt-6 grid gap-4 lg:grid-cols-12">
         <section aria-labelledby="dasbor-tindakan" className="pos-card p-5 lg:col-span-5">
-          <h2 id="dasbor-tindakan" className="text-lg font-extrabold">
+          <h2 id="dasbor-tindakan" className="text-lg font-semibold">
             {text.needsAction}
           </h2>
           <ol className="mt-3 grid list-inside list-decimal gap-2">
@@ -121,7 +121,7 @@ export function DashboardView({
         </section>
 
         <section aria-labelledby="dasbor-minggu" className="pos-card p-5 lg:col-span-7">
-          <h2 id="dasbor-minggu" className="mb-3 text-lg font-extrabold">
+          <h2 id="dasbor-minggu" className="mb-3 text-lg font-semibold">
             {text.lastSevenDays}
           </h2>
           <SevenDayTable
@@ -139,7 +139,7 @@ export function DashboardView({
       </div>
 
       <section aria-labelledby="dasbor-cabang" className="pos-card mt-4 p-5">
-        <h2 id="dasbor-cabang" className="mb-3 text-lg font-extrabold">
+        <h2 id="dasbor-cabang" className="mb-3 text-lg font-semibold">
           {text.perBranch}
         </h2>
         <BranchTodayTable branches={byBranch} messages={messages} locale={locale} />
