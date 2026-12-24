@@ -22,10 +22,10 @@ explicit instruction before that pass, so its accessibility, print and Web Vital
 still outstanding on the live demo. Verification of the release is in
 `apps/pos/docs/deployment.md`.
 
-**Version 0.5.0 (2026-12-25, not deployed)** restyles every screen, the public page and the
+**Version 0.5.0 (2026-12-25, live since 2026-12-25)** restyles every screen, the public page and the
 receipt to the RYDESON dark foundation in `packages/design-tokens`, replacing Etalase
-(04-ui-plan.md revision 2.3, §5.0). No route, wording, query or behaviour changed. It was built
-and tested locally only; the live demo still runs 0.4.0.
+(04-ui-plan.md revision 2.3, §5.0). No route, wording, query or behaviour changed. It runs on
+https://pos.rydeson.tech since 2026-12-25 (see `apps/pos/docs/deployment.md`).
 
 | #   | Phase                        | State                                          | Output                               | Notes                                                                                                                                                                                           |
 | --- | ---------------------------- | ---------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
