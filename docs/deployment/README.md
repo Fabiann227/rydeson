@@ -4,7 +4,7 @@
 
 | Application             | URL                                              | Server   | Since      | Live version       |
 | ----------------------- | ------------------------------------------------ | -------- | ---------- | ------------------ |
-| Company website         | https://rydeson.tech (`www.rydeson.tech` → apex) | server-b | 2026-12-24 | 0.5.1 (2026-12-24) |
+| Company website         | https://rydeson.tech (`www.rydeson.tech` → apex) | server-b | 2026-12-24 | 0.6.0 (2026-12-25) |
 | Takar POS (public demo) | https://pos.rydeson.tech                         | server-b | 2026-12-24 | 0.4.0 (2026-12-24) |
 
 Since 0.5.0 the website is indexable: `productionHost` in `apps/website/src/config/site.ts`
