@@ -1,9 +1,10 @@
-# Takar POS on the RYDESON preview server. One service: the database is a file inside it.
+# Takar POS on server-b (https://pos.rydeson.tech). One service: the database is a file inside it.
 #
 #   POS_VERSION=<version> docker compose -f apps/pos/compose.yaml up -d
 #
-# The session secret is read from a file that exists on the server only (POS_ENV_FILE,
-# default /opt/rydeson/pos.env). It is never stored in this repository.
+# deploy/server-b/pos.sh runs this for a release. The session secret is read from a file that
+# exists on the server only (POS_ENV_FILE, default /opt/rydeson/pos.env). It is never stored in
+# this repository.
 
 name: rydeson-pos
 
@@ -19,10 +20,13 @@ services:
     env_file:
       - ${POS_ENV_FILE:-/opt/rydeson/pos.env}
     environment:
-      APP_ORIGIN: ${POS_APP_ORIGIN:-https://pos.76-13-22-7.sslip.io}
+      APP_ORIGIN: ${POS_APP_ORIGIN:-https://pos.rydeson.tech}
       DATABASE_PATH: /data/pos.db
-      TRUSTED_PROXY_HOPS: '1'
-      COMPANY_SITE_URL: ${POS_COMPANY_SITE_URL:-https://rydeson.76-13-22-7.sslip.io}
+      # Two proxies append to X-Forwarded-For: Cloudflare, then Caddy (which trusts only
+      # Cloudflare's ranges, so the visitor's address is the second entry from the right).
+      # Use 1 on a host with Caddy alone in front.
+      TRUSTED_PROXY_HOPS: ${POS_TRUSTED_PROXY_HOPS:-2}
+      COMPANY_SITE_URL: ${POS_COMPANY_SITE_URL:-https://rydeson.tech}
       NODE_OPTIONS: --max-old-space-size=384
     # The image is immutable at run time: only the database volume and /tmp are writable.
     read_only: true
