@@ -1,20 +1,24 @@
 ---
-import MiniKasir from './kasir/MiniKasir.astro';
+import ProcessPanel from './ProcessPanel.astro';
+import WorkWindow from './WorkWindow.astro';
+import type { Project, Screenshot } from '../../lib/content';
 import { path, useTranslations } from '../../i18n';
 import type { Locale } from '../../i18n';
 
 /**
- * The hero of the "Etalase" direction: an invitation to try the work, with a navy slab behind
- * the right of the page carrying the miniature cashier. On narrow screens the slab becomes a
- * full-width block with a rounded top, under the same panel.
+ * The first screen of the "Etalase" home page. On paper: what RYDESON builds and for whom, and
+ * one action, to discuss the visitor's needs. On a navy slab behind the right of the page: the
+ * applications RYDESON has built, as real screens in frames. Across the foot, overlapping the
+ * slab: how working together goes. On narrow screens the slab becomes a full-width block with a
+ * rounded top, under the screens and the steps.
  */
 interface Props {
   locale: Locale;
-  /** The deployed demo the miniature is a piece of. Without one the button is left out. */
-  demoUrl?: string;
+  /** At most two built applications, each with the screen to show. Without any the slab is left out. */
+  work: { project: Project; screen: Screenshot }[];
 }
 
-const { locale, demoUrl } = Astro.props;
+const { locale, work } = Astro.props;
 const t = useTranslations(locale);
 const h = t.home;
 ---
@@ -23,38 +27,40 @@ const h = t.home;
   <div class="shell grid">
     <div class="say">
       <h1 class="title-hero">{h.heroTitle}</h1>
-      <p class="mt-7 max-w-xl text-lg text-ink-muted md:text-xl">{h.heroLead}</p>
-      <div class="mt-9 flex flex-wrap gap-4">
-        {demoUrl && (
-          <a
-            href={demoUrl}
-            target="_blank"
-            rel="noopener"
-            class="btn btn-lg btn-chunky btn-chunky-blue"
-          >
-            {h.heroDemo}
-            <span class="sr-only">({t.common.opensInNewTab})</span>
-          </a>
-        )}
-        <a href={path('contact', locale)} class="btn btn-lg btn-chunky btn-chunky-white">
-          {t.common.discuss}
-        </a>
-      </div>
-      <p class="mt-6 max-w-lg text-sm text-ink-muted">{h.heroFine}</p>
+      <p class="mt-6 max-w-xl text-lg text-ink-muted md:text-xl">{h.heroLead}</p>
+      <a href={path('contact', locale)} class="btn btn-lg btn-chunky btn-chunky-blue mt-9">
+        {t.common.discuss}
+      </a>
     </div>
 
-    <div class="slab" aria-hidden="true"></div>
-    <div class="show">
-      <MiniKasir locale={locale} />
+    {work.length > 0 && <div class="slab" aria-hidden="true" />}
+    {work.length > 0 && (
+      <div class="work on-navy">
+        <h2 class="sr-only">{h.workTitle}</h2>
+        <ul class:list={['windows', work.length === 1 && 'solo']}>
+          {work.map((item, i) => (
+            <li class:list={['pane', i === 0 ? 'pane-first' : 'pane-second']}>
+              <WorkWindow
+                locale={locale}
+                project={item.project}
+                screen={item.screen}
+                priority={i === 0}
+              />
+            </li>
+          ))}
+        </ul>
+        <p class="note">{h.workNote}</p>
+      </div>
+    )}
+
+    <div class="steps">
+      <ProcessPanel locale={locale} />
     </div>
   </div>
 </section>
 
 <style>
-  /*
-   * The slab runs past the page's right edge, so sideways overflow is clipped. Clipping only
-   * that axis leaves the round photographs free to hang above and below the frame.
-   */
+  /* The slab runs past the page's right edge, so sideways overflow is clipped. */
   .hero {
     overflow-x: clip;
   }
@@ -62,53 +68,117 @@ const h = t.home;
   .grid {
     position: relative;
     display: grid;
-    grid-template-areas: 'say' 'show';
-    gap: 4.5rem 4rem;
-    padding-block: 2.75rem 5rem;
+    grid-template-areas: 'say' 'work' 'steps';
+    gap: 2.5rem 4rem;
+    padding-block: 2.5rem 4rem;
   }
 
   .say {
     grid-area: say;
   }
-  .show {
-    grid-area: show;
+  /* Room above the screens for the slab's rounded top, clear of the button. */
+  .work {
+    grid-area: work;
+    margin-top: 2rem;
+  }
+  .steps {
+    grid-area: steps;
     position: relative;
   }
 
   /*
-   * Narrow: the slab shares the cell with the panel and bleeds through the page's gutters, so
-   * the panel sits on navy while the words stay on paper. It is tied to the panel rather than
-   * to a share of the hero's height, so longer copy cannot push text onto the navy.
+   * Narrow: the slab spans the screens and the steps and bleeds through the page's gutters, so
+   * both sit on navy while the words stay on paper. It ends with the hero.
    */
   .slab {
-    grid-area: show;
+    grid-area: work / work / steps / steps;
     z-index: -1;
-    margin: 4rem -1.25rem -5rem;
+    margin: -2.25rem -1.25rem -4rem;
     border-radius: var(--radius-slab) var(--radius-slab) 0 0;
     background: var(--color-navy);
   }
 
+  .windows {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .note {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-slate-300);
+  }
+
+  /* Medium: the two windows stand side by side, the second a step lower. */
   @media (width >= 48rem) {
     .slab {
       margin-inline: -2.5rem;
+    }
+    .windows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    .pane-second {
+      margin-top: 3rem;
+    }
+    .solo {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (width >= 68rem) {
     .grid {
-      grid-template-areas: 'say show';
+      grid-template-areas: 'say work' 'steps steps';
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       align-items: center;
-      padding-block: 3rem 8rem;
+      gap: 3.5rem 4rem;
+      padding-block: 1.5rem 3rem;
+    }
+    .work {
+      position: relative;
+      margin-top: 0;
     }
 
-    /* Wide: the slab is absolute inside the panel's grid area and runs off the right edge. */
+    /*
+     * Two windows: the first stands to the right, the second overlaps its lower left corner.
+     * Both share one grid row, so the row grows to hold the lower one.
+     */
+    .windows {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0;
+    }
+    .pane-first {
+      grid-area: 1 / 4 / 2 / -1;
+    }
+    .pane-second {
+      grid-area: 1 / 1 / 2 / 8;
+      z-index: 1;
+      margin-top: 54%;
+    }
+    /* One window alone overlaps the slab's edge a little; its note stays on navy. */
+    .solo .pane-first {
+      grid-column: 2 / -1;
+    }
+    .solo + .note {
+      margin-left: 25%;
+    }
+
+    /* The note takes the corner left free under the first window, beside the second. */
+    .windows:not(.solo) + .note {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 36%;
+      margin: 0;
+    }
+
+    /*
+     * Wide: the slab is absolute over the screens' and the steps' rows, runs off the right edge
+     * and stops behind the steps panel, so the panel straddles its lower edge.
+     */
     .slab {
       position: absolute;
-      top: -3rem;
-      bottom: -3.5rem;
-      left: 24%;
-      right: -50vw;
+      inset: -2rem -50vw 5.5rem 22%;
       margin: 0;
       border-radius: var(--radius-slab) 0 0 var(--radius-slab);
     }

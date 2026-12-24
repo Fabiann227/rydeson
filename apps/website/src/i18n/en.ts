@@ -64,12 +64,26 @@ export const en: Dictionary = {
   },
 
   home: {
-    heroTitle: 'Try it first. Then we can talk.',
+    heroTitle: 'Software that fits how your business works.',
     heroLead:
-      'RYDESON builds websites, applications and data systems for businesses. Our portfolio is not a set of screenshots: you can use it yourself, starting with the small cashier on this page.',
-    heroDemo: 'Open the full demo',
-    heroFine:
-      'That cashier is a trimmed-down piece of Takar POS, with simulated data for a fictional shop, "Kopi Sudut Pagi".',
+      'RYDESON Growth Agency builds websites, applications, data systems and automation for business owners and managers, including small and medium businesses in Indonesia.',
+    workTitle: 'Our work',
+    workNote: 'Screens from our own applications. The data in them is fictional.',
+    stepsTitle: 'How we work with you',
+    // One short line per step of `approach` below, in the same order. The titles come from there.
+    steps: [
+      'You tell us how the business runs today and what slows it down.',
+      'We write the plan and design the screens. You review both before we build.',
+      'We build in small parts you can try and correct from the start.',
+      'You get the system with documentation, a user guide and a maintenance plan.',
+    ],
+
+    tryTitle: 'Try it first. Then we can talk.',
+    tryLead:
+      'We show each application with its real development status. Use the small cashier on this page, or open the full Takar POS demo.',
+    tryDemo: 'Open the full demo',
+    tryFine:
+      'The cashier on this page is a trimmed-down piece of Takar POS, with simulated data for a fictional shop, "Kopi Sudut Pagi".',
 
     kasir: {
       frameLabel: 'A miniature of the Takar POS checkout screen',
@@ -109,7 +123,6 @@ export const en: Dictionary = {
       ],
     },
 
-    approachTitle: 'From a clear problem to a system you can rely on.',
     approach: [
       {
         title: 'Understand',
@@ -129,9 +142,6 @@ export const en: Dictionary = {
       },
     ],
 
-    projectsTitle: (ready: number, planned: number) =>
-      `${ready === 1 ? '1 application' : `${ready} applications`} you can try today. ${planned} more are planned.`,
-    projectsLead: 'Each one is shown with its real development status.',
     plannedTitle: 'Planned',
 
     talkTitle: 'Tell us what you need.',
