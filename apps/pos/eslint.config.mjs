@@ -17,6 +17,7 @@ const FEATURES = [
   'cash',
   'outbox',
   'demo',
+  'landing',
 ];
 
 /**

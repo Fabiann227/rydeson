@@ -1,5 +1,10 @@
 # Takar POS — UI plan
 
+> **Revision 2.2, 2026-12-24 — the product page.** `/` stops redirecting and becomes a public
+> page that presents Takar POS before the demo, for its move to `pos.rydeson.tech`. Revision 2.2
+> adds one row to §4 and one screen, §13.30. No other route, requirement, state list or wording
+> changes; `apps/pos` 0.4.0 builds it.
+>
 > **Revision 2.1, 2026-12-11 — the Etalase restyle.** The owner chose the design direction
 > **Etalase (B)** for Takar POS on 2026-12-03, from the artboards now kept in
 > `apps/pos/docs/design-reference/`. Revision 2.1 rewrites §5 to §8, §10.4 and §11 to describe
@@ -127,13 +132,14 @@ ini dari sisi pemilik — Ganti peran."
 
 ## 4. Product classification (sets the density in §7)
 
-| Area                                                                                                                                                                                              | Class                    | Consequence                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| Kasir                                                                                                                                                                                             | Operational, touch-first | One fixed screen from 768 px, 48 px controls, weight-and-position hierarchy, nothing below the fold    |
-| The five other staff screens                                                                                                                                                                      | Operational, phone-first | Short forms and short lists, 48 px controls, the primary action in the lower half                      |
-| Transaksi, Produk, Bahan, Monitor Stok, Distribusi, Setoran Kas, Kelola Pengeluaran, Kelola Staff, Kelola Cabang, Promo, Catatan, Absensi Karyawan, Log Aktivitas, Pesan, Pengaturan, Kelola Data | Operational, desk-first  | Compact tables, visible labels, master–detail in a pane from 1024 px, 44 px controls                   |
-| Dasbor, Laporan, Petty Cash                                                                                                                                                                       | Analytical               | Figures are the display type; tabular numerals; every bar series has its table; text quieter than data |
-| Masuk                                                                                                                                                                                             | Entry                    | Short, left-aligned, one action per account; not a marketing page                                      |
+| Area                                                                                                                                                                                              | Class                    | Consequence                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Kasir                                                                                                                                                                                             | Operational, touch-first | One fixed screen from 768 px, 48 px controls, weight-and-position hierarchy, nothing below the fold               |
+| The five other staff screens                                                                                                                                                                      | Operational, phone-first | Short forms and short lists, 48 px controls, the primary action in the lower half                                 |
+| Transaksi, Produk, Bahan, Monitor Stok, Distribusi, Setoran Kas, Kelola Pengeluaran, Kelola Staff, Kelola Cabang, Promo, Catatan, Absensi Karyawan, Log Aktivitas, Pesan, Pengaturan, Kelola Data | Operational, desk-first  | Compact tables, visible labels, master–detail in a pane from 1024 px, 44 px controls                              |
+| Dasbor, Laporan, Petty Cash                                                                                                                                                                       | Analytical               | Figures are the display type; tabular numerals; every bar series has its table; text quieter than data            |
+| Masuk                                                                                                                                                                                             | Entry                    | Short, left-aligned, one action per account; not a marketing page                                                 |
+| Product page `/` (§13.30)                                                                                                                                                                         | Presentation             | Reading width, real screens as the imagery, one interactive moment; the page that explains, not one that operates |
 
 ## 5. Visual direction
 
@@ -1930,6 +1936,49 @@ All three keep the demo strip and the shell of the session's role, are left-alig
 `max-w-xl`, and are identical at every width. The "not permitted" page answering HTTP 200 while
 the API answers 403 is a recorded revision 1 deviation (QA open item 7); it should answer 403 —
 noted for the engineer, not a design question.
+
+### 13.30 Product page — `/` · public · anonymous and any session · brief of 2026-12-24
+
+The address a visitor reaches first at `pos.rydeson.tech`. It says what Takar POS does and for
+whom (retail and food businesses with several branches), shows the primary journey of §3 with
+the real screens, and hands over to Masuk. The structure follows the RYDESON product pages
+(header with anchors and "try" action, hero, a demo moment labelled as demo data, features,
+roles, demo data, closing action, footer back to rydeson.tech); the style is Etalase, unchanged.
+The copy is the `landing` group of the message catalogue (`apps/pos/src/messages/id.ts`, `en.ts`)
+and is not repeated here.
+
+| Part (in reading order)                 | What it holds                                                                                                              | Rules                                                                                                 |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Demo strip                              | The strip every page carries                                                                                               | Unchanged                                                                                             |
+| Header                                  | The RYDESON mark and "Takar POS"; anchors to the four sections from 1024 px; the language switch; "Coba demo" from 640 px  | "Coba demo" is the one primary button in the header                                                   |
+| Hero                                    | `h1`, a lede of three sentences, "Coba demo" (primary) and "Lihat cara mencobanya" (outline), the demo note                | Left-aligned, `max-w-6xl`; the title is 2.25, 3 and 3.75 rem at phone, tablet and desktop, weight 800 |
+| Simulation, "Satu penjualan, dua layar" | A till (branch pills, four product tiles with round photographs, the order tray) beside the owner's dashboard in miniature | Described below                                                                                       |
+| Cara mencoba demo                       | Three numbered steps, each with a screenshot of the real screen: Kasir, the receipt, Dasbor                                | Numbered because they are a sequence; screenshots lazy-load at their intrinsic size                   |
+| Fitur                                   | The eight features of the catalogue entry, in its order, as a definition list on one sheet                                 | Hairlines between items, two columns from 768 px; no icons                                            |
+| Peran                                   | A table: task × Staf cabang × Pemilik, nine rows                                                                           | Mirrors the permission matrix in architecture §8.5; states no figure                                  |
+| Data demo                               | Five facts in the simulation notice style, the next reset time, and the closing sheet with a full-width "Coba demo"        | Each fact restates the README's demo-data statement or §16; the page invents none                     |
+| Footer                                  | "Takar POS", "Dibuat oleh RYDESON" to `COMPANY_SITE_URL` or `https://rydeson.tech`, the screenshots note                   | —                                                                                                     |
+
+**The simulation** is the page's one memorable moment and runs entirely in the browser. It
+uses the four seed products and the active branches as constants; Buah Batu adds its 11% tax as
+the real till does, and "Bayar" records an exact-cash sale numbered `CODE-YYMMDD-NNNN` per
+branch. The sale then appears on the dashboard's navy slab (net sales, all branches) and in the
+per-branch table, where the branch's row takes the tap colour and the accent bar of a current
+row, a "baru" tag, and a 900 ms arrival; the figure on the slab rises in 320 ms. Both
+animations drop to nothing under `prefers-reduced-motion`. A polite live region announces each
+change in one sentence. The slab is the page's only navy block (§8). The purple notice beside
+the heading says the page keeps nothing. **No cost, profit or margin figure** is shown, because
+the page is public (NFR-13); it reads no database and no session (NFR-12). "Mulai ulang
+simulasi" returns it to Rp 0.
+
+**Pictures are imported, not served from `public/`.** The proxy denies unknown paths, so a
+file under `public/` answers an anonymous visitor with a redirect to `/masuk`. The product
+photographs and the six screenshots (three screens, two languages) are imported and served from
+`/_next/static/media/`. The screenshots are captured from a production build with
+`apps/pos/scripts/capture-landing-screens.mjs`.
+
+A signed-in visitor sees the same page; "Coba demo" goes to `/masuk`, which sends them to
+their own landing (§3).
 
 ## 14. Shared components
 

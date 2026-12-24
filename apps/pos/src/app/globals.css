@@ -946,6 +946,114 @@
 }
 
 /*
+ * ── The landing page at `/` (04-ui-plan.md, 13.30) ─────────────────────────────────
+ * The counter room's vocabulary, scrolled: the same ground, white objects and navy pill.
+ * Only what utilities express poorly is here; everything else is a utility in the markup.
+ */
+@layer components {
+  /* The page's one heavy title: larger than an app screen's, the same weight and tracking. */
+  .landing-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  @media (min-width: 48rem) {
+    .landing-title {
+      font-size: 3rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .landing-title {
+      font-size: 3.75rem;
+    }
+  }
+
+  .landing-h2 {
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  @media (min-width: 48rem) {
+    .landing-h2 {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Rows of one list inside one sheet: hairlines between them, in one column or in two. */
+  .landing-feature-list > * + * {
+    border-top: 1px solid var(--color-line);
+  }
+  @media (min-width: 48rem) {
+    .landing-feature-list > :nth-child(2) {
+      border-top: 0;
+    }
+  }
+
+  /* The till's order: the deepest shadow in the simulation, as the tray is on Kasir. */
+  .landing-tray {
+    box-shadow: var(--pos-lift-tray);
+  }
+
+  /* The step numbers of the journey are its landmarks: large, blue, tabular. */
+  .landing-step-number {
+    display: block;
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A real screen of the application, lying on a white object. */
+  .landing-shot {
+    padding: 0.5rem;
+    border-radius: var(--pos-radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--pos-lift-raised);
+  }
+  .landing-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--pos-radius-group);
+  }
+
+  /*
+   * The one orchestrated moment: when a simulated sale is paid, the owner's figure rises into
+   * place and the branch row that received it lights in the tap colour, then settles. The
+   * global reduced-motion rule ends both at once; the row keeps its colour and its "new" tag,
+   * so nothing depends on seeing the motion.
+   */
+  .landing-row-new {
+    background: var(--color-tap);
+    box-shadow: inset 4px 0 0 var(--color-accent);
+    animation: landing-row-arrive 900ms var(--ease-out);
+  }
+  .landing-figure-new {
+    display: inline-block;
+    animation: landing-figure-rise 320ms var(--ease-out);
+  }
+}
+
+@keyframes landing-row-arrive {
+  from {
+    background: color-mix(in srgb, var(--rds-blue) 28%, var(--rds-white));
+  }
+}
+
+@keyframes landing-figure-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+
+/*
  * Print (NFR-11): the receipt only, in `--pos-print-ink` on white, 80 mm wide at the top
  * left of the page. Nothing prints in brand navy (QA finding 6).
  */
