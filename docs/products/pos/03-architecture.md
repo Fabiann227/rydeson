@@ -1177,19 +1177,19 @@ Read once in `lib/config.ts` through a Zod schema; the server refuses to start w
 is missing or malformed. Names and purposes go in `apps/pos/.env.example`. No variable is
 `NEXT_PUBLIC_`.
 
-| Variable                  | Required           | Example or default                | Purpose                                                                           |
-| ------------------------- | ------------------ | --------------------------------- | --------------------------------------------------------------------------------- |
-| `APP_ORIGIN`              | yes                | `https://pos.76-13-22-7.sslip.io` | Exact origin for the Origin check; `https` turns on the `__Host-` cookie and HSTS |
-| `SESSION_SECRET`          | yes (secret)       | —                                 | iron-session seal password, at least 32 characters                                |
-| `DATABASE_PATH`           | yes                | `/data/pos.db`                    | SQLite file. Deleted and rebuilt at every start                                   |
-| `TRUSTED_PROXY_HOPS`      | no, default `0`    | `1` behind Caddy                  | Which `X-Forwarded-For` entry is the client                                       |
-| `RESET_SCHEDULE_ENABLED`  | no, default `true` | `false` in tests                  | Starts the hourly reset timer                                                     |
-| `SEED_HISTORY_DAYS`       | no, default `60`   | `30`                              | **New.** Complete business dates the seed generates, 1–60. The lever of §11.2     |
-| `COMPANY_SITE_URL`        | no                 | —                                 | Link back to the company website on the sign-in page; no link when unset          |
-| `LOG_LEVEL`               | no, default `info` | —                                 | Log verbosity                                                                     |
-| `PORT`, `HOSTNAME`        | set in the image   | `4400`, `0.0.0.0`                 | Read by the Next.js standalone server                                             |
-| `NODE_OPTIONS`            | set in compose     | `--max-old-space-size=384`        | Caps the JavaScript heap below the container limit                                |
-| `NEXT_TELEMETRY_DISABLED` | set in the image   | `1`                               | No outbound telemetry (FR-35)                                                     |
+| Variable                  | Required           | Example or default         | Purpose                                                                           |
+| ------------------------- | ------------------ | -------------------------- | --------------------------------------------------------------------------------- |
+| `APP_ORIGIN`              | yes                | `https://pos.rydeson.tech` | Exact origin for the Origin check; `https` turns on the `__Host-` cookie and HSTS |
+| `SESSION_SECRET`          | yes (secret)       | —                          | iron-session seal password, at least 32 characters                                |
+| `DATABASE_PATH`           | yes                | `/data/pos.db`             | SQLite file. Deleted and rebuilt at every start                                   |
+| `TRUSTED_PROXY_HOPS`      | no, default `0`    | `1` behind Caddy           | Which `X-Forwarded-For` entry is the client                                       |
+| `RESET_SCHEDULE_ENABLED`  | no, default `true` | `false` in tests           | Starts the hourly reset timer                                                     |
+| `SEED_HISTORY_DAYS`       | no, default `60`   | `30`                       | **New.** Complete business dates the seed generates, 1–60. The lever of §11.2     |
+| `COMPANY_SITE_URL`        | no                 | —                          | Link back to the company website on the sign-in page; no link when unset          |
+| `LOG_LEVEL`               | no, default `info` | —                          | Log verbosity                                                                     |
+| `PORT`, `HOSTNAME`        | set in the image   | `4400`, `0.0.0.0`          | Read by the Next.js standalone server                                             |
+| `NODE_OPTIONS`            | set in compose     | `--max-old-space-size=384` | Caps the JavaScript heap below the container limit                                |
+| `NEXT_TELEMETRY_DISABLED` | set in the image   | `1`                        | No outbound telemetry (FR-35)                                                     |
 
 No new secret, no credential, no integration token: there is nothing to configure for the four
 simulated integrations, which is the point of ADR 0009.

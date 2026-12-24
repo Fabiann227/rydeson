@@ -99,7 +99,17 @@ describe('CSRF: every non-GET endpoint checks the Origin (ADR 0005)', () => {
   it.each(mutationRoutes)('rejects %s from another origin', async (name) => {
     const response = await callRoute(name, {
       cookie: ownerCookie,
-      headers: { origin: 'https://evil.76-13-22-7.sslip.io' },
+      headers: { origin: 'https://evil.rydeson.tech' },
+    });
+
+    expect(response.status).toBe(403);
+    expect(response.body.error.code).toBe('origin_rejected');
+  });
+
+  it.each(mutationRoutes)('rejects %s from the sibling site sea.rydeson.tech', async (name) => {
+    const response = await callRoute(name, {
+      cookie: ownerCookie,
+      headers: { origin: 'https://sea.rydeson.tech', 'sec-fetch-site': 'same-site' },
     });
 
     expect(response.status).toBe(403);

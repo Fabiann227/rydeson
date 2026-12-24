@@ -4,12 +4,12 @@ The official website of RYDESON Growth Agency and the home of its application ca
 Bilingual: English (default, unprefixed) and Indonesian under `/id/` — see
 [ADR 0007](../../docs/architecture/adr/0007-website-default-language-english.md).
 
-|              |                                                                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Status       | Preview deployed on 2026-11-25, before the redesign of 2026-11-30 and the new landing page of 2026-12-03; real domain not live yet   |
-| Project type | Internal product                                                                                                                     |
-| Live demo    | https://rydeson.76-13-22-7.sslip.io (preview) — record in [docs/deployment.md](docs/deployment.md)                                   |
-| Decisions    | [ADR 0002](../../docs/architecture/adr/0002-website-stack.md), [ADR 0003](../../docs/architecture/adr/0003-catalog-content-model.md) |
+|              |                                                                                                                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status       | Preview deployed on 2026-11-25, before the redesign of 2026-11-30 and the new landing page of 2026-12-03; real domain not live yet                                                       |
+| Project type | Internal product                                                                                                                                                                         |
+| Live demo    | https://rydeson.76-13-22-7.sslip.io (preview) — record in [docs/deployment.md](docs/deployment.md). Real domain: https://rydeson.tech, moving there from 2026-12-24 and not yet verified |
+| Decisions    | [ADR 0002](../../docs/architecture/adr/0002-website-stack.md), [ADR 0003](../../docs/architecture/adr/0003-catalog-content-model.md)                                                     |
 
 ## Pages
 

@@ -14,7 +14,7 @@ import croissant from '../assets/shop/rti-001.webp';
  * shop, a real client, or real revenue — every place it appears in the interface says so.
  *
  * Menu items and prices mirror the demo catalogue of Takar POS
- * (https://pos.76-13-22-7.sslip.io), so the miniature agrees with the full demo it points at.
+ * (https://pos.rydeson.tech), so the miniature agrees with the full demo it points at.
  * Photographs are credited in src/assets/shop/ATTRIBUTION.md.
  */
 

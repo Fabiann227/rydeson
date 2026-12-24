@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 // which is why an adapter is configured. See docs/architecture/adr/0002.
 export default defineConfig({
   // Canonical origin. Override at build time for a preview host: SITE_URL=https://… npm run build
-  site: process.env.SITE_URL ?? 'https://rydeson.com',
+  site: process.env.SITE_URL ?? 'https://rydeson.tech',
   trailingSlash: 'always',
   output: 'static',
   adapter: node({ mode: 'standalone' }),

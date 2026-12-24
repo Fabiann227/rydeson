@@ -1,7 +1,9 @@
 /**
  * CSRF layer 1 (architecture section 10): a state-changing request must come from this
- * application's own origin. Sibling `*.sslip.io` hosts may count as "same site" to a
- * browser, so `SameSite` alone is not relied on.
+ * application's own origin, compared exactly. The company's other sites are siblings under
+ * the same registrable domain (`rydeson.tech` at the apex, Rydesea at `sea.rydeson.tech`), so
+ * a browser counts them as "same site": it sends `SameSite=Lax` cookies with their requests
+ * and reports `Sec-Fetch-Site: same-site`. Neither is relied on; only this exact origin passes.
  *
  * A missing `Origin` is rejected: browsers always send it on non-GET fetches.
  */

@@ -195,6 +195,15 @@ describe('origin check', () => {
     );
   });
 
+  it.each(['https://sea.rydeson.tech', 'https://rydeson.tech', 'https://www.rydeson.tech'])(
+    'rejects the same-site sibling %s on its Origin alone',
+    (sibling) => {
+      expect(
+        isSameOriginRequest(new Headers({ origin: sibling }), 'https://pos.rydeson.tech'),
+      ).toBe(false);
+    },
+  );
+
   it('accepts JSON with a charset parameter', () => {
     expect(
       isJsonContentType(new Headers({ 'content-type': 'application/json; charset=utf-8' })),

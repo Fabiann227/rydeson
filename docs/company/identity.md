@@ -2,15 +2,22 @@
 
 ## Facts
 
-|                    |                                 |
-| ------------------ | ------------------------------- |
-| Brand name         | RYDESON                         |
-| Full name          | RYDESON Growth Agency           |
-| Tagline            | Building Growth, Creating Trust |
-| Primary website    | rydeson.com                     |
-| Alternative domain | rydeson.co                      |
-| Email              | rydeson.tech@gmail.com          |
-| Instagram          | @rydeson.id                     |
+|            |                                 |
+| ---------- | ------------------------------- |
+| Brand name | RYDESON                         |
+| Full name  | RYDESON Growth Agency           |
+| Tagline    | Building Growth, Creating Trust |
+| Website    | rydeson.tech                    |
+| Email      | rydeson.tech@gmail.com          |
+| Instagram  | @rydeson.id                     |
+
+`rydeson.tech` is the company's domain (DNS on Cloudflare). Applications run on subdomains:
+Takar POS at `pos.rydeson.tech` and Rydesea at `sea.rydeson.tech`.
+
+**Unconfirmed domains.** `rydeson.com` and `rydeson.co` were named earlier as company domains,
+but nobody has confirmed that RYDESON owns them. Do not link to them or present them as the
+company's. When checked on 2026-12-24, `rydeson.com` served an unrelated business and
+`rydeson.co` did not answer over HTTPS.
 
 The logo artwork reads "rydeson AGENCY". The formal name in copy is "RYDESON Growth Agency";
 "RYDESON" alone is used after first mention.

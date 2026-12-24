@@ -90,7 +90,7 @@ export async function deliverInquiry(
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          source: 'rydeson.com inquiry form',
+          source: 'rydeson.tech inquiry form',
           receivedAt,
           ...inquiry,
           serviceLabel,
