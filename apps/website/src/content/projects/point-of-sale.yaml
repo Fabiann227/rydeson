@@ -2,14 +2,14 @@ name: Takar POS
 category: business-management-pos
 projectType: concept
 status: demo-available
-demoUrl: https://pos.76-13-22-7.sslip.io
-demoVerifiedOn: 2026-12-11
+demoUrl: https://pos.rydeson.tech
+demoVerifiedOn: 2026-12-24
 demoNotice:
   id: Demo publik dengan data simulasi untuk toko fiktif "Kopi Sudut Pagi". Tidak ada pembayaran sungguhan, dan semua data kembali ke kondisi awal setiap jam. Akun demo tersedia di halaman masuk.
   en: A public demo with simulated data for a fictional shop, "Kopi Sudut Pagi". No payment is real, and all data returns to its starting state every hour. Demo accounts are shown on the sign-in page.
 featured: true
 order: 20
-updated: 2026-12-11
+updated: 2026-12-24
 summary:
   id: Aplikasi kasir dan pengelolaan stok untuk usaha ritel dan kuliner.
   en: A cashier and stock management application for retail and food businesses.
