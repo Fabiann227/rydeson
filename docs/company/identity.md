@@ -9,6 +9,7 @@
 | Tagline            | Building Growth, Creating Trust |
 | Primary website    | rydeson.com                     |
 | Alternative domain | rydeson.co                      |
+| Email              | rydeson.tech@gmail.com          |
 | Instagram          | @rydeson.id                     |
 
 The logo artwork reads "rydeson AGENCY". The formal name in copy is "RYDESON Growth Agency";
@@ -73,8 +74,9 @@ When real facts become available, record them here first, with their source, and
 
 ## Contact channels
 
-Confirmed: Instagram @rydeson.id.
+Confirmed: Instagram @rydeson.id; email rydeson.tech@gmail.com (from 2026-12-24; it replaces
+rydeson.id@gmail.com, which is no longer used).
 
-Not yet provided: email address, phone or WhatsApp number, office address. These are configured
-in `apps/website/src/config/site.ts` and appear on the site once filled in. Do not invent
-placeholders that look real.
+Not yet provided for the company: phone or WhatsApp number, office address. Contact channels
+are configured in `apps/website/src/config/site.ts` and appear on the site once filled in. Do
+not invent placeholders that look real.

@@ -14,8 +14,7 @@ export const site = {
   productionHost: 'rydeson.com',
 
   contact: {
-    /** e.g. 'hello@rydeson.com' */
-    email: null as string | null,
+    email: 'rydeson.tech@gmail.com' as string | null,
     /** International format, digits only, e.g. '6281234567890' */
     whatsapp: null as string | null,
     /** Free text, one line */

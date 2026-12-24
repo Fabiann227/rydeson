@@ -12,6 +12,7 @@ interface Props {
 
 const { locale, title, body } = Astro.props;
 const t = useTranslations(locale);
+const { email } = site.contact;
 ---
 
 <section class="shell pb-16 pt-6 md:pb-24">
@@ -27,6 +28,11 @@ const t = useTranslations(locale);
       <a href={site.social.instagram.url} rel="noopener" class="link-strong">
         {`Instagram ${site.social.instagram.handle}`}
       </a>
+      {email && (
+        <a href={`mailto:${email}`} class="link-strong">
+          {email}
+        </a>
+      )}
     </div>
   </div>
 </section>

@@ -26,7 +26,7 @@ export const en: Dictionary = {
     contact: {
       title: 'Contact — RYDESON',
       description:
-        'Tell RYDESON about your business needs. Send an inquiry through the form or reach us on Instagram.',
+        'Tell RYDESON about your business needs. Send an inquiry through the form, or reach us by email or on Instagram.',
     },
     contactSent: {
       title: 'Message sent — RYDESON',
@@ -318,9 +318,9 @@ export const en: Dictionary = {
         validation: 'Please check the marked fields and send again.',
         rate_limited: 'Too many attempts. Please try again in a few minutes.',
         delivery_not_configured:
-          'The form cannot accept messages at the moment. Please reach us on Instagram.',
+          'The form cannot accept messages at the moment. Please reach us by email or on Instagram; both are listed on this page.',
         delivery_failed:
-          'Something went wrong while sending. Please try again, or reach us on Instagram.',
+          'Something went wrong while sending. Please try again, or reach us by email or on Instagram.',
         network: 'The connection was lost. Check your network and send again.',
       },
       fieldErrors: {

@@ -2,7 +2,7 @@
 
 RYDESON Growth Agency — "Building Growth, Creating Trust". A digital growth and technology
 solutions agency: software development, data solutions, automation & AI, and IT consulting.
-Web: rydeson.com (alt rydeson.co) · Instagram: @rydeson.id
+Web: rydeson.com (alt rydeson.co) · Email: rydeson.tech@gmail.com · Instagram: @rydeson.id
 
 This repository holds the company website, the application portfolio, and the AI development
 system (rules, skills, agents) that builds them. A request here is usually a product idea or a
