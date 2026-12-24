@@ -2,13 +2,13 @@
 
 ## Status
 
-| Application             | URL                                              | Server   | Since      | Live version                  |
-| ----------------------- | ------------------------------------------------ | -------- | ---------- | ----------------------------- |
-| Company website         | https://rydeson.tech (`www.rydeson.tech` → apex) | server-b | 2026-12-24 | 0.4.1, rebuilt for the domain |
-| Takar POS (public demo) | https://pos.rydeson.tech                         | server-b | 2026-12-24 | 0.3.0, rebuilt on server-b    |
+| Application             | URL                                              | Server   | Since      | Live version       |
+| ----------------------- | ------------------------------------------------ | -------- | ---------- | ------------------ |
+| Company website         | https://rydeson.tech (`www.rydeson.tech` → apex) | server-b | 2026-12-24 | 0.5.1 (2026-12-24) |
+| Takar POS (public demo) | https://pos.rydeson.tech                         | server-b | 2026-12-24 | 0.4.0 (2026-12-24) |
 
-The website still marks every page `noindex`: it is a preview until `productionHost` in
-`apps/website/src/config/site.ts` reads `rydeson.tech` and the site is rebuilt.
+Since 0.5.0 the website is indexable: `productionHost` in `apps/website/src/config/site.ts`
+reads `rydeson.tech`. Takar POS stays `noindex`, product page included.
 
 The former preview addresses, `https://rydeson.76-13-22-7.sslip.io` and
 `https://pos.76-13-22-7.sslip.io`, answer with a permanent redirect (308) to the new ones, path
