@@ -23,7 +23,7 @@ const t = useTranslations(locale);
     <div class="grid">
       <div class="text">
         <h1 class="h-display title" id="home-title">
-          {t.home.heroTitle} <span class="accent">{t.home.heroTitleAccent}</span>
+          {t.home.heroTitle} {t.home.heroTitleAccent}
         </h1>
         <p class="lead hero-lead">{t.home.heroLead}</p>
         <div class="actions">
@@ -64,9 +64,6 @@ const t = useTranslations(locale);
     font-size: clamp(var(--text-display-sm), 6vw, 4.625rem);
     line-height: 1;
     text-wrap: balance;
-  }
-  .accent {
-    color: var(--color-accent-hover);
   }
   .hero-lead {
     max-width: 27.5rem;

@@ -71,7 +71,7 @@ export const id = {
    * `ctaTitle` and `ctaBody` are shared with other pages.
    */
   home: {
-    // The headline is one sentence; the second part is set in the accent colour.
+    // The headline is one sentence in one colour, kept in two keys.
     heroTitle: 'Kami membangun perangkat lunak',
     heroTitleAccent: 'yang menjalankan bisnis Anda',
     heroLead:
@@ -478,9 +478,9 @@ export const id = {
         ' kami menampilkan aplikasi milik kami sendiri beserta status sebenarnya, dan sebagian sudah punya demo yang bisa dibuka.',
     },
 
-    ctaTitle: 'Ada kebutuhan yang ingin Anda diskusikan?',
+    ctaTitle: 'Ceritakan cara bisnis Anda berjalan hari ini',
     ctaBody:
-      'Ceritakan kondisi bisnis Anda saat ini dan hasil yang Anda harapkan. Kami akan membantu memetakan solusi yang masuk akal.',
+      'Jelaskan pekerjaannya dan apa yang memperlambatnya. Anda menerima ringkasan tertulis yang singkat dan rencana awal sebelum kode apa pun ditulis.',
   },
 
   about: {
