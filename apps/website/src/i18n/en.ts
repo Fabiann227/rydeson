@@ -464,9 +464,9 @@ export const en: Dictionary = {
         ' shows our own applications with their real status, and some have a demo you can open.',
     },
 
-    ctaTitle: 'Have a need you would like to discuss?',
+    ctaTitle: 'Tell us how your business runs today',
     ctaBody:
-      'Tell us where your business stands today and what you hope to achieve. We will help map out a solution that makes sense.',
+      'Describe the work and what slows it down. You get a short written summary and a first plan before any code is written.',
   },
 
   about: {
